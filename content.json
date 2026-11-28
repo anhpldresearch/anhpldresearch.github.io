@@ -17,7 +17,7 @@
     ]
   },
   "about": {
-    "show": false,
+    "show": true,
     "menuLabel": "About",
     "summary": {
       "show": true,
