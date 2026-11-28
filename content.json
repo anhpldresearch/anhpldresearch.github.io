@@ -1,0 +1,410 @@
+{
+  "_note": "Toàn bộ nội dung website nằm ở file này. Sửa bằng trang phamlamduyanh.com/admin. Hướng dẫn cho AI: xem AI-GUIDE.md",
+  "site": {
+    "siteTitle": "Pham Lam Duy Anh’s Page",
+    "seoTitle": "Pham Lam Duy Anh (Phạm Lâm Duy Anh) – Marketing Researcher, Vietnam",
+    "seoDescription": "Pham Lam Duy Anh – marketing researcher in Ho Chi Minh City, Vietnam. Quantitative, social, digital and AI marketing research, publications and news.",
+    "updated": "November 2026",
+    "selfNames": [
+      "Pham Lam Duy Anh",
+      "Pham Lam, D. A."
+    ],
+    "doodleSections": [
+      "interests",
+      "skills",
+      "activities",
+      "news"
+    ]
+  },
+  "about": {
+    "show": true,
+    "menuLabel": "About",
+    "summary": {
+      "show": true,
+      "label": "Summary",
+      "name": "Pham Lam Duy Anh",
+      "givenName": "Duy Anh",
+      "nativeName": "",
+      "role": "MSc in Marketing",
+      "photo": "",
+      "bio": "After 11 years in marketing — leading data-driven growth, strategic planning and execution at technology companies including one of Vietnam’s top-tier unicorns — I am transitioning into research and teaching. My aim is to bring rigorous, evidence-based marketing practice to students around the world.",
+      "status": "",
+      "contact": {
+        "email": "anh.pld.research@gmail.com",
+        "location": "Ho Chi Minh City, Vietnam",
+        "phone": "",
+        "scholar": "",
+        "orcid": "",
+        "linkedin": "https://www.linkedin.com/in/phamlamduyanh/",
+        "researchgate": "",
+        "cv": ""
+      }
+    },
+    "education": {
+      "show": true,
+      "label": "Education",
+      "items": [
+        {
+          "org": "University of Finance – Marketing",
+          "place": "Ho Chi Minh City",
+          "when": "Mar 2025 – present",
+          "pos": "Master of Marketing",
+          "points": [
+            "Expected graduation: December 2026",
+            "GPA 3.68/4.0 (coursework); thesis 8.3/10",
+            "Thesis: Enhancing users’ continuance intention toward the MoMo e-wallet through AI-powered recommendations",
+            "Coursework: Research Methodology, Advanced Marketing Research, Data Analysis, Advanced Consumer Behavior, Sustainable Marketing, Global Marketing Management"
+          ],
+          "hidden": false
+        },
+        {
+          "org": "University of Finance – Marketing",
+          "place": "Ho Chi Minh City",
+          "when": "Mar 2022 – Mar 2024",
+          "pos": "Bachelor of Finance – Banking",
+          "points": [
+            "GPA 3.49/4.0, ranked 1st in class"
+          ],
+          "hidden": false
+        }
+      ]
+    },
+    "interests": {
+      "show": true,
+      "label": "Research interests",
+      "items": [
+        "Quantitative marketing",
+        "Social marketing",
+        "Digital marketing",
+        "AI in marketing"
+      ]
+    },
+    "experience": {
+      "show": true,
+      "label": "Experience",
+      "items": [
+        {
+          "org": "USF Muma College of Business",
+          "place": "Remote",
+          "when": "Feb 2026 – present",
+          "pos": "Research Assistant to Asst. Prof. Nguyen (Nick) Nguyen",
+          "points": [
+            "AI Digital Twin project with the Association of High-Quality Vietnamese Goods ([digitwinaihub.com](https://digitwinaihub.com))",
+            "Coordinated research agencies; reviewed and pilot-tested survey questionnaires",
+            "Data annotation; translated research insights into UX/UI requirements",
+            "Built research communication materials for industry partners"
+          ],
+          "hidden": false
+        },
+        {
+          "org": "VNGGames",
+          "place": "Ho Chi Minh City",
+          "when": "Oct 2023 – present",
+          "pos": "Marketing Lead",
+          "points": [
+            "Lead a team of 7; marketing strategy for 8 mobile games (~USD 12M annual gross revenue, ~USD 1M budget)",
+            "Research: focus groups for new game launches (2024, 2025); quarterly market report on the team-battle genre in Vietnam and SEA"
+          ],
+          "hidden": false
+        },
+        {
+          "org": "MoMo",
+          "place": "Ho Chi Minh City",
+          "when": "Jul 2021 – Oct 2023",
+          "pos": "Associate Marketing Manager",
+          "points": [
+            "Led a team of 10 across SME offline payment, Local Discovery and SME online payment",
+            "Launched Local Discovery to 500,000 engaged users in the first 3 days; lifted MoM retention of SME offline users by 10%",
+            "Research: quantitative validation with 5,000 users (2023); 6 merchant focus groups (2022); mixed-method UX validation with 5,000 users (2021)"
+          ],
+          "hidden": false
+        }
+      ]
+    },
+    "publications": {
+      "show": true,
+      "label": "Publications"
+    },
+    "skills": {
+      "show": true,
+      "label": "Skills",
+      "items": [
+        {
+          "name": "Language",
+          "detail": "English (IELTS 6.5); Chinese, elementary (TOCFL A2 expected February 2027)"
+        },
+        {
+          "name": "Data analysis",
+          "detail": "SmartPLS, SPSS, SQL, bibliometric analysis, Stata, advanced Microsoft Excel"
+        },
+        {
+          "name": "Computer",
+          "detail": "Microsoft Office, Canva, Photoshop, Adobe Illustrator"
+        },
+        {
+          "name": "Soft skills",
+          "detail": "Public speaking, presentation deck development, leadership, partnership management, team development, marketing management, project management, budget management"
+        }
+      ]
+    },
+    "activities": {
+      "show": true,
+      "label": "Activities",
+      "items": [
+        {
+          "org": "Trà Đá Mentor (non-profit)",
+          "place": "Remote",
+          "when": "Sep 2026 – present",
+          "pos": "Board of Mentors",
+          "points": [
+            "Supervised mentors’ plans; reviewed and gave constructive feedback to enhance the potential of both mentors and mentees"
+          ],
+          "hidden": false
+        },
+        {
+          "org": "Trà Đá Mentor (non-profit)",
+          "place": "Remote",
+          "when": "Jul 2025 – present",
+          "pos": "Mentor",
+          "points": [
+            "Developed life mentoring plans and ran weekly 1–2-hour coaching sessions to review mentee progress, assess assignments and unlock mentees’ potential"
+          ],
+          "hidden": false
+        }
+      ]
+    }
+  },
+  "publications": {
+    "show": true,
+    "menuLabel": "Publications",
+    "heroTitle": "Publications",
+    "heroSub": "Conference papers, manuscripts and thesis — with abstracts and full PDFs",
+    "intro": "Click a title or a PDF button to read the full paper; “Abstract” opens the summary.",
+    "groups": {
+      "conference": {
+        "show": true,
+        "label": "Conference",
+        "items": [
+          {
+            "authors": "Le Bich Tran, Pham Ngoc Duong, Pham Lam Duy Anh",
+            "year": "2026, November",
+            "title": "Subjective norm, tuition provider reputation, and intention to pursue the ICAEW qualification at a tuition provider: Evidence from Vietnam",
+            "venue": "The 4th International Conference on Accounting, Economics, Finance and Management (ICAEFM 2026)",
+            "link": "",
+            "doi": "",
+            "pdfEn": "papers/2026-icaefm-icaew-en.pdf",
+            "pdfVi": "",
+            "abstract": "This paper examines the relationships between subjective norm, tuition provider reputation and learners’ intention to pursue the ICAEW qualification in Vietnam, using T.A.D Learning as the empirical context. The analysis uses 268 valid survey responses collected in May 2026 and the original six-factor PLS-SEM model, with all six paths reported. Subjective norm (SN) and tuition provider reputation (REP) recorded the two largest effect sizes among the six explanatory constructs, although the effects were small and not statistically different from those of career opportunity and educational support. Bootstrapping with 5,000 resamples shows positive and statistically significant relationships between SN and intention (β = 0.316, p < 0.001) and between REP and intention (β = 0.321, p < 0.001).",
+            "hidden": false
+          },
+          {
+            "authors": "Nguyen Thi Thanh Hien, Tran Le Phuoc Ha, Nguyen Dinh Manh, Pham Lam Duy Anh, Dang Nguyen Xuan Tien",
+            "year": "2026, March",
+            "title": "AI-enabled recruitment as the branding touchpoint: How psychological contract fulfillment and employer brand equity shape employer attractiveness and intention to apply in Vietnam and Taiwan",
+            "venue": "International Conference on the Development and Application of Big Data and Enterprise Resource Management, 2026",
+            "link": "",
+            "doi": "",
+            "pdfEn": "papers/2026-ai-enabled-recruitment-en.pdf",
+            "pdfVi": "",
+            "abstract": "This study examines how five AI-enabled recruitment (AER) attributes — personalization, transparency, accuracy, interactivity and intelligence — shape two core applicant states: AI adoption intention and psychological contract fulfillment. Drawing on the SOR framework and CBBE theory, we investigate their downstream effects on employer brand equity, employer attractiveness and intention to apply, while considering the moderating role of AI anxiety. 558 job-seeker surveys from Vietnam and Taiwan were analyzed using PLS-SEM. In both markets, AER significantly enhances AI adoption intention, which strengthens psychological contract fulfillment and employer brand equity. In Vietnam these effects operate mainly through indirect, brand-mediated pathways, whereas in Taiwan they translate more directly into employer attractiveness and application intentions. AI anxiety negatively moderates the AER–adoption relationship in Vietnam but not in Taiwan.",
+            "hidden": false
+          },
+          {
+            "authors": "Pham Lam, D. A. & Le, T. N.",
+            "year": "2025, December",
+            "title": "The role of digital transformation in promoting the circular economy at Vinamilk (2018–2024)",
+            "venue": "Proceedings of the National Conference on the Current State of Circular Economic Development in the Context of Digital Transformation in Vietnam (ISBN 978-632-00-2639-5)",
+            "link": "",
+            "doi": "",
+            "pdfEn": "soon",
+            "pdfVi": "papers/2025-vinamilk-circular-economy-vi.pdf",
+            "abstract": "Analyzing Vinamilk’s Sustainability Reports from 2018 to 2024 with qualitative content analysis and case study methods, this study shows that although digital transformation (DT) accounts for only 7.6% of recorded circular economy (CE) initiatives on average, its role is strategic. Drawing on dynamic capabilities theory, it argues that DT is a foundation for managing and optimizing complex circular loops, offering a practical framework for understanding how DT becomes a strategic dynamic capability in implementing CE.",
+            "hidden": false
+          }
+        ]
+      },
+      "underReview": {
+        "show": true,
+        "label": "Manuscripts under review",
+        "items": [
+          {
+            "authors": "Pham Lam, D. A.",
+            "year": "2026",
+            "title": "From algorithms to human experience: A bibliometric analysis of AI-powered recommendation trends in digital marketing (2018–2025)",
+            "venue": "Journal of Finance – Marketing Research",
+            "link": "",
+            "doi": "",
+            "pdfEn": "",
+            "pdfVi": "",
+            "abstract": "This study applies bibliometric analysis to 244 Scopus publications to map research on AI-driven recommendations in digital marketing from 2018 to 2025. It identifies four clusters: AI in transactional digital contexts and consumer behavior; personalization in digital marketing; chatbots and customer experience; and consumer behavior and purchase intention. Results show a clear shift from technology-centric to human-centric perspectives in 2024–2025 and point to a theoretical gap between personalization and digital marketing research.",
+            "hidden": false
+          }
+        ]
+      },
+      "inPreparation": {
+        "show": true,
+        "label": "Manuscripts in preparation",
+        "items": [
+          {
+            "authors": "Pham Lam, D. A. & Tran, N. K. H.",
+            "year": "2026",
+            "title": "The impact of AI-powered recommendation on continuance intention to use e-wallet: Empirical evidence from Vietnam",
+            "venue": "Target: Journal of Asian Business and Economic Studies",
+            "link": "",
+            "doi": "",
+            "pdfEn": "",
+            "pdfVi": "",
+            "abstract": "Set in the context of MoMo, Vietnam’s largest e-wallet, this study integrates the Stimulus-Organism-Response framework with the Expectation-Confirmation Model. Survey data from 313 MoMo users analyzed with PLS-SEM support 10 of 11 hypotheses: accuracy is the strongest stimulus for expectation confirmation, followed by personalization, interactivity and transparency; perceived usefulness affects continuance intention more strongly than satisfaction; and trust negatively moderates the usefulness–continuance relationship.",
+            "hidden": false
+          }
+        ]
+      },
+      "thesis": {
+        "show": true,
+        "label": "Master’s thesis",
+        "items": [
+          {
+            "authors": "Pham Lam Duy Anh",
+            "year": "2026",
+            "title": "Enhancing users’ continuance intention toward the MoMo e-wallet through AI-powered recommendations",
+            "venue": "Master’s thesis, University of Finance – Marketing",
+            "link": "",
+            "doi": "",
+            "pdfEn": "soon",
+            "pdfVi": "papers/2026-masters-thesis-momo-vi.pdf",
+            "abstract": "Amid the rapid growth of Vietnam’s e-wallet market and MoMo’s repositioning as an AI-powered financial assistant in 2024, this thesis examines the role of AI-powered recommendation attributes in users’ continuance intention toward the MoMo e-wallet. It responds to a research gap: the lack of a systematic approach to AI attributes in the context of continuance behaviour in emerging markets. The study aims to determine the effects of four stimulus attributes (personalization, transparency, accuracy and interactivity) on expectation confirmation; to clarify how these effects are transmitted through perceived usefulness and satisfaction to continuance intention; and to test the moderating role of trust, in order to propose suitable AI applications for MoMo. Integrating the S-O-R framework with the Expectation-Confirmation Model (ECM), the study surveyed 313 MoMo users and analysed the data using PLS-SEM in SmartPLS. All nine direct-effect hypotheses were supported. Accuracy had the strongest effect on expectation confirmation, followed by personalization, interactivity and transparency. Expectation confirmation acted as the central mediator, carrying most of the effect of the AI attributes to perceived usefulness, satisfaction and continuance intention. Trust negatively moderated the relationship between perceived usefulness and continuance intention. The model showed good explanatory and predictive power and fit the empirical data. Building on these findings, the thesis proposes four groups of AI application solutions in an empirically validated order of priority, drawing on the experience of leading Asian payment platforms, together with a three-year implementation roadmap for 2027–2029, to help MoMo and similar fintech platforms improve the effectiveness of their AI investments and strengthen long-term user engagement.",
+            "hidden": false
+          }
+        ]
+      }
+    }
+  },
+  "news": {
+    "show": true,
+    "menuLabel": "News",
+    "heroTitle": "News",
+    "heroSub": "Milestones from my academic and volunteer journey",
+    "shownFirst": 6,
+    "items": [
+      {
+        "date": "2026-11",
+        "type": "Mentoring",
+        "title": "JUDGE AT PRIVATE PITCHING – ROUND 2 | IMC CLUB – FTU",
+        "image": "news/6.jpg",
+        "imgPos": "50% 30%",
+        "alt": "Judging the Private Pitching round of the IMC Club – FTU Generation V recruitment program",
+        "text": "It wasn’t my first time debating or evaluating proposals, but it was definitely my first time sitting face-to-face with candidates as a judge in a recruitment competition, and I was quite nervous!\n\nI was genuinely impressed by all 8 teams. Every proposal was thoughtfully prepared and well-structured. Looking back, I honestly don’t think I could have done something this good at your age. A big thank you to the IMC Club – FTU team for giving me the opportunity to be part of this experience and to reconnect with the incredible energy of youth. Keep shining, everyone!",
+        "hidden": false
+      },
+      {
+        "date": "2026-10",
+        "type": "Academic",
+        "title": "MASTER'S THESIS DEFENSE COMPLETED",
+        "image": "news/1.jpg",
+        "imgPos": "50% 35%",
+        "alt": "At the Master of Marketing thesis defense at the University of Finance – Marketing on 31 October 2026",
+        "text": "Yay! Finally, I can change my LinkedIn bio to MSc Marketing! Last weekend, I marked a new milestone in my academic journey. I successfully defended my final thesis before the committee, and gratefully, I received a Distinction for my thesis. I have spent nearly 2 years working toward this degree, and I am really proud of this learning journey. It was absolutely challenging to balance my corporate life with the study load on weekends, but after all, I achieved it! Special thanks to my energetic class, which motivated me and taught me lots of helpful knowledge. More than that, I really miss the kind spirit and kindness you all shared with me throughout those memorable days. See you all at the Graduation Celebration in March 2027! And that's not the end! This master's degree will be an important step for me to climb to the next stage of my academic dream!",
+        "hidden": false
+      },
+      {
+        "date": "2026-10",
+        "type": "Mentoring",
+        "title": "COZY MARKETING SHARING WITH VSATW",
+        "image": "news/2.jpg",
+        "imgPos": "50% 0%",
+        "alt": "Letter of appreciation from the Vietnamese Student Association in Taiwan after an internal training session",
+        "text": "Thank Vietnamese Student Association in Taiwan - VSATW for inviting me to share with the core teams about marketing and how to apply it in communication for Vietnamese students in Taiwan. I think 2 hours is just a little seed, and the team would spend more time digesting this information and applying it. I hope it works well. Especially, it's also a valuable opportunity for me to understand the real world of Vietnamese students who study abroad and the way they build their community, which is really effective. On the other hand, a cozy sharing session reminds me of my student life more than a decade ago. That was a meaningful period that I experienced, and I hope you will enjoy it as much as I did. Thank you and I hope we can meet in person really soon.",
+        "hidden": false
+      },
+      {
+        "date": "2026-09",
+        "type": "Mentoring",
+        "title": "A NEW CHAPTER: JOINING THE BOARD OF MENTORS",
+        "image": "news/3.png",
+        "imgPos": "",
+        "alt": "Board of Mentors at Trà Đá Mentor",
+        "text": "After one year of being part of the Tra Da Mentor community, I am truly grateful and excited to take on a new role as a Board of Mentors. Beyond being a mentor, this role comes with a greater responsibility to contribute to building a comprehensive mentoring ecosystem, connecting different generations, and bringing together valuable knowledge and experiences. I hope to bring meaningful insights, share practical experiences, and create more value for both mentees and fellow mentors. More importantly, I look forward to learning, growing, and contributing to a community where everyone can inspire and empower one another.",
+        "hidden": false
+      },
+      {
+        "date": "2026-07",
+        "type": "Mentoring",
+        "title": "A NEW OPPORTUNITY TO GIVE BACK: JOINING S-MAZE 2026 AS A JUDGE",
+        "image": "news/4.jpg",
+        "imgPos": "50% 30%",
+        "alt": "Judge introduction poster for S-MAZE 2026",
+        "text": "I am honored to be invited as a Judge for S-MAZE 2026, a national-level Communication Strategy Competition organized by the Integrated Marketing Communications (IMC) Club of Foreign Trade University – Ho Chi Minh City Campus. Focusing on Digital Marketing and Integrated Marketing Communications, S-MAZE provides an exciting platform for young talents to challenge their strategic thinking, creativity, and execution capabilities. With my experience in marketing and brand communications, I hope to contribute practical perspectives, constructive feedback, and valuable insights to the contestants. More importantly, I look forward to witnessing the next generation of marketers turn their ideas into impactful strategies.",
+        "hidden": false
+      },
+      {
+        "date": "2025-07",
+        "type": "Mentoring",
+        "title": "BECOMING A MENTOR AT TRA DA MENTOR",
+        "image": "news/5.jpg",
+        "imgPos": "50% 38%",
+        "alt": "Mentor profile introduction for Trà Đá Mentor Season 12+1",
+        "text": "I am truly grateful to Tra Da Mentor for inviting me to become part of this wonderful community as a mentor. This is my very first mentoring experience, and I am genuinely excited to embrace this new journey. I have always believed that sharing knowledge and experiences is one of the most meaningful ways to create value for others. With over 10 years of experience in marketing, I hope to bring practical insights, share lessons from my professional journey, and support young talents in discovering their potential and pursuing their own paths. At the same time, I believe mentoring is a two-way journey where I can learn, grow, and gain new perspectives from my mentees.",
+        "hidden": false
+      }
+    ],
+    "labels": [
+      {
+        "name": "Mentoring",
+        "background": "#F6DCC5",
+        "text": "#8A4319"
+      },
+      {
+        "name": "Academic",
+        "background": "#D3E6DA",
+        "text": "#24573F"
+      },
+      {
+        "name": "Research",
+        "background": "#DCE3F2",
+        "text": "#2E4A7D"
+      },
+      {
+        "name": "Publication",
+        "background": "#ECDDF0",
+        "text": "#6A3A7A"
+      },
+      {
+        "name": "Volunteer",
+        "background": "#F7EBC4",
+        "text": "#7A5A0E"
+      }
+    ]
+  },
+  "logos": [
+    {
+      "org": "University of Finance – Marketing",
+      "mono": "UFM",
+      "fit": "contain",
+      "src": ""
+    },
+    {
+      "org": "USF Muma College of Business",
+      "mono": "USF",
+      "fit": "cover",
+      "src": ""
+    },
+    {
+      "org": "VNGGames",
+      "mono": "VNG",
+      "fit": "contain",
+      "src": ""
+    },
+    {
+      "org": "MoMo",
+      "mono": "MoMo",
+      "fit": "cover",
+      "src": ""
+    },
+    {
+      "org": "Trà Đá Mentor (non-profit)",
+      "mono": "TĐ",
+      "fit": "cover",
+      "src": ""
+    }
+  ]
+}
