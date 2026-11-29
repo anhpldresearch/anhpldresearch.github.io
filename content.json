@@ -771,7 +771,31 @@
       "en": "Essays and field notes on marketing, research and learning",
       "vi": ""
     },
-    "items": []
+    "items": [
+      {
+        "id": "nmx1n8agr",
+        "slug": "",
+        "status": "draft",
+        "date": "",
+        "updated": "",
+        "title": {
+          "en": "",
+          "vi": ""
+        },
+        "subtitle": {
+          "en": "",
+          "vi": ""
+        },
+        "tags": [],
+        "cover": "",
+        "coverAlt": "",
+        "coverDoodle": "interests",
+        "seoTitle": "",
+        "seoDescription": "",
+        "words": 0,
+        "hasVi": false
+      }
+    ]
   },
   "ui": {
     "readMore": {
@@ -922,6 +946,6 @@
   "languagePopup": {
     "title": "Phiên bản tiếng Việt đang được cập nhật",
     "text": "The Vietnamese version is coming soon. You are viewing the English version.",
-    "button": "Đã hiểu"
+    "button": "OK"
   }
 }
