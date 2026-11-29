@@ -64,4 +64,7 @@ Follow these rules so the admin page keeps working.
   Enter in a bullet/list textarea adds a new row; Shift+Enter makes a line break.
 - Notebook writer (`#nb:<id>`) is a full-screen overlay (`html.nb-full`): title, subtitle, body; floating format bar on selection,
   "+" inserter on empty lines, "Thiết lập" drawer with status, date, slug, tags, cover, SEO and Google preview.
+- Publications: each item has `role` ({en, vi}, the owner's role in the paper) and `showRole` (bool). When `showRole` is true and
+  `role` is not empty, the Publications page shows one line "My role: …" under the authors (label from `ui.myRole`).
+  The admin's `migrate()` adds missing `role`/`showRole`/`ui.myRole` on load, so older content.json files keep working.
 

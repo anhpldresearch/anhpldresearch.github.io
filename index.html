@@ -309,6 +309,8 @@ h2::after{content:"";flex:1;height:2px;background:var(--side);margin-left:0}
 .pub-authors{font-size:.93rem;margin:6px 0 2px}
 .pub-authors strong{font-weight:700;color:var(--accent-ink)}
 .pub-venue{font-size:.91rem;color:var(--muted);font-style:italic}
+.pub-role{font-size:.9rem;margin:2px 0 2px}
+.pub-role span{font-weight:600;color:var(--accent-ink)}
 .pub details{margin-top:8px}
 .pub summary{cursor:pointer;font-size:.86rem;font-weight:500;color:var(--accent-ink);width:max-content;list-style:none}
 .pub summary::-webkit-details-marker{display:none}
@@ -1003,6 +1005,7 @@ function pubList(list){
     return `<li class="pub" id="${pubKey(p)}">
       <p class="pub-title">${main ? `<a href="${esc(main)}" target="_blank" rel="noopener"${(fileEn || fileVi) ? ` data-pdf data-title="${esc(p.title)}"` : ""}>${esc(p.title)}</a>` : esc(p.title)}</p>
       <div class="pub-authors">${boldSelf(p.authors)} (${esc(p.year)})</div>
+      ${p.showRole && String(p.role || "").trim() ? `<div class="pub-role"><span>${esc(UI.myRole || "My role")}:</span> ${esc(p.role)}</div>` : ""}
       <div class="pub-venue">${esc(p.venue)}</div>
       <div class="pub-actions">${pdfBtn(en, UI.pdfEnglish, p)}${pdfBtn(vi, UI.pdfVietnamese, p)}${(!en && !vi) ? `<span class="soon">${esc(UI.pdfComingSoon)}</span>` : ""}${p.doi ? `<a class="btn ghost" href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">DOI</a>` : ""}</div>
       ${p.abstract ? `<details><summary>${esc(UI.abstract)}</summary><p>${rich(p.abstract)}</p></details>` : ""}

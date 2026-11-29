@@ -327,8 +327,6 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sage);bo
 .mp-adv summary .hint{display:inline;font-weight:400}
 .mp-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 16px;border-top:1px solid var(--line);position:sticky;bottom:0;background:var(--paper)}
 .mp-foot .st{margin-left:auto;font-size:.78rem;color:var(--muted)}
-.md-pane .f > label .hint,.md-pane .pair-h .hint{display:none}
-.md-pane .f:focus-within > label .hint,.md-pane .pair:focus-within .pair-h .hint{display:block}
 .content.wide{max-width:1240px}
 @media (max-width:900px){
   .md{display:block;min-height:0}
@@ -515,6 +513,7 @@ ENUMS.logoFit = ENUMS.fit;
 const IMAGE_KEYS = ["photo", "image", "src", "logo", "shareImage"], PDF_KEYS = ["pdfEn", "pdfVi", "cv"], LONG_KEYS = ["bio", "abstract", "text", "seoDescription", "detail", "heroSub", "intro"];
 const DOODLE_OPTIONS = [["interests", "Research interests"], ["skills", "Skills"], ["activities", "Activities"], ["news", "News"]];
 Object.assign(LABELS, {
+  role: "Vai trò của bạn trong bài", showRole: "Hiện dòng vai trò trên website",
   notebook: "Notebook", ui: "Chữ trên giao diện", languagePopup: "Thông báo khi chưa có tiếng Việt",
   alternateNames: "Cách viết tên khác (cho Google)", vietnameseReady: "Bản tiếng Việt đã sẵn sàng", design: "Giao diện",
   font: "Font chữ", progressColor: "Màu thanh tiến độ đọc (trang bài viết)", langColor: "Màu nút English | Tiếng Việt",
@@ -531,9 +530,11 @@ Object.assign(PATH_LABELS, {
   "ui.moreNotes": "Tiêu đề “More notes”", "ui.readNote": "Nút đọc bài", "ui.noNotesInTopic": "Khi lọc chủ đề không có bài", "ui.notesSoon": "Khi chưa có bài nào",
   "ui.share": "Nút Share", "ui.copyLink": "Mục Copy link", "ui.linkCopied": "Khi đã copy link", "ui.moreApps": "Mục chia sẻ qua ứng dụng khác (điện thoại)",
   "ui.shareInvite": "Lời mời chia sẻ cuối bài", "ui.inThisNote": "Tiêu đề mục lục bài", "ui.previous": "Nút bài trước", "ui.next": "Nút bài sau", "ui.aboutMe": "Link “About me”",
-  "ui.updatedOn": "Ngày cập nhật bài ({date})", "ui.noVietnameseVersion": "Thông báo khi bài chưa có bản tiếng Việt"
+  "ui.updatedOn": "Ngày cập nhật bài ({date})", "ui.noVietnameseVersion": "Thông báo khi bài chưa có bản tiếng Việt", "ui.myRole": "Chữ đứng trước vai trò của bạn (trang Publications)"
 });
 Object.assign(HELP, {
+  role: "Một dòng ngắn, ví dụ: Data analysis and manuscript drafting. Hiện dưới tên tác giả ở trang Publications.",
+  showRole: "Tắt với bài bạn là tác giả chính (1st author).",
   vietnameseReady: "Tắt: người xem bấm “Tiếng Việt” sẽ thấy thông báo đang cập nhật. Bật: trang hiện bản tiếng Việt; ô nào chưa dịch sẽ tự hiện tiếng Anh.",
   alternateNames: "Ví dụ tên có dấu. Giúp Google hiểu các cách gõ tên bạn."
 });
@@ -606,6 +607,18 @@ const ico = id => `<svg class="ico"><use href="#i-${id}"/></svg>`;
 const slug = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "file";
 const store = { get: k => localStorage.getItem(k) || sessionStorage.getItem(k), set: (k, v, keep) => { try { (keep ? localStorage : sessionStorage).setItem(k, v); } catch (e) {} }, del: k => { try { localStorage.removeItem(k); sessionStorage.removeItem(k); } catch (e) {} } };
 
+/* Bổ sung các ô mới còn thiếu trong content.json (không đổi nội dung có sẵn) */
+function migrate(d) {
+  const G = d && d.publications && d.publications.groups;
+  if (G) Object.values(G).forEach(g => (g.items || []).forEach((it, i, arr) => {
+    if ("role" in it && "showRole" in it) return;
+    const o = {}; Object.keys(it).forEach(k => { o[k] = it[k]; if (k === "authors") { if (!("role" in it)) o.role = { en: "", vi: "" }; if (!("showRole" in it)) o.showRole = false; } });
+    if (!("role" in o)) o.role = { en: "", vi: "" }; if (!("showRole" in o)) o.showRole = false;
+    arr[i] = o;
+  }));
+  if (d && d.ui && !d.ui.myRole) d.ui.myRole = { en: "My role", vi: "Vai trò của tôi" };
+  return d;
+}
 let CFG = {}, draft = null, baseline = "", baseSha = "", pending = {}, current = "", openItems = new Set();
 
 function toast(msg, bad, ms) {
@@ -1120,7 +1133,7 @@ content.addEventListener("click", async e => {
   const b = e.target.closest("[data-restore]"); if (!b) return;
   if (isDirty() && !confirm("Bạn đang có thay đổi chưa đăng. Mở bản cũ sẽ bỏ các thay đổi đó. Tiếp tục?")) return;
   b.disabled = true; b.textContent = "Đang mở…";
-  try { const { data } = await loadContent(b.dataset.restore); draft = data; pending = {}; markDirty(); toast("Đã mở bản cũ. Kiểm tra rồi bấm “Lưu và đăng” để khôi phục."); go(menuEntries()[0].id); }
+  try { const { data } = await loadContent(b.dataset.restore); draft = migrate(data); pending = {}; markDirty(); toast("Đã mở bản cũ. Kiểm tra rồi bấm “Lưu và đăng” để khôi phục."); go(menuEntries()[0].id); }
   catch (err) { toast(err.message, true); b.disabled = false; b.textContent = "Dùng bản này"; }
 });
 
@@ -1601,7 +1614,7 @@ async function start() {
   $("#login").hidden = true; $("#app").hidden = false;
   try {
     const { data, sha } = await loadContent();
-    draft = data; baseline = JSON.stringify(data); baseSha = sha; markDirty();
+    draft = migrate(data); baseline = JSON.stringify(draft); baseSha = sha; markDirty();
     go(decodeURIComponent(location.hash.slice(1)));
   } catch (e) {
     if (e.status === 401 || e.status === 403 || e.status === 404) { store.del("admin_token"); showLogin(e.message); }
