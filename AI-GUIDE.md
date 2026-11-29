@@ -53,3 +53,15 @@ Follow these rules so the admin page keeps working.
 5. Fonts must support Vietnamese (check the font's "vietnamese" subset on Google Fonts).
 6. Keep `content.json` valid UTF-8 JSON with 2-space indent.
 7. Keep the comment block at the top of `index.html` that points to this guide.
+
+## Admin layout (Dec 2026)
+- Sidebar: groups with sub-pages (About) are collapsed by default; when collapsed only the open sub-page is shown. State in localStorage `adm-menu-open`.
+- Section pages with a main list (`items` arrays whose objects have 4+ keys, and `publications.groups`) are split into
+  zone 1 "Cài đặt chung của mục" (collapsible: show/hide, titles, other settings) and zone 2 "Từng dòng / tin / bài báo"
+  as list (left) + edit pane (right). Selection reuses `openItems`; `mdList()` / `mdPane()` render it. Phone: pane is full-screen.
+- Rarely used keys (`ADV_KEYS`: logoFit, mono, fit) sit under "Tùy chọn khác" in the edit pane.
+- Language switch (English | Tiếng Việt | Song song) controls how EN/VI pairs are shown everywhere; stored in localStorage `adm-lang`.
+  Enter in a bullet/list textarea adds a new row; Shift+Enter makes a line break.
+- Notebook writer (`#nb:<id>`) is a full-screen overlay (`html.nb-full`): title, subtitle, body; floating format bar on selection,
+  "+" inserter on empty lines, "Thiết lập" drawer with status, date, slug, tags, cover, SEO and Google preview.
+
