@@ -141,6 +141,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sage);bo
 .item.open .chev{transform:rotate(180deg)}
 .ibody{padding:4px 16px 16px;border-top:1px solid var(--line)}
 .ibody > .f:first-child{margin-top:12px}
+.thumb.is-logo{object-fit:contain;background:#fff;border:1px solid var(--line);padding:2px}
 .badge{font-size:.72rem;border-radius:4px;padding:1px 7px;font-weight:700;background:var(--sage-soft);color:var(--ink-green)}
 .badge.hid{background:var(--warn-bg);color:var(--warn)}
 .movesel{width:auto;max-width:150px;min-height:30px;padding:3px 6px;font-size:.8rem}
@@ -358,7 +359,8 @@ const LABELS = {
   doi: "DOI", pdfEn: "PDF English", pdfVi: "PDF Vietnamese", abstract: "Tóm tắt (abstract)",
   shownFirst: "Số tin hiện trước nút “Show all”", labels: "Nhãn tin và màu", background: "Màu nền", text: "Nội dung",
   date: "Tháng", type: "Nhãn", image: "Ảnh", imgPos: "Căn ảnh trong khung", alt: "Mô tả ảnh",
-  mono: "Chữ viết tắt (khi không có logo)", fit: "Kiểu hiển thị logo", src: "Ảnh logo"
+  mono: "Chữ viết tắt (khi không có logo)", fit: "Kiểu hiển thị logo", src: "Ảnh logo",
+  logo: "Logo", logoFit: "Kiểu hiển thị logo", shareImage: "Ảnh khi chia sẻ link trang chủ", shareImageAlt: "Mô tả ảnh chia sẻ"
 };
 /* Nhãn riêng theo vị trí (đè lên LABELS khi trùng) */
 const PATH_LABELS = {
@@ -375,7 +377,11 @@ const HELP = {
   date: "Dạng 2026-12 (năm-tháng), hoặc chỉ năm: 2026.", text: "Nhấn Enter 2 lần để sang đoạn mới. Nên dưới 300 chữ.",
   alt: "Một câu mô tả ảnh, giúp Google hiểu ảnh.", shownFirst: "0 = hiện tất cả.", link: "Không bắt buộc.", doi: "Ví dụ 10.1234/abcd.2027.001. Không bắt buộc.",
   seoTitle: "Hiện trên kết quả Google và khi chia sẻ link.", seoDescription: "Khoảng 150 ký tự.",
-  updated: "Ví dụ: December 2026.", menuLabel: "Chữ hiện trên thanh menu trên cùng."
+  updated: "Ví dụ: December 2026.", menuLabel: "Chữ hiện trên thanh menu trên cùng.",
+  logo: "PNG nền trong suốt là đẹp nhất. Để trống = mượn logo của dòng khác cùng tên tổ chức, nếu không có thì hiện chữ viết tắt.",
+  mono: "Chỉ hiện khi dòng này chưa có logo.",
+  shareImage: "Ảnh hiện khi bạn gửi link phamlamduyanh.com qua LinkedIn, Zalo, Messenger… Ảnh sẽ được tự cắt về khung ngang 1200×630. Để trống = dùng ảnh mặc định og-image.png.",
+  shareImageAlt: "Một câu mô tả ảnh chia sẻ, ví dụ: Pham Lam Duy Anh — Academic journey."
 };
 const SECTION_NOTES = {
   "about.publications": "Mục này tự lấy các bài báo từ trang Publications (trừ nhóm Master’s thesis), nên bạn không cần nhập lại. Sửa bài báo ở trang Publications.",
@@ -383,7 +389,8 @@ const SECTION_NOTES = {
   "site": "Các thiết lập chung cho cả website."
 };
 const ENUMS = { fit: [["contain", "Có viền trắng (logo ngang)"], ["cover", "Lấp đầy ô (logo vuông)"]] };
-const IMAGE_KEYS = ["photo", "image", "src"], PDF_KEYS = ["pdfEn", "pdfVi", "cv"], LONG_KEYS = ["bio", "abstract", "text", "seoDescription", "detail", "heroSub", "intro"];
+ENUMS.logoFit = ENUMS.fit;
+const IMAGE_KEYS = ["photo", "image", "src", "logo", "shareImage"], PDF_KEYS = ["pdfEn", "pdfVi", "cv"], LONG_KEYS = ["bio", "abstract", "text", "seoDescription", "detail", "heroSub", "intro"];
 const DOODLE_OPTIONS = [["interests", "Research interests"], ["skills", "Skills"], ["activities", "Activities"], ["news", "News"]];
 Object.assign(LABELS, {
   notebook: "Notebook", ui: "Chữ trên giao diện", languagePopup: "Thông báo khi chưa có tiếng Việt",
@@ -621,12 +628,18 @@ function strList(p, arr) {
 
 function itemTitle(o) {
   if (!o || typeof o !== "object") return String(o);
-  const main = tx(o.title) || tx(o.org) || tx(o.name) || tx(o.authors) || tx(o.label) || Object.values(o).map(tx).find(x => x.trim()) || "(chưa có tên)";
+  const main = tx(o.title) || tx(o.org) || tx(o.name) || tx(o.authors) || tx(o.label) || Object.entries(o).filter(([kk]) => !["logo", "logoFit", "mono", "imgPos", "fit", "src", "hidden", "show"].includes(kk)).map(([, x]) => tx(x)).find(x => x.trim()) || "(chưa có tên)";
   const pre = tx(o.date) || tx(o.year) || tx(o.when) || "";
   const extra = o.org && o.pos ? " — " + tx(o.pos) : "";
   return { pre, main: main + extra };
 }
-function thumbOf(o) { const src = o && (o.image || o.src); return src ? urlOf(src) : ""; }
+function thumbOf(o) { const src = o && (o.image || o.src || o.logo || ("logo" in o ? sameOrgLogo(o.org, o) : "")); return src ? urlOf(src) : ""; }
+/* Logo của một dòng khác cùng tên tổ chức (Education / Experience / Activities) */
+function sameOrgLogo(org, self) {
+  if (!org || !draft || !draft.about) return "";
+  const all = ["education", "experience", "activities"].flatMap(s => (draft.about[s] && draft.about[s].items) || []);
+  const x = all.find(e => e !== self && e.org === org && e.logo); return x ? x.logo : "";
+}
 function urlOf(path) { if (!path) return ""; if (pending[path]) return pending[path].dataUrl || ""; return /^(https?:|data:)/.test(path) ? path : "/" + path.replace(/^\//, ""); }
 
 function objList(p, arr) {
@@ -639,7 +652,7 @@ function objList(p, arr) {
     return `<div class="item ${open ? "open" : ""} ${hid ? "is-hidden" : ""}" data-item='${esc(JSON.stringify(ip))}' data-i="${i}" data-listp='${P}'>
       <div class="ihead" data-act="toggle" data-p='${esc(JSON.stringify(ip))}'>
         <span class="handle" draggable="true" title="Kéo để đổi thứ tự" aria-hidden="true">${ico("grip")}</span>
-        ${"image" in o || "src" in o ? (th ? `<img class="thumb" src="${esc(th)}" alt="">` : `<span class="thumb"></span>`) : ""}
+        ${"image" in o || "src" in o || "logo" in o ? (th ? `<img class="thumb${"logo" in o ? " is-logo" : ""}" src="${esc(th)}" alt="">` : `<span class="thumb"></span>`) : ""}
         <span class="ititle">${t.pre ? `<small>${esc(t.pre)}</small>` : ""}${esc(t.main)}</span>
         ${hid ? `<span class="badge hid">Đang ẩn</span>` : ""}
         ${pubGroup ? `<select class="movesel" data-act="move" data-p='${P}' data-i="${i}" title="Chuyển sang nhóm khác" aria-label="Chuyển sang nhóm khác"><option value="">Chuyển nhóm…</option>${groups.filter(g => g !== p[2]).map(g => `<option value="${g}">${esc(tx(draft.publications.groups[g].label) || labelFor([g]))}</option>`).join("")}</select>` : ""}
@@ -666,15 +679,20 @@ function blankLike(v) {
 
 /* ---------------- Media fields ---------------- */
 function imageField(p, v, lab) {
-  const P = esc(JSON.stringify(p)), k = p[p.length - 1], url = urlOf(v), contain = k === "src";
-  const empty = k === "photo" ? "Đang dùng ảnh có sẵn trong trang" : p[0] === "logos" ? "Đang dùng logo có sẵn trong trang (hoặc chữ viết tắt)" : "Chưa có ảnh";
+  const P = esc(JSON.stringify(p)), k = p[p.length - 1], contain = k === "src" || k === "logo";
+  const parent = getAt(draft, p.slice(0, -1)) || {};
+  const borrowed = k === "logo" && !v ? sameOrgLogo(parent.org, parent) : "";
+  const fallback = borrowed || (k === "shareImage" && !v ? "og-image.png" : "");
+  const url = urlOf(v || fallback);
+  const empty = k === "photo" ? "Đang dùng ảnh có sẵn trong trang" : p[0] === "logos" ? "Đang dùng logo có sẵn trong trang (hoặc chữ viết tắt)" : k === "logo" ? "Chưa có logo — đang hiện chữ viết tắt" : "Chưa có ảnh";
+  const note = borrowed ? "Đang mượn logo của dòng khác cùng tên tổ chức." : k === "shareImage" && !v ? "Đang dùng ảnh mặc định (og-image.png)." : "";
   return `<div class="f">${lab}<div class="media">
     <div class="pv ${contain ? "contain" : ""}">${url ? `<img src="${esc(url)}" alt="" ${p.includes("news") ? `style="object-position:${esc(getAt(draft, [...p.slice(0, -1), "imgPos"]) || "50% 50%")}"` : ""}>` : `<span style="padding:8px">${empty}</span>`}</div>
     <div class="acts">
       <label class="b sm" style="width:max-content">${ico("upload")}${v ? "Đổi ảnh" : "Tải ảnh lên"}<input type="file" accept="image/*" hidden data-upload="image" data-p='${P}'></label>
       ${v ? `<button class="b sm ghost danger" type="button" data-act="clear" data-p='${P}' style="width:max-content">Bỏ ảnh</button>` : ""}
-      ${v ? `<span class="path">${esc(v)}${pending[v] ? " · chưa đăng" : ""}</span>` : ""}
-      <span class="hint">Ảnh sẽ được tự thu nhỏ cho trang tải nhanh.</span>
+      ${v ? `<span class="path">${esc(v)}${pending[v] ? " · chưa đăng" : ""}</span>` : note ? `<span class="path">${esc(note)}</span>` : ""}
+      ${HELP[k] ? "" : `<span class="hint">Ảnh sẽ được tự thu nhỏ cho trang tải nhanh.</span>`}
     </div></div></div>`;
 }
 function pdfField(p, v, lab) {
@@ -706,17 +724,28 @@ async function processImage(file, maxW, keepPng) {
   const blob = await new Promise(r => cv.toBlob(r, png ? "image/png" : "image/jpeg", .86));
   return { bytes: new Uint8Array(await blob.arrayBuffer()), ext: png ? "png" : "jpg", mime: png ? "image/png" : "image/jpeg" };
 }
+/* Ảnh chia sẻ link: cắt giữa về khung 1200×630 (tỉ lệ LinkedIn / Facebook / Zalo dùng) */
+async function processShare(file) {
+  const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(file); });
+  const W = 1200, H = 630, s = Math.max(W / img.naturalWidth, H / img.naturalHeight);
+  const w = img.naturalWidth * s, h = img.naturalHeight * s;
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const cx = cv.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0, 0, W, H);
+  cx.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
+  const blob = await new Promise(r => cv.toBlob(r, "image/jpeg", .88));
+  return { bytes: new Uint8Array(await blob.arrayBuffer()), ext: "jpg", mime: "image/jpeg" };
+}
 async function handleUpload(input) {
   const p = JSON.parse(input.dataset.p), file = input.files[0]; if (!file) return;
   const k = p[p.length - 1], stamp = new Date().toISOString().slice(0, 10).replace(/-/g, "") + "-" + Math.random().toString(36).slice(2, 6);
   try {
     let path, rec;
     if (input.dataset.upload === "image") {
-      const isNews = p[0] === "news", isLogo = p[0] === "logos";
-      const r = await processImage(file, isLogo ? 400 : k === "photo" ? 1000 : 1600, isLogo);
+      const isNews = p[0] === "news", isLogo = p[0] === "logos" || k === "logo", isShare = k === "shareImage";
+      const r = isShare ? await processShare(file) : await processImage(file, isLogo ? 400 : k === "photo" ? 1000 : 1600, isLogo);
       const parent = getAt(draft, p.slice(0, -1)) || {};
       const base = slug(parent.title || parent.org || parent.name || file.name.replace(/\.\w+$/, ""));
-      path = isNews ? `news/${(parent.date || "").replace(/[^0-9-]/g, "") || "news"}-${base}-${stamp}.${r.ext}` : isLogo ? `images/logos/${base}-${stamp}.${r.ext}` : `images/${k}-${stamp}.${r.ext}`;
+      path = isNews ? `news/${(parent.date || "").replace(/[^0-9-]/g, "") || "news"}-${base}-${stamp}.${r.ext}` : isLogo ? `images/logos/${base}-${stamp}.${r.ext}` : isShare ? `images/share-${stamp}.${r.ext}` : `images/${k}-${stamp}.${r.ext}`;
       rec = { b64: bytesToB64(r.bytes), dataUrl: `data:${r.mime};base64,${bytesToB64(r.bytes)}`, size: r.bytes.length };
     } else {
       if (file.size > 25e6) return toast("File lớn hơn 25MB. Hãy nén PDF trước khi tải lên.", true);
@@ -777,7 +806,7 @@ content.addEventListener("click", e => {
   if (act === "collapse") { arr.forEach((_, j) => openItems.delete(pkey([...p, j]))); return renderPage(); }
   if (act === "copyen") { const v = getAt(draft, p); v.vi = v.en; markDirty(); renderPage(); return; }
   if (act === "addstr") { arr.push(listWantsI18n(p) ? { en: "", vi: "" } : ""); markDirty(); renderPage(); const rows = content.querySelectorAll(`[data-list='${CSS.escape(b.dataset.p)}'] textarea`); rows[rows.length - 1]?.focus(); return; }
-  if (act === "addobj") { const tmpl = arr.length ? blankLike(arr[0]) : {}; if (p[0] === "news" && "date" in tmpl) tmpl.date = new Date().toISOString().slice(0, 7); arr.unshift(tmpl); shiftOpen(p, 0, 1); openItems.add(pkey([...p, 0])); markDirty(); renderPage(); content.querySelector(".item.open input, .item.open textarea")?.focus(); return; }
+  if (act === "addobj") { const tmpl = arr.length ? blankLike(arr[0]) : {}; if (p[0] === "news" && "date" in tmpl) tmpl.date = new Date().toISOString().slice(0, 7); if ("logoFit" in tmpl) tmpl.logoFit = "contain"; arr.unshift(tmpl); shiftOpen(p, 0, 1); openItems.add(pkey([...p, 0])); markDirty(); renderPage(); content.querySelector(".item.open input, .item.open textarea")?.focus(); return; }
   if (act === "up" && i > 0) { swap(arr, i, i - 1, p); }
   else if (act === "down" && i < arr.length - 1) { swap(arr, i, i + 1, p); }
   else if (act === "dup") { arr.splice(i + 1, 0, clone(arr[i])); shiftOpen(p, i + 1, 1); }
@@ -1182,12 +1211,18 @@ function personLd(D, prev) {
   const p = Object.assign({}, prev || {}, { "@context": "https://schema.org", "@type": "Person", name: S.name, url: SITE_URL + "/" });
   if ((D.site.alternateNames || []).length) p.alternateName = D.site.alternateNames;
   if (c.email) p.email = "mailto:" + c.email;
+  p.image = shareImg(D);
   p.sameAs = [c.linkedin, c.orcid, c.scholar, c.researchgate].filter(Boolean);
   return p;
 }
 const between = (h, a, b, val) => { const i = h.indexOf(a), j = h.indexOf(b); if (i < 0 || j < i) return h; return h.slice(0, i + a.length) + val + h.slice(j); };
+const shareImg = D => absUrl((D.site && D.site.shareImage) || "og-image.png");
 function patchIndex(html, D) {
   html = patchSeo(html, D.site.seoTitle, D.site.seoDescription || "");
+  const img = shareImg(D), alt = esc(D.site.shareImageAlt || D.about.summary.name || "");
+  html = html.replace(/(<meta property="og:image" content=")[^"]*(")/, (m, x, y) => x + img + y)
+             .replace(/(<meta name="twitter:image" content=")[^"]*(")/, (m, x, y) => x + img + y)
+             .replace(/(<meta property="og:image:alt" content=")[^"]*(")/, (m, x, y) => x + alt + y);
   const i = html.indexOf("<!--LD:START-->"), j = html.indexOf("<!--LD:END-->");
   if (i >= 0 && j > i) { let prev = {}; try { prev = JSON.parse(html.slice(i, j).replace(/^[\s\S]*?<script[^>]*>/, "").replace(/<\/script>[\s\S]*$/, "")); } catch (e) {} html = between(html, "<!--LD:START-->", "<!--LD:END-->", `\n<script type="application/ld+json">\n${JSON.stringify(personLd(D, prev), null, 2)}\n<\/script>\n`); }
   return between(html, "<!--SEO:START-->", "<!--SEO:END-->", seoBlock(D));
@@ -1195,7 +1230,7 @@ function patchIndex(html, D) {
 function buildPostPage(indexHtml, D, it, body) {
   const name = D.about.summary.name, url = `${SITE_URL}/notebook/${it.slug}/`;
   const title = it.seoTitle || tx(it.title), desc = it.seoDescription || tx(it.subtitle) || textOf(body.en).slice(0, 155);
-  const img = it.cover ? absUrl(it.cover) : SITE_URL + "/og-image.png";
+  const img = it.cover ? absUrl(it.cover) : shareImg(D);
   let h = indexHtml.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="/">');
   const set = (re, val) => { h = h.replace(re, (m, a, b) => a + val + b); };
   set(/(<title>)[\s\S]*?(<\/title>)/, esc(`${title} | ${name}`));

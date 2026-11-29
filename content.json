@@ -7,6 +7,8 @@
     },
     "seoTitle": "Pham Lam Duy Anh (Phạm Lâm Duy Anh) – Marketing Researcher, Vietnam",
     "seoDescription": "Pham Lam Duy Anh – marketing researcher in Ho Chi Minh City, Vietnam. Quantitative, social, digital and AI marketing research, publications and news.",
+    "shareImage": "",
+    "shareImageAlt": "Pham Lam Duy Anh — Academic journey",
     "alternateNames": [
       "Phạm Lâm Duy Anh",
       "Duy Anh Pham Lam"
@@ -83,6 +85,9 @@
       "items": [
         {
           "org": "University of Finance – Marketing",
+          "logo": "images/logos/ufm.png",
+          "logoFit": "contain",
+          "mono": "UFM",
           "place": {
             "en": "Ho Chi Minh City",
             "vi": ""
@@ -117,6 +122,9 @@
         },
         {
           "org": "University of Finance – Marketing",
+          "logo": "images/logos/ufm.png",
+          "logoFit": "contain",
+          "mono": "UFM",
           "place": {
             "en": "Ho Chi Minh City",
             "vi": ""
@@ -173,6 +181,9 @@
       "items": [
         {
           "org": "USF Muma College of Business",
+          "logo": "images/logos/usf-muma.png",
+          "logoFit": "cover",
+          "mono": "USF",
           "place": {
             "en": "Remote",
             "vi": ""
@@ -207,6 +218,9 @@
         },
         {
           "org": "VNGGames",
+          "logo": "images/logos/vnggames.png",
+          "logoFit": "contain",
+          "mono": "VNG",
           "place": {
             "en": "Ho Chi Minh City",
             "vi": ""
@@ -233,6 +247,9 @@
         },
         {
           "org": "MoMo",
+          "logo": "images/logos/momo.png",
+          "logoFit": "cover",
+          "mono": "MoMo",
           "place": {
             "en": "Ho Chi Minh City",
             "vi": ""
@@ -332,6 +349,9 @@
       "items": [
         {
           "org": "Trà Đá Mentor (non-profit)",
+          "logo": "images/logos/tra-da-mentor.png",
+          "logoFit": "cover",
+          "mono": "TĐ",
           "place": {
             "en": "Remote",
             "vi": ""
@@ -354,6 +374,9 @@
         },
         {
           "org": "Trà Đá Mentor (non-profit)",
+          "logo": "images/logos/tra-da-mentor.png",
+          "logoFit": "cover",
+          "mono": "TĐ",
           "place": {
             "en": "Remote",
             "vi": ""
@@ -750,38 +773,6 @@
     },
     "items": []
   },
-  "logos": [
-    {
-      "org": "University of Finance – Marketing",
-      "mono": "UFM",
-      "fit": "contain",
-      "src": ""
-    },
-    {
-      "org": "USF Muma College of Business",
-      "mono": "USF",
-      "fit": "cover",
-      "src": ""
-    },
-    {
-      "org": "VNGGames",
-      "mono": "VNG",
-      "fit": "contain",
-      "src": ""
-    },
-    {
-      "org": "MoMo",
-      "mono": "MoMo",
-      "fit": "cover",
-      "src": ""
-    },
-    {
-      "org": "Trà Đá Mentor (non-profit)",
-      "mono": "TĐ",
-      "fit": "cover",
-      "src": ""
-    }
-  ],
   "ui": {
     "readMore": {
       "en": "Read more",

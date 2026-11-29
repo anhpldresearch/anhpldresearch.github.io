@@ -24,8 +24,15 @@ Follow these rules so the admin page keeps working.
 - On every save the admin also rewrites, in index.html, the text between `<!--SEO:START-->` and
   `<!--SEO:END-->` (static summary for search engines) and between `<!--LD:START-->` and
   `<!--LD:END-->` (Person JSON-LD), plus `sitemap.xml` and `feed.xml`.
-- Images: `news/`, `images/`, `images/notebook/`; PDFs: `papers/`. The portrait and original logos
-  are embedded as base64 near the end of index.html (PHOTO_EMBED, LOGO_EMBED).
+- Images: `news/`, `images/`, `images/notebook/`, `images/logos/`; PDFs: `papers/`. The default portrait
+  is embedded as base64 near the end of index.html (PHOTO_EMBED); it is used only while `about.summary.photo` is empty.
+- Logos: every entry in `about.education/experience/activities.items` has its own `logo` (image path),
+  `logoFit` ("contain" = white box for wide logos, "cover" = fill for square logos) and `mono` (initials shown
+  when there is no logo). An entry without a logo borrows the logo of another entry with the same `org`.
+  The old top-level `logos` list and LOGO_EMBED were removed (Nov 2026); `logoBox()` still reads `logos` if present.
+- Share image: `site.shareImage` (empty = `og-image.png`) and `site.shareImageAlt`. On save the admin writes them
+  into og:image / twitter:image / og:image:alt and the Person JSON-LD `image`; Notebook posts without a cover use it too.
+  The admin crops uploads to 1200×630.
 
 ## Rules
 
