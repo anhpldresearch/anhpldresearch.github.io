@@ -428,6 +428,11 @@
         "items": [
           {
             "authors": "Le Bich Tran, Pham Ngoc Duong, Pham Lam Duy Anh",
+            "role": {
+              "en": "Data Analysis",
+              "vi": ""
+            },
+            "showRole": true,
             "year": "2026, November",
             "title": {
               "en": "Subjective norm, tuition provider reputation, and intention to pursue the ICAEW qualification at a tuition provider: Evidence from Vietnam",
@@ -449,6 +454,11 @@
           },
           {
             "authors": "Nguyen Thi Thanh Hien, Tran Le Phuoc Ha, Nguyen Dinh Manh, Pham Lam Duy Anh, Dang Nguyen Xuan Tien",
+            "role": {
+              "en": "Data Analysis & Manuscript drafting",
+              "vi": ""
+            },
+            "showRole": true,
             "year": "2026, March",
             "title": {
               "en": "AI-enabled recruitment as the branding touchpoint: How psychological contract fulfillment and employer brand equity shape employer attractiveness and intention to apply in Vietnam and Taiwan",
@@ -470,6 +480,11 @@
           },
           {
             "authors": "Pham Lam Duy Anh & Le Thi Nhi",
+            "role": {
+              "en": "",
+              "vi": ""
+            },
+            "showRole": false,
             "year": "2025, December",
             "title": {
               "en": "The role of digital transformation in promoting the circular economy at Vinamilk (2018–2024)",
@@ -500,6 +515,11 @@
         "items": [
           {
             "authors": "Pham Lam Duy Anh",
+            "role": {
+              "en": "",
+              "vi": ""
+            },
+            "showRole": false,
             "year": "2026",
             "title": {
               "en": "From algorithms to human experience: A bibliometric analysis of AI-powered recommendation trends in digital marketing (2018–2025)",
@@ -530,6 +550,11 @@
         "items": [
           {
             "authors": "Pham Lam, D. A. & Tran, N. K. H.",
+            "role": {
+              "en": "",
+              "vi": ""
+            },
+            "showRole": false,
             "year": "2026",
             "title": {
               "en": "The impact of AI-powered recommendation on continuance intention to use e-wallet: Empirical evidence from Vietnam",
@@ -560,6 +585,11 @@
         "items": [
           {
             "authors": "Pham Lam Duy Anh & Tran Nguyen Khanh Hai",
+            "role": {
+              "en": "",
+              "vi": ""
+            },
+            "showRole": false,
             "year": "2026",
             "title": {
               "en": "Enhancing users’ continuance intention toward the MoMo e-wallet through AI-powered recommendations",
@@ -941,6 +971,10 @@
     "noVietnameseVersion": {
       "en": "This note is not yet available in Vietnamese, so you are reading the English version.",
       "vi": "Bài này chưa có bản tiếng Việt, bạn đang đọc bản tiếng Anh."
+    },
+    "myRole": {
+      "en": "My role",
+      "vi": "Vai trò của tôi"
     }
   },
   "languagePopup": {
