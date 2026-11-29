@@ -1,37 +1,43 @@
 # Guide for AI assistants editing this website
 
 Site: https://phamlamduyanh.com (GitHub Pages, repo anhpldresearch/anhpldresearch.github.io).
-The owner is not an engineer and edits content through the admin page at /admin/.
-Please follow these rules so the admin page keeps working.
+The owner is not an engineer and edits everything through the admin page at /admin/.
+Follow these rules so the admin page keeps working.
 
 ## How the site is built
 
-- `content.json` holds ALL text content: names, bio, contacts, education, experience,
-  skills, activities, publications, news, logos, section titles and on/off switches.
-- `index.html` holds the design (CSS) and the code that reads `content.json`
-  (function `toProfile()` maps the JSON, function `renderSite()` draws the page).
-- `admin/index.html` is the admin page. It reads `content.json` and builds its forms
-  automatically from the structure of the JSON. It saves back to GitHub with the
-  owner's token.
-- Images: `news/` (news photos), `images/` (photo, logos), `papers/` (PDFs).
-  The portrait and the original logos are also embedded as base64 near the end of
-  `index.html` (PHOTO_EMBED, LOGO_EMBED) and are used when the JSON field is empty.
+- `content.json` holds ALL content: profile, sections, publications, news, Notebook post list,
+  interface strings (`ui`), design choices (`site.design`) and on/off switches (`show`, `hidden`).
+- Bilingual text is stored as `{"en": "...", "vi": "..."}`. The site shows English by default;
+  Vietnamese is used only when `site.vietnameseReady` is true and the visitor picks "Tiếng Việt".
+  An empty `vi` falls back to `en`. Plain strings (emails, links, dates, file paths) are shared.
+- `index.html` holds the design (CSS) and the code that reads `content.json`:
+  `localize()` picks the language, `toProfile()` maps the JSON, `renderSite()` draws the page.
+- `admin/index.html` builds its forms automatically from the shape of `content.json`
+  (bilingual objects become side-by-side English | Tiếng Việt fields). It commits to GitHub
+  with the owner's token. Add a Vietnamese label for any new key in `LABELS` / `PATH_LABELS`.
+- Notebook posts: metadata lives in `content.json > notebook.items`; the article body lives in
+  `notebook/_src/<id>.json` as `{"en": html, "vi": html}`. When a post is published, the admin
+  generates `notebook/<slug>/index.html`: a copy of index.html with `<base href="/">`,
+  post-specific <title>/meta/Open Graph/JSON-LD, the article as static HTML for Google,
+  and `window.__NB_POST` so the page opens straight on the article.
+- On every save the admin also rewrites, in index.html, the text between `<!--SEO:START-->` and
+  `<!--SEO:END-->` (static summary for search engines) and between `<!--LD:START-->` and
+  `<!--LD:END-->` (Person JSON-LD), plus `sitemap.xml` and `feed.xml`.
+- Images: `news/`, `images/`, `images/notebook/`; PDFs: `papers/`. The portrait and original logos
+  are embedded as base64 near the end of index.html (PHOTO_EMBED, LOGO_EMBED).
 
 ## Rules
 
-1. Never hard-code content (names, bio, news, papers…) into `index.html`.
-   Read it from `content.json`.
-2. Changing the design (colors, fonts, layout) only touches `index.html`.
-   Keep `toProfile()`, `renderSite()` and the loader script at the end of the file
-   working, including the `?preview` mode used by the admin preview.
-3. Adding a new section or field:
-   - add it to `content.json` in the matching place. A section is an object with
-     `"show": true` and `"label": "Title"`; lists of entries go in `"items": [...]`;
-     each list entry may have `"hidden": false`;
-   - render it in `index.html` (respect `show` and `hidden`);
-   - optionally add a Vietnamese label for the new key in `LABELS` (and a hint in
-     `HELP`) inside `admin/index.html`. Without it the admin still shows the field,
-     using the raw key name.
-4. Keep `content.json` valid JSON (UTF-8, 2-space indent). Do not rename existing keys
-   unless you also update `toProfile()` in `index.html`.
-5. Keep the comment block at the top of `index.html` that points to this guide.
+1. Never hard-code content into `index.html`; read it from `content.json`.
+2. Keep these intact in `index.html`: the `<!--SEO:START/END-->` and `<!--LD:START/END-->` markers,
+   the `<meta charset="utf-8">` line, the canonical/og/twitter meta tags, `localize()`,
+   `toProfile()`, `renderSite()`, `renderPost()` and the loader script (including `?preview`).
+3. Changing the design only touches `index.html`. Afterwards the owner opens Admin › Notebook ›
+   "Cập nhật lại trang của tất cả bài" and saves, so published post pages get the new design.
+4. Adding a section or field: add it to `content.json` (sections get `"show": true` and a bilingual
+   `"label"`; lists use `"items"`; entries may have `"hidden": false`), render it in `index.html`,
+   and optionally add Vietnamese labels in `admin/index.html`.
+5. Fonts must support Vietnamese (check the font's "vietnamese" subset on Google Fonts).
+6. Keep `content.json` valid UTF-8 JSON with 2-space indent.
+7. Keep the comment block at the top of `index.html` that points to this guide.

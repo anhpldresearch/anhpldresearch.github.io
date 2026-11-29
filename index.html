@@ -28,6 +28,7 @@
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://phamlamduyanh.com/">
 <!-- SEO: thông tin "danh thiếp" cho Google. Khi có ORCID / Google Scholar, thêm link vào danh sách sameAs -->
+<!--LD:START-->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -45,6 +46,7 @@
   "sameAs": ["https://www.linkedin.com/in/phamlamduyanh/"]
 }
 </script>
+<!--LD:END-->
 <!-- Icon trên tab trình duyệt -->
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -66,7 +68,8 @@
 <meta name="twitter:image" content="https://phamlamduyanh.com/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..700,50&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="alternate" type="application/rss+xml" title="Notebook – Pham Lam Duy Anh" href="https://phamlamduyanh.com/feed.xml">
 <style>
 /* ============================================================
    THEME — Forest & sage. Đổi màu ở đây (chỉ một bản sáng)
@@ -77,8 +80,8 @@
   --paper:#FFFFFF; --gutter:#F2F7F3; --surface:#F4F7F5; --ink:#1F2A26; --muted:#5B6661; --line:#E3EAE6;
   --side:#1F3A33; --side-2:#2E5148; --side-ink:#FFFFFF; --side-muted:#B3C8BD;
   --accent:#93B9A0; --accent-ink:#3E7A5C; --on-accent:#1F3A33;
-  --head:"Sora", "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
-  --sans:"DM Sans", "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+  --head:"Fraunces", Georgia, "Times New Roman", serif;
+  --sans:"Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
   --hdr:260px;
   color-scheme:light;
   box-sizing:border-box;
@@ -468,6 +471,136 @@ main .page-hero{margin:0 -32px}
 .filters button[aria-pressed="true"][style]{background:var(--tag-bg);border-color:var(--tag-fg);color:var(--tag-fg)}
 html.loading #main,html.loading #footer{visibility:hidden}
 .news-all{margin-top:18px}
+
+/* ===== Notebook (mockup) ===== */
+.lang{display:inline-flex;border:1px solid rgba(255,255,255,.3);border-radius:5px;overflow:hidden;margin-left:14px;font-family:var(--head);font-size:.74rem;flex:none}
+.lang button{font:inherit;background:none;border:0;color:var(--side-muted);padding:4px 9px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);font-weight:600}
+.topbar-in{gap:14px}.topbar nav.toc{margin-left:auto}
+
+.prose{font-family:var(--prose,var(--sans))}
+html[data-font="A"]{--head:"Fraunces",Georgia,serif;--sans:"Be Vietnam Pro",system-ui,sans-serif}
+html[data-font="A"] :is(.hero-title,.post-title,.name,.nb-feature h3,.nb-row h3,.prose h2,main h2,.brand){font-variation-settings:"SOFT" 50;font-weight:600}
+html[data-font="B"]{--head:"Bricolage Grotesque",system-ui,sans-serif;--sans:"Be Vietnam Pro",system-ui,sans-serif}
+html[data-font="C"]{--head:"Fraunces",Georgia,serif;--sans:"Be Vietnam Pro",system-ui,sans-serif;--prose:"Lora",Georgia,serif}
+html[data-font="C"] :is(.hero-title,.post-title,.name,.nb-feature h3,.nb-row h3,.prose h2,main h2,.brand){font-variation-settings:"SOFT" 50;font-weight:600}
+html[data-bar="mustard"] .nb-progress{background:linear-gradient(90deg,#F0C35A,#D99A1E);box-shadow:0 1px 6px rgba(217,154,30,.5)}
+html[data-bar="teal"] .nb-progress{background:linear-gradient(90deg,#5CC8BA,#1F8A7E);box-shadow:0 1px 6px rgba(31,138,126,.5)}
+html[data-bar="forest"] .nb-progress{background:#1F3A33;box-shadow:none;height:5px}
+html[data-lang-color="mustard"] .lang{border-color:#E2B04A}
+html[data-lang-color="mustard"] .lang button{color:#F3E2B5}
+html[data-lang-color="mustard"] .lang button[aria-pressed="true"]{background:#E2B04A;color:#1F3A33}
+html[data-lang-color="cream"] .lang{border-color:#F3E9D2}
+html[data-lang-color="cream"] .lang button{color:#D9D2BF}
+html[data-lang-color="cream"] .lang button[aria-pressed="true"]{background:#F3E9D2;color:#1F3A33}
+html[data-lang-color="white"] .lang{border-color:rgba(255,255,255,.7)}
+html[data-lang-color="white"] .lang button{color:#fff}
+html[data-lang-color="white"] .lang button[aria-pressed="true"]{background:#fff;color:#1F3A33}
+
+.vi-pop[hidden]{display:none}
+.vi-pop{position:fixed;inset:0;z-index:80;background:rgba(10,20,16,.45);display:flex;align-items:center;justify-content:center;padding:20px}
+.vi-box{background:var(--paper);border-radius:12px;border-top:5px solid var(--accent);padding:26px 26px 22px;width:min(380px,100%);text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.vi-box p{margin:0}
+.vi-box .h{font-family:var(--head);font-weight:600;font-size:1.06rem;margin-bottom:6px}
+.vi-box .s{color:var(--muted);font-size:.9rem;margin-bottom:18px}
+.vi-box button{font-family:var(--head);font-weight:600;font-size:.88rem;background:var(--side);color:#fff;border:0;border-radius:6px;padding:9px 22px;cursor:pointer}
+
+.nb-cover{background:color-mix(in srgb,var(--accent) 22%,var(--paper));display:flex;align-items:center;justify-content:center;overflow:hidden}
+.nb-cover .doodle{margin:0;padding:12px 18px;width:100%;align-self:center}
+.nb-meta{font-family:var(--head);font-size:.78rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+.nb-tags{display:flex;flex-wrap:wrap;gap:6px}
+.nb-tags .tag{font-family:var(--head)}
+.nb-feature{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);border:1px solid var(--line);border-radius:10px;overflow:hidden;color:inherit;margin-bottom:34px;transition:border-color .15s}
+.nb-feature:hover,.nb-row:hover{text-decoration:none;border-color:var(--accent)}
+.nb-feature .nb-cover{border-right:3px solid var(--accent);min-height:280px}
+.nb-feature-body{padding:28px 30px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.nb-kicker{font-family:var(--head);font-weight:600;font-size:.78rem;color:var(--accent-ink)}
+.nb-feature h3{font-family:var(--head);font-weight:600;font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.25;margin:0;color:var(--ink);letter-spacing:-.01em}
+.nb-ex{color:var(--muted);margin:0;font-size:.95rem}
+.nb-more{font-family:var(--head);font-weight:600;font-size:.86rem;color:var(--accent-ink)}
+.nb-list{display:flex;flex-direction:column;gap:14px}
+.nb-row{display:grid;grid-template-columns:220px minmax(0,1fr);border:1px solid var(--line);border-radius:8px;overflow:hidden;color:inherit;transition:border-color .15s}
+.nb-row .nb-cover{border-right:3px solid var(--accent);min-height:150px}
+.nb-row-body{padding:18px 22px;display:flex;flex-direction:column;gap:8px}
+.nb-row h3{font-family:var(--head);font-weight:600;font-size:1.08rem;line-height:1.35;margin:0;color:var(--ink)}
+.nb-sub{font-family:var(--head);font-weight:600;font-size:.82rem;color:var(--muted);margin:30px 0 14px;letter-spacing:.02em}
+
+/* Article */
+.nb-progress{position:fixed;left:0;top:0;height:4px;width:0;background:linear-gradient(90deg,#93B9A0,#4DB37E 55%,#2E8B5A);box-shadow:0 1px 6px rgba(77,179,126,.55);border-radius:0 3px 3px 0;z-index:25;transition:width .08s linear}
+[data-view="post"] > section{padding-top:34px}
+.post{max-width:1120px;margin:0 auto;width:100%}
+.post-head{max-width:760px}
+.post-title{font-family:var(--head);font-weight:600;font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.18;letter-spacing:-.02em;margin:14px 0 12px}
+.post-subtitle{font-size:1.15rem;color:var(--muted);margin:0 0 18px;line-height:1.5}
+.post-by{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.post-by img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 15%;border:2px solid var(--accent)}
+.post-by .who{font-family:var(--head);font-weight:600;font-size:.88rem}
+.share{margin-left:auto;position:relative}
+.share-btn{display:inline-flex;align-items:center;gap:7px;font-family:var(--head);font-weight:600;font-size:.82rem;border:1.5px solid var(--side);background:var(--paper);color:var(--side);border-radius:999px;padding:7px 16px;cursor:pointer}
+.share-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.share-btn:hover,.share-btn[aria-expanded="true"]{background:var(--side);color:#fff}
+.share-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:30;background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:10px;box-shadow:0 14px 40px rgba(20,40,30,.16);padding:6px;min-width:230px;display:flex;flex-direction:column}
+.share-menu[hidden]{display:none}
+.share-menu a,.share-menu button{text-align:left;font:inherit;font-size:.92rem;background:none;border:0;color:var(--ink);padding:9px 12px;border-radius:6px;cursor:pointer}
+.share-menu a:hover,.share-menu button:hover{background:var(--surface);text-decoration:none}
+.share-menu .copied{color:var(--accent-ink);font-weight:600}
+.share-end .share-menu{left:0;right:auto}
+.share-end{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;background:var(--surface);border-radius:10px;padding:16px 18px}
+.share-end .t{font-family:var(--head);font-weight:600;font-size:.95rem}
+.share-end .share{margin-left:0}
+.post-cover{margin:26px 0 8px;border-radius:10px;border-bottom:4px solid var(--accent);min-height:260px}
+.post-cover .doodle{width:min(620px,100%)}
+.post-grid{display:grid;grid-template-columns:minmax(0,720px) 220px;gap:56px;justify-content:space-between;margin-top:30px}
+.prose{font-size:1.1rem;line-height:1.8;color:var(--ink)}
+.prose p{margin:0 0 1.25em}
+.prose h2{font-family:var(--head);text-transform:none;letter-spacing:-.01em;font-size:1.35rem;margin:1.8em 0 .6em;padding:0;display:block;scroll-margin-top:calc(var(--hdr) + 20px)}
+.prose h2::before,.prose h2::after{display:none}
+.prose blockquote{margin:1.6em 0;padding:4px 0 4px 22px;border-left:4px solid var(--accent);font-family:var(--head);font-size:1.25rem;line-height:1.5;color:var(--accent-ink)}
+.prose ul{padding-left:1.3em;margin:0 0 1.25em}
+.prose li{margin:.35em 0}
+.prose li::marker{color:var(--accent-ink)}
+.toc-side{position:sticky;top:calc(var(--hdr) + 28px);align-self:start;font-size:.86rem}
+.toc-side .lb{font-family:var(--head);font-weight:600;font-size:.78rem;color:var(--muted);margin-bottom:8px}
+.toc-side a{display:block;color:var(--muted);padding:5px 0 5px 12px;border-left:2px solid var(--line);line-height:1.4}
+.toc-side a.on{color:var(--ink);border-left-color:var(--accent-ink);font-weight:500}
+.toc-side a:hover{color:var(--ink);text-decoration:none}
+.post-end{border-top:1px solid var(--line);margin-top:36px;padding-top:24px;display:flex;flex-direction:column;gap:22px}
+.author{display:flex;gap:16px;align-items:center;background:var(--surface);border-radius:10px;padding:18px}
+.author img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 15%;border:2px solid var(--accent);flex:none}
+.author .n{font-family:var(--head);font-weight:600}
+.author p{margin:2px 0 0;color:var(--muted);font-size:.9rem}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pn a{border:1px solid var(--line);border-radius:8px;padding:14px 16px;color:var(--ink)}
+.pn a:hover{border-color:var(--accent);text-decoration:none}
+.pn small{display:block;font-family:var(--head);font-weight:600;font-size:.74rem;color:var(--accent-ink);margin-bottom:4px}
+.pn a.next{text-align:right}
+@media (max-width:1000px){.post-grid{grid-template-columns:minmax(0,1fr)}.toc-side{display:none}}
+@media (max-width:720px){
+  .nb-feature{grid-template-columns:1fr}.nb-feature .nb-cover{border-right:0;border-bottom:3px solid var(--accent);min-height:190px}
+  .nb-feature-body{padding:20px}
+  .nb-row{grid-template-columns:1fr}.nb-row .nb-cover{border-right:0;border-bottom:3px solid var(--accent);min-height:140px}
+  .post-by .share{margin-left:0}
+  .post-by .share-menu{left:0;right:auto}
+  .pn{grid-template-columns:1fr}.pn a.next{text-align:left}
+  .prose{font-size:1.04rem}
+  .mnav{flex-wrap:wrap;row-gap:4px;padding-bottom:6px}
+  .mnav .brand{flex:1 0 calc(100% - 170px)}
+  .mnav .lang{order:1;margin-left:0}
+  .mnav a[data-page]{order:2}
+}
+
+html[data-font="classic"]{--head:"Sora","Segoe UI",system-ui,sans-serif;--sans:"DM Sans","Segoe UI",system-ui,sans-serif}
+.nb-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.nb-row .nb-cover,.nb-feature .nb-cover{position:relative}
+.nb-note{background:var(--surface);border-left:3px solid var(--accent);padding:10px 14px;font-size:.92rem;color:var(--muted);margin:18px 0 0;max-width:760px}
+.prose h3{font-family:var(--head);font-weight:600;font-size:1.14rem;margin:1.5em 0 .5em;text-transform:none;letter-spacing:0}
+.prose figure{margin:1.8em 0}
+.prose img{max-width:100%;height:auto;border-radius:8px;display:block}
+.prose figcaption{font-size:.88rem;color:var(--muted);margin-top:8px;text-align:center}
+.prose hr{border:0;border-top:1px solid var(--line);margin:2.2em 0}
+.prose ol{padding-left:1.4em;margin:0 0 1.25em}
+.prose a{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+.post-updated{font-size:.8rem;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -478,7 +611,8 @@ html.loading #main,html.loading #footer{visibility:hidden}
   <nav class="subnav" id="subnav" aria-label="On this page"></nav>
   <section class="prof" id="intro" aria-label="Profile"></section>
   <main id="main">
-    <!-- SEO: nội dung tóm tắt cho Google đọc. Khi trang tải xong, phần này tự được thay bằng nội dung đầy đủ -->
+    <!-- SEO: nội dung tóm tắt cho Google đọc (trang admin tự cập nhật phần giữa 2 dấu SEO). Khi trang tải xong, phần này được thay bằng nội dung đầy đủ -->
+<!--SEO:START-->
     <h1>Pham Lam Duy Anh (Phạm Lâm Duy Anh)</h1>
     <p>Marketing researcher based in Ho Chi Minh City, Vietnam. After 11 years in marketing at technology companies, I am transitioning into research and teaching.</p>
     <p>Research interests: quantitative marketing, social marketing, digital marketing, AI in marketing.</p>
@@ -490,6 +624,7 @@ html.loading #main,html.loading #footer{visibility:hidden}
       <li>From algorithms to human experience: A bibliometric analysis of AI-powered recommendation trends in digital marketing (2018–2025) (under review)</li>
     </ul>
     <p>Contact: anh.pld.research@gmail.com · <a href="https://www.linkedin.com/in/phamlamduyanh/">LinkedIn</a></p>
+<!--SEO:END-->
   </main>
   <footer id="footer"></footer>
 </div>
@@ -501,14 +636,29 @@ html.loading #main,html.loading #footer{visibility:hidden}
    object PROFILE mà phần vẽ trang (renderSite) bên dưới sử dụng.
    ================================================================== */
 let PROFILE = null;
-function toProfile(C){
+/* Song ngữ: ô dạng {"en": "...", "vi": "..."} → lấy theo ngôn ngữ đang chọn; ô tiếng Việt trống thì dùng tiếng Anh */
+const isI18n = v => !!v && typeof v === "object" && !Array.isArray(v) && "en" in v && "vi" in v;
+function localize(node, lang){
+  if (isI18n(node)) return (lang === "vi" && String(node.vi || "").trim()) ? node.vi : (node.en || "");
+  if (Array.isArray(node)) return node.map(x => localize(x, lang));
+  if (node && typeof node === "object") { const o = {}; for (const k in node) o[k] = localize(node[k], lang); return o; }
+  return node;
+}
+function toProfile(RAW, lang){
+  const raw = JSON.parse(JSON.stringify(RAW));
+  // nhãn tin: giữ liên kết giữa tên tiếng Anh (lưu trong tin) và tên đã dịch
+  const rl = (raw.news && raw.news.labels) || [];
+  ((raw.news && raw.news.items) || []).forEach(n => { const l = rl.find(x => (isI18n(x.name) ? x.name.en : x.name) === n.type); if (l) n.type = l.name; });
+  const C = localize(raw, lang);
   const vis = l => (l || []).filter(x => x && !x.hidden);
   const A = C.about || {}, S = A.summary || {}, PB = C.publications || {}, N = C.news || {}, site = C.site || {};
   const on = o => !!o && o.show !== false;
   const secIds = [["intro","summary"],["education","education"],["interests","interests"],["experience","experience"],["cv-publications","publications"],["skills","skills"],["activities","activities"]];
   const showSec = {}, labels = {};
   secIds.forEach(([id,k]) => { showSec[id] = on(A[k]); labels[id] = (A[k] && A[k].label) || k; });
-  const pages = [["about", A], ["publications", PB], ["news", N]].filter(([,o]) => on(o)).map(([id,o]) => [id, o.menuLabel || id]);
+  const NBK = C.notebook || {};
+  const nbLive = (NBK.items || []).some(x => x && x.status === "published" && !x.hidden);
+  const pages = [["about", A], ["publications", PB], ["news", N], ["notebook", NBK]].filter(([id,o]) => on(o) && (id !== "notebook" || nbLive)).map(([id,o]) => [id, o.menuLabel || id]);
   const G = PB.groups || {};
   const pubGroups = Object.keys(G).filter(k => on(G[k])).map(k => ({ key:k, label:G[k].label || k, items:vis(G[k].items) }));
   const newsLabels = N.labels || [];
@@ -528,8 +678,11 @@ function toProfile(C){
     doodleSections:site.doodleSections || [],
     updated:site.updated || "",
     pages, showSec, labels,
-    showPage:{ about:on(A), publications:on(PB), news:on(N) },
-    heroText:{ publications:{ title:PB.heroTitle || "Publications", sub:PB.heroSub || "" }, news:{ title:N.heroTitle || "News", sub:N.heroSub || "" } }
+    showPage:{ about:on(A), publications:on(PB), news:on(N), notebook:on(NBK) },
+    heroText:{ publications:{ title:PB.heroTitle || "Publications", sub:PB.heroSub || "" }, news:{ title:N.heroTitle || "News", sub:N.heroSub || "" }, notebook:{ title:NBK.heroTitle || "Notebook", sub:NBK.heroSub || "" } },
+    notebook:(NBK.items || []).filter(x => x && x.status === "published" && !x.hidden),
+    notebookMenu:NBK.menuLabel || "Notebook",
+    ui:C.ui || {}, lang, vietnameseReady:!!site.vietnameseReady, languagePopup:RAW.languagePopup || {}
   };
 }
 
@@ -684,13 +837,16 @@ ${star(210,170,9)}${star(450,190,8,"w")}${spark(28,190,6)}${spark(580,28,7)}`
 /* ==================================================================
    RENDER — thường không cần sửa phần dưới
    ================================================================== */
+function P_UI(){ const d = { readMore:"Read more", showLess:"Show less", showAll:"Show all", all:"All", noNewsInCategory:"No news in this category yet.", newsSoon:"Updates will be posted here soon.", seeAllPublications:"See all publications with abstracts & PDFs →", abstract:"Abstract", pdfComingSoon:"PDF coming soon", pdfEnglish:"PDF English", pdfVietnamese:"PDF Vietnamese", pdfSoonText:"This version of “{title}” is being prepared and will be available here shortly.", ok:"OK", openInNewTab:"Open in new tab", download:"Download", downloadCv:"Download PDF", lastUpdated:"Last updated", tabTitle:"{name}’s Academic Page", minRead:"{n} min read", latestNote:"Latest note", moreNotes:"More notes", readNote:"Read the note →", noNotesInTopic:"No notes in this topic yet.", notesSoon:"Notes will be posted here soon.", share:"Share", copyLink:"Copy link", linkCopied:"Link copied ✓", moreApps:"More apps (Zalo, Messenger…)", shareInvite:"Found this useful? Pass it on.", inThisNote:"In this note", previous:"← Previous", next:"Next →", aboutMe:"About me", updatedOn:"Updated {date}", noVietnameseVersion:"This note is not yet available in Vietnamese." };
+  const u = (PROFILE && PROFILE.ui) || {}; const o = {}; for (const k in d) o[k] = (u[k] && String(u[k]).trim()) ? u[k] : d[k]; return o; }
 function renderSite(){
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 /* [chữ](link) trong nội dung → link mở trong khung xem ngay trên trang */
 const rich = s => esc(s).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) =>
   /^(https?:|\/|\.|[\w-]+\/)/i.test(u) ? `<a href="${u}" target="_blank" rel="noopener" data-popup>${t}</a>` : m);
-const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const UI = P_UI();
+const MONTHS = String(UI.months || "Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec").split(",").map(x => x.trim());
 const P = PROFILE;
 if(!P.photo) P.photo = window.PHOTO_EMBED || "";
 
@@ -710,7 +866,7 @@ const contactRows = [
   ["ORCID", c.orcid && `<a href="${esc(c.orcid)}" target="_blank" rel="noopener">ORCID</a>`],
   ["Social", c.linkedin && `<a href="${esc(c.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`],
   ["Research", c.researchgate && `<a href="${esc(c.researchgate)}" target="_blank" rel="noopener">ResearchGate</a>`],
-  ["CV", c.cv && `<a href="${esc(c.cv)}" target="_blank" rel="noopener">Download PDF</a>`]
+  ["CV", c.cv && `<a href="${esc(c.cv)}" target="_blank" rel="noopener">${esc(UI.downloadCv)}</a>`]
 ].filter(r => r[1]);
 
 const sections = Object.keys(P.showSec).filter(id => P.showSec[id]).map(id => [id, P.labels[id]]);
@@ -725,6 +881,8 @@ const HERO = {
   news:         { title: "News", sub: "Milestones from my academic and volunteer journey",
                   icon: `<svg viewBox="0 0 96 64" aria-hidden="true"><path d="M14 8h52v46a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4Z" fill="#FFFFFF" stroke="var(--accent)" stroke-width="2.5"/><path d="M66 18h12v34a6 6 0 0 1-6 6h-6" fill="var(--accent)" stroke="#FFFFFF" stroke-width="2.5"/><rect x="22" y="16" width="36" height="9" rx="1.5" fill="var(--accent)"/><rect x="22" y="31" width="15" height="13" rx="1.5" fill="var(--side)"/><path d="M42 33h16M42 40h16M22 50h36" stroke="var(--side)" stroke-width="2.5" stroke-linecap="round"/></svg>` }
 };
+HERO.notebook = { title:"Notebook", sub:"",
+  icon:`<svg viewBox="0 0 96 64" aria-hidden="true"><rect x="18" y="6" width="50" height="54" rx="4" fill="#FFFFFF" stroke="var(--accent)" stroke-width="2.5"/><path d="M18 6h10v54H18z" fill="var(--accent)"/><path d="M36 20h24M36 29h24M36 38h16" stroke="var(--side)" stroke-width="2.5" stroke-linecap="round"/><path d="M70 14l10 4-14 38-6 4 0-7Z" fill="var(--accent)" stroke="#FFFFFF" stroke-width="2"/></svg>` };
 Object.keys(P.heroText).forEach(k => { if (HERO[k]) Object.assign(HERO[k], { title: esc(P.heroText[k].title), sub: esc(P.heroText[k].sub) }); });
 const hero = v => `<header class="page-hero"><div class="page-hero-in"><div><p class="hero-title" role="heading" aria-level="1">${HERO[v].title}</p><p class="hero-sub">${HERO[v].sub}</p></div><div class="hero-ico">${HERO[v].icon}</div></div></header>`;
 
@@ -732,6 +890,7 @@ $("#sidebar").innerHTML = `
   <div class="topbar"><div class="topbar-in">
     <a class="brand" href="#${HOME}">${esc(P.siteTitle || P.name)}</a>
     <nav class="toc pages" aria-label="Pages">${PAGES.map(([id,l]) => `<a href="#${id}" data-page="${id}">${esc(l)}</a>`).join("")}</nav>
+    <div class="lang" role="group" aria-label="Language"><button type="button" aria-pressed="${P.lang !== "vi"}" data-lang="en">English</button><button type="button" aria-pressed="${P.lang === "vi"}" data-lang="vi" lang="vi">Tiếng Việt</button></div>
   </div></div>`;
 $("#subnav").innerHTML = sections.map(([id,l]) => `<a href="#${id}" data-id="${id}">${esc(l)}</a>`).join("");
 
@@ -785,7 +944,7 @@ addEventListener("resize", setHdr); addEventListener("load", setHdr); document.f
 setHdr(); { const ro = new ResizeObserver(setHdr); ro.observe($("#sidebar")); ro.observe($("#subnav")); document.querySelectorAll("main .page-hero").forEach(h => ro.observe(h)); }
 
 /* Main */
-$("#mnav").innerHTML = `<a class="brand" href="#${HOME}">${esc(P.siteTitle || P.name)}</a>` + PAGES.map(([id,l]) => `<a href="#${id}" data-page="${id}">${esc(l)}</a>`).join("");
+$("#mnav").innerHTML = `<a class="brand" href="#${HOME}">${esc(P.siteTitle || P.name)}</a>` + PAGES.map(([id,l]) => `<a href="#${id}" data-page="${id}">${esc(l)}</a>`).join("") + `<div class="lang" role="group" aria-label="Language"><button type="button" aria-pressed="${P.lang !== "vi"}" data-lang="en">English</button><button type="button" aria-pressed="${P.lang === "vi"}" data-lang="vi" lang="vi">Tiếng Việt</button></div>`;
 function logoBox(org){
   const L = (P.logos || {})[org] || {};
   const src = L.src || (window.LOGO_EMBED || {})[org] || "";
@@ -808,8 +967,8 @@ const pubKey = p => "pub-" + (p.year + "-" + p.title).toLowerCase().normalize("N
 /* pdfEn / pdfVi: đường dẫn PDF · "" = ẩn nút · "soon" = có bản này nhưng chưa có PDF → bấm hiện popup "coming soon" */
 const isSoon = u => String(u || "").trim().toLowerCase() === "soon";
 const pdfBtn = (url, lang, p) => !url ? "" : isSoon(url)
-  ? `<button type="button" class="btn pdf is-soon" data-soon="${lang}" data-title="${esc(p.title)}">PDF ${lang}</button>`
-  : `<a class="btn pdf" href="${esc(url)}" target="_blank" rel="noopener" data-pdf data-title="${esc(p.title)} (${lang})">PDF ${lang}</a>`;
+  ? `<button type="button" class="btn pdf is-soon" data-soon="${esc(lang)}" data-title="${esc(p.title)}">${esc(lang)}</button>`
+  : `<a class="btn pdf" href="${esc(url)}" target="_blank" rel="noopener" data-pdf data-title="${esc(p.title)} (${esc(lang)})">${esc(lang)}</a>`;
 /* Trang Publications: đầy đủ — tiêu đề, tác giả, nơi đăng, nút PDF English / Vietnamese, DOI, abstract */
 function pubList(list){
   return `<ol class="pubs">${list.map(p => {
@@ -818,8 +977,8 @@ function pubList(list){
       <p class="pub-title">${main ? `<a href="${esc(main)}" target="_blank" rel="noopener"${(fileEn || fileVi) ? ` data-pdf data-title="${esc(p.title)}"` : ""}>${esc(p.title)}</a>` : esc(p.title)}</p>
       <div class="pub-authors">${boldSelf(p.authors)} (${esc(p.year)})</div>
       <div class="pub-venue">${esc(p.venue)}</div>
-      <div class="pub-actions">${pdfBtn(en, "English", p)}${pdfBtn(vi, "Vietnamese", p)}${(!en && !vi) ? `<span class="soon">PDF coming soon</span>` : ""}${p.doi ? `<a class="btn ghost" href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">DOI</a>` : ""}</div>
-      ${p.abstract ? `<details><summary>Abstract</summary><p>${rich(p.abstract)}</p></details>` : ""}
+      <div class="pub-actions">${pdfBtn(en, UI.pdfEnglish, p)}${pdfBtn(vi, UI.pdfVietnamese, p)}${(!en && !vi) ? `<span class="soon">${esc(UI.pdfComingSoon)}</span>` : ""}${p.doi ? `<a class="btn ghost" href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">DOI</a>` : ""}</div>
+      ${p.abstract ? `<details><summary>${esc(UI.abstract)}</summary><p>${rich(p.abstract)}</p></details>` : ""}
     </li>`; }).join("")}</ol>`;
 }
 /* Trang About: chỉ trích dẫn; muốn xem abstract / PDF thì bấm “Abstract & PDF →” sang trang Publications */
@@ -840,7 +999,7 @@ $("#main").innerHTML = `
     <ul class="interests" aria-label="${esc(L.interests)}">${P.interests.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
   </section>`)}
   ${sec("experience", `<section id="experience"><h2>${esc(L.experience)}</h2>${entries(P.experience)}</section>`)}
-  ${sec("cv-publications", `<section id="cv-publications"><h2>${esc(L["cv-publications"])}</h2>${pubGroups(false)}${P.showPage.publications ? `<a class="see-all" href="#publications">See all publications with abstracts &amp; PDFs →</a>` : ""}</section>`)}
+  ${sec("cv-publications", `<section id="cv-publications"><h2>${esc(L["cv-publications"])}</h2>${pubGroups(false)}${P.showPage.publications ? `<a class="see-all" href="#publications">${esc(UI.seeAllPublications)}</a>` : ""}</section>`)}
   ${sec("skills", `<section id="skills">
     <h2>${esc(L.skills)}</h2>
     <dl class="skills">${P.skills.map(([k,v]) => `<dt>${esc(k)}</dt><dd>${rich(v)}</dd>`).join("")}</dl>
@@ -862,9 +1021,147 @@ $("#main").innerHTML = `
     <div class="filters" role="group" aria-label="Filter news"></div>
     <div class="timeline" id="news-list"></div>
   </section>
-</div>`;
+</div>
 
-$("#footer").textContent = `© ${new Date().getFullYear()} ${P.name} · Last updated ${P.updated}`;
+<div class="view" data-view="notebook" hidden>
+  ${hero("notebook")}
+  <section id="notebook">
+    <div class="filters" id="nb-filters" role="group" aria-label="Filter notes"></div>
+    <div id="nb-list"></div>
+  </section>
+</div>
+
+<div class="view" data-view="post" hidden><section id="post"></section></div>`;
+
+/* ---------- Notebook: danh sách bài + trang đọc bài ---------- */
+const NB = [...(P.notebook || [])].sort((a,b) => String(b.date || "").localeCompare(String(a.date || "")));
+const imgUrl = u => /^(data:|https?:|\/)/.test(u) ? u : "/" + u;
+const minsOf = p => Math.max(1, Math.round((+p.words || 0) / 220));
+const fmtDate = d => { if (!d) return ""; const y = d.slice(0,4), m = +d.slice(5,7), dd = +d.slice(8,10); if (!m) return y; return P.lang === "vi" ? `${dd ? dd + "/" : ""}${m}/${y}` : `${MONTHS[m-1]}${dd ? " " + dd + "," : ""} ${y}`; };
+const nbCover = p => p.cover ? `<img src="${esc(imgUrl(p.cover))}" alt="${esc(p.coverAlt || "")}" loading="lazy">`
+  : `<div class="doodle" aria-hidden="true"><svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg">${DOODLE_DEFS}${DOODLES[p.coverDoodle] || DOODLES.interests}</svg></div>`;
+const nbTags = p => (p.tags && p.tags.length) ? `<div class="nb-tags">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : "";
+const nbMeta = p => `<div class="nb-meta"><span>${fmtDate(p.date)}</span><span>${esc(UI.minRead.replace("{n}", minsOf(p)))}</span></div>`;
+const nbUrl = p => `/notebook/${p.slug}/`;
+let nbFilter = "All";
+const nbTopics = ["All", ...new Set(NB.flatMap(p => p.tags || []))];
+function renderNotebook(){
+  const f = $("#nb-filters"); if (!f) return;
+  f.innerHTML = nbTopics.length > 2 ? nbTopics.map(t => `<button type="button" aria-pressed="${t===nbFilter}" data-nbt="${esc(t)}">${esc(t === "All" ? UI.all : t)}</button>`).join("") : "";
+  const list = NB.filter(p => nbFilter === "All" || (p.tags || []).includes(nbFilter));
+  const [first, ...rest] = list;
+  $("#nb-list").innerHTML = !first ? `<p class="empty">${esc(NB.length ? UI.noNotesInTopic : UI.notesSoon)}</p>` : `
+    <a class="nb-feature" href="${nbUrl(first)}">
+      <div class="nb-cover">${nbCover(first)}</div>
+      <div class="nb-feature-body">
+        <span class="nb-kicker">${esc(nbFilter === "All" ? UI.latestNote : nbFilter)}</span>
+        <h3>${esc(first.title)}</h3>
+        ${first.subtitle ? `<p class="nb-ex">${esc(first.subtitle)}</p>` : ""}
+        ${nbMeta(first)}${nbTags(first)}
+        <span class="nb-more">${esc(UI.readNote)}</span>
+      </div>
+    </a>
+    ${rest.length ? `<p class="nb-sub">${esc(UI.moreNotes)}</p>` : ""}
+    <div class="nb-list">${rest.map(p => `
+      <a class="nb-row" href="${nbUrl(p)}">
+        <div class="nb-cover">${nbCover(p)}</div>
+        <div class="nb-row-body">${nbTags(p)}<h3>${esc(p.title)}</h3>${p.subtitle ? `<p class="nb-ex">${esc(p.subtitle)}</p>` : ""}${nbMeta(p)}</div>
+      </a>`).join("")}</div>`;
+}
+$("#nb-filters").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; nbFilter = b.dataset.nbt; renderNotebook(); });
+renderNotebook();
+
+const shareBar = (url, title) => { const u = encodeURIComponent(url), t = encodeURIComponent(title);
+  return `<div class="share"><button type="button" class="share-btn" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>${esc(UI.share)}</button>
+  <div class="share-menu" role="menu" hidden>
+    <a role="menuitem" href="https://www.linkedin.com/sharing/share-offsite/?url=${u}" target="_blank" rel="noopener">LinkedIn</a>
+    <a role="menuitem" href="https://www.facebook.com/sharer/sharer.php?u=${u}" target="_blank" rel="noopener">Facebook</a>
+    <a role="menuitem" href="https://twitter.com/intent/tweet?url=${u}&text=${t}" target="_blank" rel="noopener">X (Twitter)</a>
+    <a role="menuitem" href="mailto:?subject=${t}&body=${u}">Email</a>
+    ${navigator.share ? `<button type="button" role="menuitem" data-native>${esc(UI.moreApps)}</button>` : ""}
+    <button type="button" role="menuitem" data-copy="${esc(url)}">${esc(UI.copyLink)}</button>
+  </div></div>`; };
+function closeShare(){ document.querySelectorAll(".share-menu").forEach(m => m.hidden = true); document.querySelectorAll(".share-btn").forEach(b => b.setAttribute("aria-expanded", "false")); }
+document.addEventListener("click", e => { if (!e.target.closest(".share")) closeShare(); });
+addEventListener("keydown", e => { if (e.key === "Escape") closeShare(); });
+
+function renderPost(){
+  const D = window.__NB_POST; if (!D) return;
+  const i = NB.findIndex(p => p.slug === D.slug);
+  const p = i >= 0 ? NB[i] : Object.assign({ slug: D.slug }, localize(D.meta || {}, P.lang));
+  const B = D.body || {}, hasVi = !!String(B.vi || "").replace(/<[^>]+>/g, "").trim();
+  const html = (P.lang === "vi" && hasVi) ? B.vi : (B.en || "");
+  const slugify = t => t.replace(/<[^>]+>/g, "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
+  const used = {};
+  const body = html.replace(/<h2>([\s\S]*?)<\/h2>/g, (m, t) => { let id = "h-" + (slugify(t) || "part"); used[id] = (used[id] || 0) + 1; if (used[id] > 1) id += "-" + used[id]; return `<h2 id="${id}">${t}</h2>`; });
+  const heads = [...body.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)];
+  const newer = i > 0 ? NB[i-1] : null, older = i >= 0 ? NB[i+1] : null, url = "https://phamlamduyanh.com" + nbUrl(p);
+  $("#post").innerHTML = `
+  <article class="post">
+    <div class="post-head">
+      <a class="back" href="/#notebook">← ${esc(P.notebookMenu)}</a>
+      ${nbTags(p)}
+      <h1 class="post-title">${esc(p.title)}</h1>
+      ${p.subtitle ? `<p class="post-subtitle">${esc(p.subtitle)}</p>` : ""}
+      <div class="post-by">
+        ${P.photo ? `<img src="${P.photo}" alt="">` : ""}
+        <div><div class="who">${esc(P.name)}</div>${nbMeta(p)}${p.updated && p.updated !== p.date ? `<div class="post-updated">${esc(UI.updatedOn.replace("{date}", fmtDate(p.updated)))}</div>` : ""}</div>
+        ${shareBar(url, p.title)}
+      </div>
+      ${P.lang === "vi" && !hasVi ? `<p class="nb-note">${esc(UI.noVietnameseVersion)}</p>` : ""}
+    </div>
+    <div class="nb-cover post-cover">${nbCover(p)}</div>
+    <div class="post-grid">
+      <div class="prose">${body}
+        <div class="post-end">
+          ${nbTags(p)}
+          <div class="share-end"><span class="t">${esc(UI.shareInvite)}</span>${shareBar(url, p.title)}</div>
+          <div class="author">${P.photo ? `<img src="${P.photo}" alt="">` : ""}<div><div class="n">${esc(P.name)}</div><p>${esc(P.role)} · <a href="/#about">${esc(UI.aboutMe)}</a></p></div></div>
+          <nav class="pn" aria-label="More notes">
+            ${older ? `<a href="${nbUrl(older)}"><small>${esc(UI.previous)}</small>${esc(older.title)}</a>` : "<span></span>"}
+            ${newer ? `<a class="next" href="${nbUrl(newer)}"><small>${esc(UI.next)}</small>${esc(newer.title)}</a>` : "<span></span>"}
+          </nav>
+        </div>
+      </div>
+      ${heads.length > 1 ? `<aside class="toc-side" aria-label="${esc(UI.inThisNote)}"><div class="lb">${esc(UI.inThisNote)}</div>${heads.map(h => `<a href="#${h[1]}" data-h="${h[1]}">${h[2].replace(/<[^>]+>/g, "")}</a>`).join("")}</aside>` : ""}
+    </div>
+  </article>`;
+  document.querySelectorAll(".toc-side a").forEach(a => a.addEventListener("click", e => { e.preventDefault(); document.getElementById(a.dataset.h).scrollIntoView({ behavior:"smooth" }); }));
+  document.querySelectorAll(".share-btn").forEach(b => b.onclick = e => { e.stopPropagation(); const m = b.nextElementSibling, open = m.hidden; closeShare(); m.hidden = !open; b.setAttribute("aria-expanded", open); });
+  document.querySelectorAll("[data-copy]").forEach(b => b.onclick = () => { try { navigator.clipboard.writeText(b.dataset.copy); } catch(e){} b.textContent = UI.linkCopied; b.classList.add("copied"); setTimeout(() => { b.textContent = UI.copyLink; b.classList.remove("copied"); closeShare(); }, 1400); });
+  document.querySelectorAll("[data-native]").forEach(b => b.onclick = () => navigator.share({ title: p.title, url }).catch(() => {}));
+}
+document.body.insertAdjacentHTML("beforeend", `<div class="nb-progress" id="nb-progress"></div>`);
+addEventListener("scroll", () => {
+  const bar = $("#nb-progress"), on = document.documentElement.dataset.view === "post";
+  if (!on) { bar.style.width = 0; return; }
+  bar.style.top = Math.max(0, ...[$("#sidebar"), $("#mnav")].map(el => el ? el.getBoundingClientRect().bottom : 0)) + "px";
+  const art = $(".prose"); if (!art) return;
+  const r = art.getBoundingClientRect(), total = Math.max(1, r.height - innerHeight * .6);
+  const w = $(".wrap").getBoundingClientRect();
+  bar.style.left = w.left + "px";
+  bar.style.width = (w.width * Math.min(1, Math.max(0, (-r.top + 120) / total))) + "px";
+  const hdr = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hdr")) || 60;
+  let cur = null; document.querySelectorAll(".prose h2[id]").forEach(h => { if (h.getBoundingClientRect().top < hdr + innerHeight * .3) cur = h.id; });
+  document.querySelectorAll(".toc-side a").forEach((a, k) => a.classList.toggle("on", a.dataset.h === cur || (!cur && k === 0)));
+}, { passive:true });
+addEventListener("resize", () => window.dispatchEvent(new Event("scroll")));
+
+/* ---------- English | Tiếng Việt ---------- */
+const LP = P.languagePopup || {};
+document.body.insertAdjacentHTML("beforeend", `<div class="vi-pop" id="vi-pop" hidden role="dialog" aria-modal="true" aria-labelledby="vi-h"><div class="vi-box" lang="vi"><p class="h" id="vi-h">${esc(LP.title || "Phiên bản tiếng Việt đang được cập nhật")}</p><p class="s">${esc(LP.text || "The Vietnamese version is coming soon.")}</p><button type="button" id="vi-ok">${esc(LP.button || "Đã hiểu")}</button></div></div>`);
+const closeVi = () => { $("#vi-pop").hidden = true; };
+document.addEventListener("click", e => {
+  const b = e.target.closest("button[data-lang]"); if (!b) return;
+  const want = b.dataset.lang; if (want === P.lang) return;
+  if (want === "vi" && !P.vietnameseReady) { $("#vi-pop").hidden = false; $("#vi-ok").focus(); return; }
+  window.setSiteLang && window.setSiteLang(want);
+});
+$("#vi-ok").onclick = closeVi; $("#vi-pop").addEventListener("click", e => { if (e.target.id === "vi-pop") closeVi(); });
+addEventListener("keydown", e => { if (e.key === "Escape") closeVi(); });
+
+
+$("#footer").textContent = `© ${new Date().getFullYear()} ${P.name} · ${UI.lastUpdated} ${P.updated}`;
 
 /* ---------- News ---------- */
 const sortKey = d => d.length === 4 ? d + "-00" : d;
@@ -880,7 +1177,7 @@ let filter = "All";
 const SPARE = [["#DCE3F2","#2E4A7D"],["#ECDDF0","#6A3A7A"],["#F7EBC4","#7A5A0E"],["#F3D6D6","#8A2E2E"],["#D6EEF0","#1F5F66"]];
 const tagColor = t => (P.newsColors || {})[t] || SPARE[[...t].reduce((a,c) => a + c.charCodeAt(0), 0) % SPARE.length];
 const tagStyle = t => { const [bg, fg] = tagColor(t); return `--tag-bg:${bg};--tag-fg:${fg}`; };
-$(".filters").innerHTML = types.map(t => `<button type="button" aria-pressed="${t==="All"}" data-t="${esc(t)}"${t === "All" ? "" : ` style="${tagStyle(t)}"`}>${t === "All" ? "" : '<i class="dot" aria-hidden="true"></i>'}${esc(t)}</button>`).join("");
+$(".filters").innerHTML = types.map(t => `<button type="button" aria-pressed="${t==="All"}" data-t="${esc(t)}"${t === "All" ? "" : ` style="${tagStyle(t)}"`}>${t === "All" ? "" : '<i class="dot" aria-hidden="true"></i>'}${esc(t === "All" ? UI.all : t)}</button>`).join("");
 $(".filters").addEventListener("click", e => {
   const b = e.target.closest("button"); if(!b) return;
   filter = b.dataset.t;
@@ -909,12 +1206,12 @@ function renderNews(){
               ${n.type ? `<span class="tag tag-news" style="${tagStyle(n.type)}">${esc(n.type)}</span>` : ""}
               <h3>${esc(n.title)}</h3>
               <div class="tl-text clamp">${(n.text || "").split(/\n\s*\n/).map(p => `<p>${rich(p.trim())}</p>`).join("")}</div>
-              <button type="button" class="tl-more" hidden>Read more</button>
+              <button type="button" class="tl-more" hidden>${esc(UI.readMore)}</button>
             </div>
           </article>
         </li>`; }).join("")}</ol>
-    </div>`).join("") || `<p class="empty">${news.length ? "No news in this category yet." : "Updates will be posted here soon."}</p>`
-    + (cut ? `<div class="news-all"><button type="button" class="see-all" id="news-all" style="border:0;cursor:pointer;font:inherit;font-weight:600">Show all (${full.length})</button></div>` : "");
+    </div>`).join("") || `<p class="empty">${esc(news.length ? UI.noNewsInCategory : UI.newsSoon)}</p>`
+    + (cut ? `<div class="news-all"><button type="button" class="see-all" id="news-all" style="border:0;cursor:pointer;font:inherit;font-weight:600">${esc(UI.showAll)} (${full.length})</button></div>` : "");
   const btn = $("#news-all"); if (btn) btn.onclick = () => { showAllNews = true; renderNews(); };
   setupMore();
 }
@@ -924,7 +1221,7 @@ function setupMore(){
     const t = card.querySelector(".tl-text"), b = card.querySelector(".tl-more");
     const over = t.scrollHeight > t.clientHeight + 4;
     b.hidden = !over; t.classList.toggle("fade", over);
-    b.onclick = () => { const open = t.classList.toggle("clamp"); b.textContent = open ? "Read more" : "Show less"; };
+    b.onclick = () => { const open = t.classList.toggle("clamp"); b.textContent = open ? UI.readMore : UI.showLess; };
   });
 }
 renderNews();
@@ -967,19 +1264,22 @@ spy();
 let currentView = "";
 function route(){
   const hash = decodeURIComponent(location.hash.slice(1));
-  let view = HOME, target = null;
+  let view = window.__NB_POST ? "post" : HOME, target = null;
   if (PAGES.some(pg => pg[0] === hash)) view = hash;
+  else if (window.__NB_POST && (!hash || hash === "post")) { view = "post"; }
   else if (hash.startsWith("pub-") && P.showPage.publications) { view = "publications"; target = document.getElementById(hash); }
   else if (hash && hash !== "about") target = document.getElementById(hash);
   document.querySelectorAll(".page-hero").forEach(x => { x.classList.remove("in"); void x.offsetWidth; x.classList.add("in"); });
   document.querySelectorAll(".view").forEach(v => v.hidden = v.dataset.view !== view);
   document.documentElement.classList.toggle("snap", view === "about");
   document.documentElement.dataset.view = view;
-  const page = view;
+  const page = view === "post" ? "notebook" : view;
   document.querySelectorAll("[data-page]").forEach(a => a.classList.toggle("on", a.dataset.page === page));
   $(".subnav").style.display = view === "about" ? "" : "none";
+  if (view === "post") renderPost();
+  window.dispatchEvent(new Event("scroll"));
   if (view === "news") requestAnimationFrame(setupMore);
-  document.title = `${P.name}’s Academic Page`;   // tên tab giống nhau ở cả 3 trang
+  if (!window.__NB_POST) document.title = UI.tabTitle.replace("{name}", P.name);   // tên tab giống nhau ở cả 3 trang
   setHdr();
   if (view === "about") { spy(); setTimeout(spy, 120); }
   requestAnimationFrame(() => {
@@ -999,8 +1299,8 @@ document.body.insertAdjacentHTML("beforeend", `
     <div class="pdfv-box">
       <div class="pdfv-bar">
         <span class="pdfv-title" id="pdfv-title"></span>
-        <a class="btn ghost-light" id="pdfv-open" target="_blank" rel="noopener">Open in new tab</a>
-        <a class="btn" id="pdfv-dl" download>Download</a>
+        <a class="btn ghost-light" id="pdfv-open" target="_blank" rel="noopener">${esc(UI.openInNewTab)}</a>
+        <a class="btn" id="pdfv-dl" download>${esc(UI.download)}</a>
         <button type="button" class="pdfv-x" id="pdfv-x" aria-label="Close">✕</button>
       </div>
       <iframe id="pdfv-frame" title="PDF document"></iframe>
@@ -1041,9 +1341,9 @@ document.body.insertAdjacentHTML("beforeend", `
   <div class="soonv" id="soonv" hidden role="dialog" aria-modal="true" aria-labelledby="soonv-h">
     <div class="soonv-box">
       <span class="soonv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><circle cx="12.5" cy="14.5" r="3.5"/><path d="M12.5 13v1.6l1.1.8"/></svg></span>
-      <p class="soonv-h" id="soonv-h">PDF coming soon</p>
+      <p class="soonv-h" id="soonv-h">${esc(UI.pdfComingSoon)}</p>
       <p class="soonv-t" id="soonv-t"></p>
-      <button type="button" class="btn" id="soonv-x">OK</button>
+      <button type="button" class="btn" id="soonv-x">${esc(UI.ok)}</button>
     </div>
   </div>`);
 const soonv = $("#soonv"); let soonFrom = null;
@@ -1052,7 +1352,7 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-soon]");
   if (!b) return;
   soonFrom = b;
-  $("#soonv-t").textContent = `The ${b.dataset.soon} version of “${b.dataset.title}” is being prepared and will be available here shortly.`;
+  $("#soonv-t").textContent = UI.pdfSoonText.replace("{title}", b.dataset.title);
   soonv.hidden = false; $("#soonv-x").focus();
 });
 $("#soonv-x").addEventListener("click", closeSoon);
@@ -1069,14 +1369,42 @@ addEventListener("keydown", e => { if (e.key === "Escape" && !pdfv.hidden) close
 <!-- Tải nội dung từ content.json rồi vẽ trang. Chế độ xem trước (?preview) lấy bản nháp từ trang admin. -->
 <script>
 (function () {
+  var FONT_LINKS = {
+    B: "Bricolage+Grotesque:opsz,wght@12..96,400..700",
+    C: "Lora:ital,wght@0,400..600;1,400",
+    classic: "Sora:wght@400;500;600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400"
+  };
+  function applyDesign(C) {
+    var d = (C.site && C.site.design) || {}, h = document.documentElement;
+    h.dataset.font = d.font || "A";
+    if (d.progressColor) h.dataset.bar = d.progressColor;
+    if (d.langColor) h.dataset.langColor = d.langColor;
+    if (FONT_LINKS[d.font]) { var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=" + FONT_LINKS[d.font] + "&display=swap"; document.head.appendChild(l); }
+  }
+  function pickLang(C) {
+    var q = (location.search.match(/[?&]lang=(en|vi)\b/) || [])[1], saved = null;
+    try { saved = localStorage.getItem("siteLang"); if (q) localStorage.setItem("siteLang", q); } catch (e) {}
+    var lang = q || saved || "en";
+    if (lang === "vi" && !(C.site && C.site.vietnameseReady)) lang = "en";
+    return lang;
+  }
+  window.setSiteLang = function (lang) {
+    try { localStorage.setItem("siteLang", lang); } catch (e) {}
+    if (/[?&]lang=/.test(location.search)) location.href = location.pathname + location.hash;
+    else location.reload();
+  };
   function start(C) {
-    try { PROFILE = toProfile(C); window.SITE = C; renderSite(); }
+    try { applyDesign(C); var lang = pickLang(C); document.documentElement.lang = lang; PROFILE = toProfile(C, lang); window.SITE = C; renderSite(); }
     finally { document.documentElement.classList.remove("loading"); }
   }
   function go() {
     var draft = null;
     if (/[?&]preview\b/.test(location.search)) {
-      try { var src = window.parent !== window ? window.parent : window.opener; if (src && src.__ADMIN_DRAFT) draft = JSON.parse(JSON.stringify(src.__ADMIN_DRAFT)); } catch (e) {}
+      try {
+        var src = window.parent !== window ? window.parent : window.opener;
+        if (src && src.__ADMIN_DRAFT) draft = JSON.parse(JSON.stringify(src.__ADMIN_DRAFT));
+        if (src && src.__ADMIN_POST) window.__NB_POST = JSON.parse(JSON.stringify(src.__ADMIN_POST));
+      } catch (e) {}
     }
     if (draft) return start(draft);
     fetch("/content.json?v=" + Date.now(), { cache: "no-store" })

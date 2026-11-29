@@ -15,13 +15,13 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..700,50&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --forest:#1F3A33; --forest-2:#2E5148; --sage:#93B9A0; --sage-soft:#E4EFE8; --ink-green:#3E7A5C;
   --paper:#FFFFFF; --bg:#F2F7F3; --surface:#F4F7F5; --ink:#1F2A26; --muted:#5B6661; --line:#DCE5E0;
   --warn:#8A5A0E; --warn-bg:#FBF1D9; --danger:#A33A2E; --danger-bg:#F8E3E0; --ok:#24573F; --ok-bg:#D9EDE1;
-  --head:"Sora","Segoe UI",system-ui,sans-serif; --sans:"DM Sans","Segoe UI",system-ui,sans-serif;
+  --head:"Fraunces",Georgia,serif; --sans:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif;
   color-scheme:light;
   box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
@@ -179,6 +179,72 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sage);bo
 .toast.bad{background:var(--danger)}
 .loadingbox{padding:60px;text-align:center;color:var(--muted)}
 
+/* Song ngữ */
+.pair{border-left:3px solid var(--line);padding-left:12px}
+.pair.todo{border-left-color:#E2B04A}
+.pair-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px;font-weight:500;font-size:.9rem}
+.pair-h .hint{flex-basis:100%;margin-top:0}
+.chip-s{font-size:.7rem;font-weight:700;border-radius:4px;padding:1px 7px;background:var(--ok-bg);color:var(--ok)}
+.pair.todo .chip-s{background:var(--warn-bg);color:var(--warn)}
+.pair-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lang-t{display:block;font-size:.72rem;color:var(--muted);margin-bottom:3px;font-weight:500}
+.pair-row{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:start;margin-bottom:6px}
+.pair-row textarea{min-height:38px}
+.pair-row.todo textarea:nth-child(2){border-color:#E2B04A}
+.tbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:.86rem}
+.tbar .meter{flex:0 0 120px;height:6px;border-radius:3px;background:var(--surface);overflow:hidden}
+.tbar .meter i{display:block;height:100%;background:var(--ink-green)}
+.tbar label{margin-left:auto;display:flex;gap:6px;align-items:center;cursor:pointer}
+.side a .cnt{margin-left:auto;font-size:.68rem;font-weight:700;background:var(--warn-bg);color:var(--warn);border-radius:999px;padding:0 7px}
+/* Notebook */
+.nb-table{display:flex;flex-direction:column}
+.nb-tr{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.nb-tr:last-child{border-bottom:0}
+.nb-td-main{flex:1;min-width:200px}
+.nb-t{font-weight:600;color:var(--ink);text-decoration:none}
+.nb-t:hover{color:var(--ink-green)}
+.nb-sub{font-size:.8rem;color:var(--muted)}
+.ed-acts{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.ed{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+.ed-main{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.ed-side{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto}
+.tabs{display:flex;gap:4px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.tabs button{border:0;background:none;padding:8px 14px;cursor:pointer;font-weight:500;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink-green)}
+.tab-dot{font-size:.7rem;color:var(--warn);margin-left:4px}
+.ed-title{font-family:var(--head);font-size:1.5rem!important;font-weight:600;border:0!important;padding:4px 0!important;box-shadow:none!important;min-height:auto!important}
+.ed-sub{font-size:1.02rem!important;color:var(--muted);border:0!important;padding:4px 0 10px!important;box-shadow:none!important;min-height:auto!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;margin-bottom:10px}
+.tb{display:flex;flex-wrap:wrap;gap:3px;position:sticky;top:64px;z-index:5;background:var(--paper);padding:6px 0;border-bottom:1px solid var(--line)}
+.tb button,.tbimg{border:1px solid transparent;background:none;border-radius:6px;padding:5px 9px;cursor:pointer;font-size:.84rem;color:var(--ink)}
+.tb button:hover,.tbimg:hover{background:var(--surface);border-color:var(--line)}
+.tb .sep{width:1px;background:var(--line);margin:4px 3px}
+.editor{min-height:440px;padding:16px 4px;outline:none;font-size:1.04rem;line-height:1.75}
+.editor:empty::before{content:"Bắt đầu viết ở đây… Dán từ Word / Google Docs vẫn giữ tiêu đề, in đậm, danh sách và link.";color:var(--muted)}
+.editor h2{font-family:var(--head);font-size:1.35rem;margin:1.4em 0 .4em}
+.editor h3{font-family:var(--head);font-size:1.12rem;margin:1.2em 0 .4em}
+.editor p{margin:0 0 1em}
+.editor blockquote{margin:1.2em 0;padding-left:16px;border-left:4px solid var(--sage);color:var(--ink-green);font-family:var(--head);font-size:1.15rem}
+.editor img{max-width:100%;height:auto;border-radius:8px}
+.editor figure{margin:1.2em 0}
+.editor figcaption{font-size:.85rem;color:var(--muted);text-align:center}
+.editor a{color:var(--ink-green)}
+.ed-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.slug{display:flex;align-items:center;gap:4px;font-size:.85rem;color:var(--muted)}
+.slug input{flex:1;min-width:0}
+.seo{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.seo-h{font-family:var(--head);font-weight:600;margin-bottom:10px}
+.gprev{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:10px;background:var(--surface)}
+.g-url{font-size:.75rem;color:var(--muted)}
+.g-t{color:#1a0dab;font-size:1.02rem;line-height:1.3;margin:2px 0}
+.g-d{font-size:.8rem;color:var(--muted);line-height:1.45}
+.check{list-style:none;padding:0;margin:0;font-size:.82rem;display:flex;flex-direction:column;gap:4px;color:var(--muted)}
+.check li.ok{color:var(--ok)}
+.restore{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+@media (max-width:1000px){.ed{grid-template-columns:1fr}.ed-side{position:static;max-height:none}}
+@media (max-width:820px){
+  .pair-g,.pair-row{grid-template-columns:1fr}
+  .tb{top:56px}
+}
 @media (max-width:820px){
   .shell{grid-template-columns:1fr}
   .side{display:none}
@@ -319,6 +385,70 @@ const SECTION_NOTES = {
 const ENUMS = { fit: [["contain", "Có viền trắng (logo ngang)"], ["cover", "Lấp đầy ô (logo vuông)"]] };
 const IMAGE_KEYS = ["photo", "image", "src"], PDF_KEYS = ["pdfEn", "pdfVi", "cv"], LONG_KEYS = ["bio", "abstract", "text", "seoDescription", "detail", "heroSub", "intro"];
 const DOODLE_OPTIONS = [["interests", "Research interests"], ["skills", "Skills"], ["activities", "Activities"], ["news", "News"]];
+Object.assign(LABELS, {
+  notebook: "Notebook", ui: "Chữ trên giao diện", languagePopup: "Thông báo khi chưa có tiếng Việt",
+  alternateNames: "Cách viết tên khác (cho Google)", vietnameseReady: "Bản tiếng Việt đã sẵn sàng", design: "Giao diện",
+  font: "Font chữ", progressColor: "Màu thanh tiến độ đọc (trang bài viết)", langColor: "Màu nút English | Tiếng Việt",
+  button: "Chữ trên nút"
+});
+Object.assign(PATH_LABELS, {
+  "languagePopup.title": "Dòng tiêu đề", "languagePopup.text": "Dòng giải thích",
+  "ui.readMore": "Nút “Read more” (tin dài)", "ui.showLess": "Nút thu gọn tin", "ui.showAll": "Nút “Show all”", "ui.all": "Nút lọc “All”",
+  "ui.noNewsInCategory": "Khi lọc tin không có kết quả", "ui.newsSoon": "Khi chưa có tin nào", "ui.seeAllPublications": "Nút xem tất cả bài báo (trang About)",
+  "ui.abstract": "Nút mở tóm tắt bài báo", "ui.pdfComingSoon": "Chữ “PDF coming soon”", "ui.pdfEnglish": "Nút PDF tiếng Anh", "ui.pdfVietnamese": "Nút PDF tiếng Việt",
+  "ui.pdfSoonText": "Thông báo khi PDF chưa có ({title} = tên bài)", "ui.ok": "Nút đóng thông báo", "ui.openInNewTab": "Nút mở PDF ở tab mới", "ui.download": "Nút tải PDF",
+  "ui.downloadCv": "Chữ của link CV", "ui.lastUpdated": "Chữ “Last updated” cuối trang", "ui.tabTitle": "Tên trên tab trình duyệt ({name} = tên bạn)",
+  "ui.months": "Tên tháng (cách nhau bằng dấu phẩy)", "ui.minRead": "Thời gian đọc ({n} = số phút)", "ui.latestNote": "Nhãn bài mới nhất (Notebook)",
+  "ui.moreNotes": "Tiêu đề “More notes”", "ui.readNote": "Nút đọc bài", "ui.noNotesInTopic": "Khi lọc chủ đề không có bài", "ui.notesSoon": "Khi chưa có bài nào",
+  "ui.share": "Nút Share", "ui.copyLink": "Mục Copy link", "ui.linkCopied": "Khi đã copy link", "ui.moreApps": "Mục chia sẻ qua ứng dụng khác (điện thoại)",
+  "ui.shareInvite": "Lời mời chia sẻ cuối bài", "ui.inThisNote": "Tiêu đề mục lục bài", "ui.previous": "Nút bài trước", "ui.next": "Nút bài sau", "ui.aboutMe": "Link “About me”",
+  "ui.updatedOn": "Ngày cập nhật bài ({date})", "ui.noVietnameseVersion": "Thông báo khi bài chưa có bản tiếng Việt"
+});
+Object.assign(HELP, {
+  vietnameseReady: "Tắt: người xem bấm “Tiếng Việt” sẽ thấy thông báo đang cập nhật. Bật: trang hiện bản tiếng Việt; ô nào chưa dịch sẽ tự hiện tiếng Anh.",
+  alternateNames: "Ví dụ tên có dấu. Giúp Google hiểu các cách gõ tên bạn."
+});
+Object.assign(SECTION_NOTES, {
+  ui: "Các chữ nhỏ trên website như nút bấm và thông báo. Cột Tiếng Việt được dùng khi bạn bật bản tiếng Việt.",
+  languagePopup: "Popup hiện khi người xem bấm “Tiếng Việt” trong lúc bản tiếng Việt chưa sẵn sàng."
+});
+Object.assign(ENUMS, {
+  font: [["A", "Fraunces + Be Vietnam Pro (retro hiện đại)"], ["B", "Bricolage Grotesque + Be Vietnam Pro"], ["C", "Fraunces + Lora (thân bài viết) + Be Vietnam Pro"], ["classic", "Sora + DM Sans (font cũ, thiếu dấu tiếng Việt)"]],
+  progressColor: [["mustard", "Vàng mù tạt"], ["green", "Xanh lá"], ["teal", "Xanh ngọc"], ["forest", "Xanh rêu đậm"]],
+  langColor: [["mustard", "Vàng mù tạt"], ["sage", "Xanh xám"], ["cream", "Kem"], ["white", "Trắng"]]
+});
+const isI18n = v => !!v && typeof v === "object" && !Array.isArray(v) && "en" in v && "vi" in v;
+const tx = v => isI18n(v) ? (v.en || "") : (v == null ? "" : String(v));
+let onlyTodo = false;
+function countI18n(node) { let t = 0, d = 0; (function w(n) { if (isI18n(n)) { if (String(n.en || "").trim()) { t++; if (String(n.vi || "").trim()) d++; } return; } if (n && typeof n === "object") for (const k in n) if (!k.startsWith("_")) w(n[k]); })(node); return { t, d }; }
+function transBar(node) {
+  const { t, d } = countI18n(node); if (!t) return "";
+  return `<div class="tbar"><span><b>Tiếng Việt:</b> đã dịch ${d}/${t} ô</span><span class="meter"><i style="width:${Math.round(d / t * 100)}%"></i></span><label><input type="checkbox" data-todo ${onlyTodo ? "checked" : ""}> Chỉ hiện ô chưa dịch</label></div>`;
+}
+function listWantsI18n(p) {
+  const pat = pattern(p);
+  let found = null;
+  (function w(n, path) { if (found !== null || !n || typeof n !== "object") return; if (Array.isArray(n) && n.length && pattern(path) === pat) { found = isI18n(n[0]); return; } for (const k in n) w(n[k], [...path, Array.isArray(n) ? +k : k]); })(draft, []);
+  return found === null ? ["points"].includes(p[p.length - 1]) || pat === "about.interests.items" : found;
+}
+function pairField(p, v, k) {
+  if (onlyTodo && String(v.vi || "").trim()) return "";
+  const done = !!String(v.vi || "").trim() || !String(v.en || "").trim(), long = LONG_KEYS.includes(k) || String(v.en || "").length > 70;
+  const lab = labelFor(p);
+  const box = (lp, val, ph) => long ? `<textarea data-p='${esc(JSON.stringify(lp))}' rows="3" placeholder="${ph}">${esc(val)}</textarea>` : `<input data-p='${esc(JSON.stringify(lp))}' value="${esc(val)}" placeholder="${ph}">`;
+  return `<div class="f pair ${done ? "" : "todo"}" data-pair='${esc(JSON.stringify(p))}'>
+    <div class="pair-h">${esc(lab)}${LABELS[k] || PATH_LABELS[pattern(p)] ? "" : `<span class="key">${esc(k)}</span>`}${String(v.en || "").trim() ? `<span class="chip-s">${String(v.vi || "").trim() ? "Đã dịch" : "Chưa dịch"}</span>` : ""}${HELP[k] ? `<span class="hint">${esc(HELP[k])}</span>` : ""}</div>
+    <div class="pair-g"><div><span class="lang-t">English</span>${box([...p, "en"], v.en, "")}</div>
+    <div><span class="lang-t">Tiếng Việt</span>${box([...p, "vi"], v.vi, "Nhập bản tiếng Việt…")}${!done && String(v.en || "").trim() ? `<button class="b sm ghost" type="button" data-act="copyen" data-p='${esc(JSON.stringify(p))}' style="margin-top:4px">Chép từ tiếng Anh</button>` : ""}</div></div></div>`;
+}
+function pairList(p, arr) {
+  const P = esc(JSON.stringify(p));
+  return `<div data-list='${P}'><div class="pair-row" style="margin-bottom:2px"><span class="lang-t">English</span><span class="lang-t">Tiếng Việt</span><span></span></div>${arr.map((s, i) => (onlyTodo && String(s.vi || "").trim()) ? "" : `<div class="pair-row ${String(s.vi || "").trim() ? "" : "todo"}">
+      <textarea rows="1" data-p='${esc(JSON.stringify([...p, i, "en"]))}'>${esc(s.en)}</textarea>
+      <textarea rows="1" data-p='${esc(JSON.stringify([...p, i, "vi"]))}' placeholder="Tiếng Việt…">${esc(s.vi)}</textarea>
+      <span class="mini"><button class="ib" type="button" title="Lên" aria-label="Lên" data-act="up" data-p='${P}' data-i="${i}">${ico("up")}</button><button class="ib" type="button" title="Xuống" aria-label="Xuống" data-act="down" data-p='${P}' data-i="${i}">${ico("down")}</button><button class="ib del" type="button" title="Xóa dòng" aria-label="Xóa dòng" data-act="del" data-p='${P}' data-i="${i}">${ico("del")}</button></span>
+    </div>`).join("")}<button class="b sm" type="button" data-act="addstr" data-p='${P}'>${ico("plus")}Thêm dòng</button></div>`;
+}
 
 /* ================================================================== */
 const $ = s => document.querySelector(s);
@@ -372,7 +502,7 @@ function labelFor(p) {
 }
 
 /* ---------------- Dirty ---------------- */
-function isDirty() { return JSON.stringify(draft) !== baseline || Object.keys(pending).length > 0; }
+function isDirty() { return JSON.stringify(draft) !== baseline || Object.keys(pending).length > 0 || (typeof dirtyBodies !== "undefined" && (dirtyBodies.size > 0 || rebuildAll)); }
 function markDirty() { $("#dirty").hidden = !isDirty(); }
 addEventListener("beforeunload", e => { if (draft && isDirty()) { e.preventDefault(); e.returnValue = ""; } });
 
@@ -381,17 +511,19 @@ function menuEntries() {
   const out = [];
   Object.keys(draft).filter(k => !k.startsWith("_")).forEach(k => {
     const v = draft[k];
-    const title = (v && !Array.isArray(v) && typeof v === "object" && (v.menuLabel || v.label)) || LABELS[k] || humanize(k);
-    out.push({ id: k, title, off: v && v.show === false, sub: false });
-    if (v && typeof v === "object" && !Array.isArray(v))
-      Object.keys(v).forEach(c => { const cv = v[c]; if (cv && typeof cv === "object" && !Array.isArray(cv) && "show" in cv) out.push({ id: k + "." + c, title: cv.label || LABELS[c] || humanize(c), off: cv.show === false || v.show === false, sub: true }); });
+    const title = (v && !Array.isArray(v) && typeof v === "object" && (tx(v.menuLabel) || tx(v.label))) || LABELS[k] || humanize(k);
+    const subs = v && typeof v === "object" && !Array.isArray(v) ? Object.keys(v).filter(c => { const cv = v[c]; return cv && typeof cv === "object" && !Array.isArray(cv) && !isI18n(cv) && "show" in cv; }) : [];
+    const own = {}; if (v && typeof v === "object") Object.keys(v).filter(c => !subs.includes(c)).forEach(c => own[c] = v[c]);
+    const cnt = countI18n(Array.isArray(v) ? v : own);
+    out.push({ id: k, title, off: v && v.show === false, sub: false, todo: cnt.t - cnt.d });
+    subs.forEach(c => { const cv = v[c], cc = countI18n(cv); out.push({ id: k + "." + c, title: tx(cv.label) || LABELS[c] || humanize(c), off: cv.show === false || v.show === false, sub: true, todo: cc.t - cc.d }); });
   });
   out.push({ id: "_history", title: "History", sep: true });
   return out;
 }
 function renderMenu() {
   const m = menuEntries();
-  $("#side").innerHTML = m.map(e => `${e.sep ? '<div class="sep"></div>' : ""}<a href="#${e.id}" class="${e.sub ? "sub" : ""} ${e.off ? "off" : ""} ${e.id === current ? "on" : ""}" data-go="${esc(e.id)}">${esc(e.title)}</a>`).join("");
+  $("#side").innerHTML = m.map(e => `${e.sep ? '<div class="sep"></div>' : ""}<a href="#${e.id}" class="${e.sub ? "sub" : ""} ${e.off ? "off" : ""} ${e.id === current || (e.id === "notebook" && current.startsWith("nb:")) ? "on" : ""}" data-go="${esc(e.id)}">${esc(e.title)}${e.todo > 0 && !e.off ? `<span class="cnt" title="${e.todo} ô chưa dịch">${e.todo}</span>` : ""}</a>`).join("");
   $("#side-select").innerHTML = m.map(e => `<option value="${esc(e.id)}" ${e.id === current ? "selected" : ""}>${e.sub ? "— " : ""}${esc(e.title)}${e.off ? " (đang ẩn)" : ""}</option>`).join("");
 }
 $("#side-select").addEventListener("change", e => location.hash = e.target.value);
@@ -399,7 +531,7 @@ addEventListener("hashchange", () => { if (draft) go(decodeURIComponent(location
 
 function go(id) {
   const m = menuEntries();
-  if (!m.some(e => e.id === id)) id = m[0].id;
+  if (!id.startsWith("nb:") && !m.some(e => e.id === id)) id = m.find(e => e.id === "about") ? "about" : m[0].id;
   current = id; renderMenu(); renderPage(); scrollTo({ top: 0 });
 }
 
@@ -407,13 +539,17 @@ function go(id) {
 function renderPage() {
   const c = $("#content");
   if (current === "_history") return renderHistory();
+  if (current === "notebook") return renderNotebookPage();
+  if (current.startsWith("nb:")) return renderEditor(current.slice(3));
   const path = current.split(".");
   const node = getAt(draft, path);
   const isSub = path.length > 1;
-  const parentTitle = isSub ? ((draft[path[0]].menuLabel) || LABELS[path[0]] || humanize(path[0])) : "";
-  const title = isSub ? (node.label || labelFor(path)) : ((node && node.menuLabel) || labelFor(path));
+  const parentTitle = isSub ? (tx(draft[path[0]].menuLabel) || LABELS[path[0]] || humanize(path[0])) : "";
+  const title = isSub ? (tx(node.label) || labelFor(path)) : ((node && tx(node.menuLabel)) || labelFor(path));
   let h = `<div class="crumb">${isSub ? esc(parentTitle) + " ›" : "&nbsp;"}</div><div class="page-h"><h1>${esc(title)}</h1></div>`;
+  if (current === "site" && draft.site && draft.site.vietnameseReady && draft.site.design && draft.site.design.font === "classic") h += `<p class="note" style="border-left-color:#E2B04A">Font đang chọn (Sora + DM Sans) thiếu nhiều chữ có dấu tiếng Việt. Nên chọn bộ font A, B hoặc C khi bật bản tiếng Việt.</p>`;
   if (SECTION_NOTES[current]) h += `<p class="note">${esc(SECTION_NOTES[current])}</p>`;
+  if (node && typeof node === "object") { const own = {}; Object.keys(node).forEach(k => { const x = node[k]; if (!(x && typeof x === "object" && !Array.isArray(x) && !isI18n(x) && "show" in x && !isSub)) own[k] = x; }); h += transBar(own); }
   if (node && typeof node === "object" && !Array.isArray(node) && "show" in node) h += showBar(path, node);
   if (Array.isArray(node)) h += `<div class="card">${field(path, node)}</div>`;
   else {
@@ -424,13 +560,13 @@ function renderPage() {
     const simple = own.filter(k => !isComplex(node[k])), complex = own.filter(k => isComplex(node[k]));
     if (simple.length) h += `<div class="card">${simple.map(k => field([...path, k], node[k])).join("")}</div>`;
     complex.forEach(k => h += `<div class="card"><h2>${esc(labelFor([...path, k]))}</h2>${field([...path, k], node[k], true)}</div>`);
-    if (subKeys.length) h += `<div class="card"><h2>Các mục trong trang này</h2>${subKeys.map(k => `<div class="f" style="display:flex;align-items:center;gap:12px;justify-content:space-between"><a href="#${esc(current + "." + k)}">${esc(node[k].label || labelFor([k]))}</a>${toggle([...path, k, "show"], node[k].show, node[k].show ? "Đang hiện" : "Đang ẩn", true)}</div>`).join("")}</div>`;
+    if (subKeys.length) h += `<div class="card"><h2>Các mục trong trang này</h2>${subKeys.map(k => `<div class="f" style="display:flex;align-items:center;gap:12px;justify-content:space-between"><a href="#${esc(current + "." + k)}">${esc(tx(node[k].label) || labelFor([k]))}</a>${toggle([...path, k, "show"], node[k].show, node[k].show ? "Đang hiện" : "Đang ẩn", true)}</div>`).join("")}</div>`;
     if (!simple.length && !complex.length && !subKeys.length) h += `<p class="note">Mục này không có nội dung cần nhập.</p>`;
   }
   c.innerHTML = h;
   autoGrow(c);
 }
-const isComplex = v => (Array.isArray(v) && v.length && typeof v[0] === "object") || (v && typeof v === "object" && !Array.isArray(v));
+const isComplex = v => !isI18n(v) && ((Array.isArray(v) && v.length && typeof v[0] === "object" && !isI18n(v[0])) || (v && typeof v === "object" && !Array.isArray(v)));
 
 function showBar(path, node) {
   const what = path.length > 1 ? "mục này" : "trang này";
@@ -445,7 +581,10 @@ function field(p, v, noLabel) {
   const k = p[p.length - 1], P = esc(JSON.stringify(p)), lab = noLabel ? "" : `<label>${esc(labelFor(p))}${LABELS[k] || PATH_LABELS[pattern(p)] ? "" : `<span class="key">${esc(k)}</span>`}${HELP[k] ? `<span class="hint">${esc(HELP[k])}</span>` : ""}</label>`;
   if (k === "doodleSections" && Array.isArray(v))
     return `<div class="f"><span class="lab">${esc(labelFor(p))}<span class="hint">Chọn các mục có hình vẽ tay trang trí ở cuối.</span></span><div class="chips">${DOODLE_OPTIONS.map(([id, t]) => `<label class="chip"><input type="checkbox" data-doodle="${id}" data-p='${P}' ${v.includes(id) ? "checked" : ""}>${esc(t)}</label>`).join("")}</div></div>`;
-  if (typeof v === "boolean") return `<div class="f">${toggle(p, v, labelFor(p))}</div>`;
+  if (isI18n(v)) return pairField(p, v, k);
+  if (Array.isArray(v) && v.length && isI18n(v[0])) return `<div class="f">${lab}${pairList(p, v)}</div>`;
+  if (Array.isArray(v) && !v.length && listWantsI18n(p)) return `<div class="f">${lab}${pairList(p, v)}</div>`;
+  if (typeof v === "boolean") return `<div class="f">${toggle(p, v, labelFor(p))}${HELP[k] ? `<span class="hint">${esc(HELP[k])}</span>` : ""}</div>`;
   if (typeof v === "number") return `<div class="f">${lab}<input type="number" min="0" data-p='${P}' data-kind="num" value="${v}" style="max-width:140px"></div>`;
   if (Array.isArray(v)) {
     if (!v.length || typeof v[0] !== "object") return `<div class="f">${lab}${strList(p, v)}</div>`;
@@ -454,9 +593,10 @@ function field(p, v, noLabel) {
   if (v && typeof v === "object") {
     const keys = Object.keys(v).filter(x => !x.startsWith("_"));
     const simple = keys.filter(x => !isComplex(v[x]));
-    const inner = (simple.length > 3 ? `<div class="grid2">${simple.filter(x => !isLong(x, v[x])).map(x => field([...p, x], v[x])).join("")}</div>${simple.filter(x => isLong(x, v[x])).map(x => field([...p, x], v[x])).join("")}` : simple.map(x => field([...p, x], v[x])).join(""))
+    const wide = x => isLong(x, v[x]) || isI18n(v[x]);
+    const inner = (simple.length > 3 ? `<div class="grid2">${simple.filter(x => !wide(x)).map(x => field([...p, x], v[x])).join("")}</div>${simple.filter(wide).map(x => field([...p, x], v[x])).join("")}` : simple.map(x => field([...p, x], v[x])).join(""))
       + keys.filter(x => isComplex(v[x])).map(x => field([...p, x], v[x])).join("");
-    return noLabel ? inner : `<div class="obj"><div class="lab">${esc(v.label || labelFor(p))}</div>${inner}</div>`;
+    return noLabel ? inner : `<div class="obj"><div class="lab">${esc(tx(v.label) || labelFor(p))}</div>${inner}</div>`;
   }
   // string
   if (IMAGE_KEYS.includes(k)) return imageField(p, v, lab);
@@ -464,7 +604,7 @@ function field(p, v, noLabel) {
   if (k === "imgPos") return posField(p, v, lab);
   if (ENUMS[k]) return `<div class="f">${lab}<select data-p='${P}'>${ENUMS[k].map(([val, t]) => `<option value="${esc(val)}" ${val === v ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></div>`;
   if (/^#[0-9a-f]{6}$/i.test(v)) return `<div class="f">${lab}<div class="colorf"><input type="color" data-p='${P}' data-color value="${esc(v)}"><input data-p='${P}' data-color value="${esc(v)}" style="max-width:120px"></div></div>`;
-  if (k === "type" && p[0] === "news") return `<div class="f">${lab}<input data-p='${P}' list="dl-newstypes" value="${esc(v)}"><datalist id="dl-newstypes">${(draft.news.labels || []).map(l => `<option value="${esc(l.name)}">`).join("")}</datalist><span class="hint">Chọn nhãn có sẵn hoặc gõ nhãn mới (thêm màu ở mục “Nhãn tin và màu”).</span></div>`;
+  if (k === "type" && p[0] === "news") return `<div class="f">${lab}<input data-p='${P}' list="dl-newstypes" value="${esc(v)}"><datalist id="dl-newstypes">${(draft.news.labels || []).map(l => `<option value="${esc(tx(l.name))}">`).join("")}</datalist><span class="hint">Chọn nhãn có sẵn hoặc gõ nhãn mới (thêm màu ở mục “Nhãn tin và màu”).</span></div>`;
   if (isLong(k, v)) return `<div class="f">${lab}<textarea data-p='${P}' rows="3">${esc(v)}</textarea>${k === "text" && p[0] === "news" ? `<div class="count" data-count='${P}'>${wc(v)} chữ</div>` : ""}</div>`;
   return `<div class="f">${lab}<input data-p='${P}' value="${esc(v)}" ${k === "date" ? 'placeholder="2026-12"' : ""}><div class="err" data-err='${P}'></div></div>`;
 }
@@ -481,9 +621,9 @@ function strList(p, arr) {
 
 function itemTitle(o) {
   if (!o || typeof o !== "object") return String(o);
-  const main = o.title || o.org || o.name || o.authors || o.label || Object.values(o).find(x => typeof x === "string" && x.trim()) || "(chưa có tên)";
-  const pre = o.date || o.year || o.when || "";
-  const extra = o.org && o.pos ? " — " + o.pos : "";
+  const main = tx(o.title) || tx(o.org) || tx(o.name) || tx(o.authors) || tx(o.label) || Object.values(o).map(tx).find(x => x.trim()) || "(chưa có tên)";
+  const pre = tx(o.date) || tx(o.year) || tx(o.when) || "";
+  const extra = o.org && o.pos ? " — " + tx(o.pos) : "";
   return { pre, main: main + extra };
 }
 function thumbOf(o) { const src = o && (o.image || o.src); return src ? urlOf(src) : ""; }
@@ -502,7 +642,7 @@ function objList(p, arr) {
         ${"image" in o || "src" in o ? (th ? `<img class="thumb" src="${esc(th)}" alt="">` : `<span class="thumb"></span>`) : ""}
         <span class="ititle">${t.pre ? `<small>${esc(t.pre)}</small>` : ""}${esc(t.main)}</span>
         ${hid ? `<span class="badge hid">Đang ẩn</span>` : ""}
-        ${pubGroup ? `<select class="movesel" data-act="move" data-p='${P}' data-i="${i}" title="Chuyển sang nhóm khác" aria-label="Chuyển sang nhóm khác"><option value="">Chuyển nhóm…</option>${groups.filter(g => g !== p[2]).map(g => `<option value="${g}">${esc(draft.publications.groups[g].label || labelFor([g]))}</option>`).join("")}</select>` : ""}
+        ${pubGroup ? `<select class="movesel" data-act="move" data-p='${P}' data-i="${i}" title="Chuyển sang nhóm khác" aria-label="Chuyển sang nhóm khác"><option value="">Chuyển nhóm…</option>${groups.filter(g => g !== p[2]).map(g => `<option value="${g}">${esc(tx(draft.publications.groups[g].label) || labelFor([g]))}</option>`).join("")}</select>` : ""}
         <span class="mini">
           ${"hidden" in o ? `<button class="ib" type="button" data-act="hide" data-p='${P}' data-i="${i}" title="${hid ? "Hiện lại" : "Ẩn khỏi trang (không xóa)"}" aria-label="${hid ? "Hiện lại" : "Ẩn"}">${ico(hid ? "eyeoff" : "eye")}</button>` : ""}
           <button class="ib" type="button" data-act="up" data-p='${P}' data-i="${i}" title="Lên" aria-label="Lên">${ico("up")}</button>
@@ -602,7 +742,10 @@ content.addEventListener("input", e => {
   if (el.hasAttribute("data-color")) { if (!/^#[0-9a-f]{6}$/i.test(v)) return; content.querySelectorAll(`[data-color][data-p='${CSS.escape(el.dataset.p)}']`).forEach(x => { if (x !== el) x.value = v; }); }
   setAt(draft, p, v);
   if (el.tagName === "TEXTAREA") grow(el);
-  const k = p[p.length - 1];
+  const pr = el.closest(".pair"); if (pr) { const v = getAt(draft, JSON.parse(pr.dataset.pair)), done = !!String(v.vi || "").trim(); pr.classList.toggle("todo", !done); pr.querySelector(".chip-s").textContent = done ? "Đã dịch" : "Chưa dịch"; }
+  const prow = el.closest(".pair-row"); if (prow) { const v = getAt(draft, p.slice(0, -1)); prow.classList.toggle("todo", !String(v.vi || "").trim()); }
+  if (p[p.length - 1] === "vi" || p[p.length - 1] === "en") { clearTimeout(window.__cntT); window.__cntT = setTimeout(() => { renderMenu(); const tb = content.querySelector(".tbar"); if (tb) { const path = current.split("."); const node = getAt(draft, path); const own = {}; Object.keys(node).forEach(kk => { const x = node[kk]; if (!(x && typeof x === "object" && !Array.isArray(x) && !isI18n(x) && "show" in x && path.length === 1)) own[kk] = x; }); tb.outerHTML = transBar(own); } }, 400); }
+  const k = p[p.length - 2] === undefined ? p[p.length - 1] : (["en", "vi"].includes(p[p.length - 1]) ? p[p.length - 2] : p[p.length - 1]);
   if (k === "text" && p[0] === "news") { const c = content.querySelector(`[data-count='${CSS.escape(el.dataset.p)}']`); if (c) { const n = wc(v); c.textContent = n + " chữ" + (n > 300 ? " — nên rút gọn dưới 300 chữ" : ""); c.classList.toggle("over", n > 300); } }
   if (k === "date") { const er = content.querySelector(`[data-err='${CSS.escape(el.dataset.p)}']`); if (er) er.textContent = v && !/^\d{4}(-(0[1-9]|1[0-2]))?$/.test(v) ? "Viết theo dạng 2026-12 hoặc 2026." : ""; }
   if (el.dataset.kind === "pos") { const img = el.closest(".ibody")?.querySelector(".pv img"); if (img) img.style.objectPosition = v; }
@@ -610,14 +753,17 @@ content.addEventListener("input", e => {
     const item = el.closest(".item"); if (item) { const t = itemTitle(getAt(draft, JSON.parse(item.dataset.item))); item.querySelector(".ititle").innerHTML = (t.pre ? `<small>${esc(t.pre)}</small>` : "") + esc(t.main); }
     if (k === "label" || k === "menuLabel") renderMenu();
   }
+  if (k === "menuLabel") { renderMenu();
+  }
 });
 content.addEventListener("change", e => {
   const el = e.target;
+  if (el.hasAttribute("data-todo")) { onlyTodo = el.checked; renderPage(); return; }
   if (el.dataset.upload) return handleUpload(el);
   if (el.dataset.doodle) { const p = JSON.parse(el.dataset.p), arr = getAt(draft, p); const id = el.dataset.doodle; const next = el.checked ? [...new Set([...arr, id])] : arr.filter(x => x !== id); setAt(draft, p, next); return; }
   if (el.dataset.kind === "bool") { setAt(draft, JSON.parse(el.dataset.p), el.checked); renderMenu(); if (el.dataset.rerender) renderPage(); return; }
   if (el.dataset.act === "pdfmode") { const p = JSON.parse(el.dataset.p), cur = getAt(draft, p); setAt(draft, p, el.value === "none" ? "" : el.value === "soon" ? "soon" : (cur && cur !== "soon" ? cur : "")); if (el.value !== "file" && cur && pending[cur]) delete pending[cur]; renderPage(); if (el.value === "file" && !getAt(draft, p)) { const inp = el.parentElement.querySelector("input[type=file]"); inp && inp.click(); } return; }
-  if (el.dataset.act === "move" && el.value) { const p = JSON.parse(el.dataset.p), i = +el.dataset.i, arr = getAt(draft, p); const [it] = arr.splice(i, 1); draft.publications.groups[el.value].items.unshift(it); markDirty(); toast(`Đã chuyển sang nhóm “${draft.publications.groups[el.value].label}”.`); renderPage(); return; }
+  if (el.dataset.act === "move" && el.value) { const p = JSON.parse(el.dataset.p), i = +el.dataset.i, arr = getAt(draft, p); const [it] = arr.splice(i, 1); draft.publications.groups[el.value].items.unshift(it); markDirty(); toast(`Đã chuyển sang nhóm “${tx(draft.publications.groups[el.value].label)}”.`); renderPage(); return; }
   if (el.tagName === "SELECT" && el.dataset.p && !el.dataset.act) setAt(draft, JSON.parse(el.dataset.p), el.value);
 });
 content.addEventListener("click", e => {
@@ -629,7 +775,8 @@ content.addEventListener("click", e => {
   e.stopPropagation();
   if (act === "expand") { arr.forEach((_, j) => openItems.add(pkey([...p, j]))); return renderPage(); }
   if (act === "collapse") { arr.forEach((_, j) => openItems.delete(pkey([...p, j]))); return renderPage(); }
-  if (act === "addstr") { arr.push(""); markDirty(); renderPage(); const rows = content.querySelectorAll(`[data-list='${CSS.escape(b.dataset.p)}'] textarea`); rows[rows.length - 1]?.focus(); return; }
+  if (act === "copyen") { const v = getAt(draft, p); v.vi = v.en; markDirty(); renderPage(); return; }
+  if (act === "addstr") { arr.push(listWantsI18n(p) ? { en: "", vi: "" } : ""); markDirty(); renderPage(); const rows = content.querySelectorAll(`[data-list='${CSS.escape(b.dataset.p)}'] textarea`); rows[rows.length - 1]?.focus(); return; }
   if (act === "addobj") { const tmpl = arr.length ? blankLike(arr[0]) : {}; if (p[0] === "news" && "date" in tmpl) tmpl.date = new Date().toISOString().slice(0, 7); arr.unshift(tmpl); shiftOpen(p, 0, 1); openItems.add(pkey([...p, 0])); markDirty(); renderPage(); content.querySelector(".item.open input, .item.open textarea")?.focus(); return; }
   if (act === "up" && i > 0) { swap(arr, i, i - 1, p); }
   else if (act === "down" && i < arr.length - 1) { swap(arr, i, i + 1, p); }
@@ -676,7 +823,7 @@ function previewData() {
   (function walk(o) { for (const k in o) { if (typeof o[k] === "string" && pending[o[k]] && pending[o[k]].dataUrl) o[k] = pending[o[k]].dataUrl; else if (o[k] && typeof o[k] === "object") walk(o[k]); } })(d);
   return d;
 }
-function openPreview() { window.__ADMIN_DRAFT = previewData(); $("#pv-frame").src = "/?preview=1&t=" + Date.now(); $("#preview").hidden = false; document.documentElement.style.overflow = "hidden"; }
+function openPreview() { window.__ADMIN_POST = null; window.__ADMIN_DRAFT = previewData(); $("#pv-frame").src = "/?preview=1&t=" + Date.now(); $("#preview").hidden = false; document.documentElement.style.overflow = "hidden"; }
 $("#btn-preview").onclick = openPreview;
 $("#pv-reload").onclick = openPreview;
 $("#pv-close").onclick = () => { $("#preview").hidden = true; $("#pv-frame").src = "about:blank"; document.documentElement.style.overflow = ""; };
@@ -701,36 +848,391 @@ async function save() {
   const bad = [...content.querySelectorAll(".err")].find(x => x.textContent.trim());
   if (bad) { bad.closest(".item, .f")?.scrollIntoView({ block: "center" }); return toast("Có ô đang nhập sai định dạng. Hãy sửa rồi lưu lại.", true); }
   const btn = $("#btn-save"); btn.disabled = true; btn.lastChild.textContent = "Đang đăng…";
+  const snapshot = JSON.stringify(draft);
   try {
     const remote = await gh(`/contents/content.json?ref=${encodeURIComponent(CFG.branch)}`);
     if (remote.sha !== baseSha && !confirm("Nội dung trên GitHub đã được sửa ở nơi khác (có thể ở một tab hoặc máy khác) sau khi bạn mở trang này.\n\nĐăng bản của bạn sẽ ghi đè lên bản đó. Tiếp tục?")) throw new Error("Đã hủy. Tải lại trang để lấy bản mới nhất.");
-    const files = [];
-    const json = JSON.stringify(draft, null, 2) + "\n";
-    if (json.trim() !== JSON.stringify(JSON.parse(baseline), null, 2).trim() || remote.sha !== baseSha) files.push({ path: "content.json", b64: textToB64(json) });
-    Object.entries(pending).forEach(([path, r]) => files.push({ path, b64: r.b64 }));
-    const old = JSON.parse(baseline).site || {}, now = draft.site || {};
-    if (now.seoTitle && (now.seoTitle !== old.seoTitle || now.seoDescription !== old.seoDescription)) {
-      const idx = await gh(`/contents/index.html?ref=${encodeURIComponent(CFG.branch)}`);
-      const html = b64ToText(idx.content), next = patchSeo(html, now.seoTitle, now.seoDescription || "");
-      if (next !== html) files.push({ path: "index.html", b64: textToB64(next) });
+    const base = JSON.parse(baseline), files = [], dels = [];
+    const idxFile = await gh(`/contents/index.html?ref=${encodeURIComponent(CFG.branch)}`);
+    const oldIndex = b64ToText(idxFile.content);
+    if (!oldIndex.includes("<!--SEO:START-->") || !oldIndex.includes("<!--LD:START-->")) throw new Error("File index.html thiếu các dấu mốc SEO mà admin cần. Hãy nhờ AI thêm lại theo hướng dẫn trong AI-GUIDE.md.");
+
+    /* 1. Bài Notebook */
+    const items = nbItems(), oldItems = ((base.notebook || {}).items) || [];
+    for (const it of items) {
+      const old = oldItems.find(o => o.id === it.id);
+      const bodyChanged = dirtyBodies.has(it.id);
+      if (bodyChanged) { const fb = finalBody(it.id); it.words = wordsOf(fb.en); it.hasVi = !!textOf(fb.vi); }
+      const metaChanged = !old || JSON.stringify(old) !== JSON.stringify(it);
+      const pub = it.status === "published";
+      if (pub && !it.date) it.date = today();
+      if (pub && it._live && (bodyChanged || metaChanged)) it.updated = today();
+      if (bodyChanged) { files.push({ path: srcPath(it), b64: textToB64(JSON.stringify(finalBody(it.id), null, 1)) }); it._saved = true; }
     }
+    // xóa bài: gỡ trang + file nội dung
+    for (const o of oldItems) if (!items.find(it => it.id === o.id)) { if (o._live) dels.push(pagePath(o.slug)); if (o._saved) dels.push(srcPath(o)); }
+    // gỡ trang của bài chuyển sang Nháp / Ẩn
+    for (const it of items) if (it.status !== "published" && it._live) { dels.push(pagePath(it.slug)); it._live = false; }
+
+    /* 2. index.html: tiêu đề Google, "danh thiếp", bản chữ cho Google */
+    const newIndex = patchIndex(oldIndex, draft);
+    if (newIndex !== oldIndex) files.push({ path: "index.html", b64: textToB64(newIndex) });
+
+    /* 3. Trang riêng cho từng bài đã đăng */
+    for (const it of items) {
+      if (it.status !== "published") continue;
+      const old = oldItems.find(o => o.id === it.id);
+      const need = rebuildAll || !it._live || dirtyBodies.has(it.id) || !old || JSON.stringify(old) !== JSON.stringify(it);
+      if (!need) continue;
+      const body = dirtyBodies.has(it.id) ? finalBody(it.id) : await loadBody(it);
+      it._live = true;
+      files.push({ path: pagePath(it.slug), b64: textToB64(buildPostPage(newIndex, draft, it, body)) });
+    }
+
+    /* 4. Sitemap + RSS */
+    files.push({ path: "sitemap.xml", b64: textToB64(buildSitemap(draft)) });
+    files.push({ path: "feed.xml", b64: textToB64(buildFeed(draft)) });
+
+    /* 5. content.json + file tải lên */
+    files.unshift({ path: "content.json", b64: textToB64(JSON.stringify(draft, null, 2) + "\n") });
+    Object.entries(pending).forEach(([path, r]) => files.push({ path, b64: r.b64 }));
+
+    /* 6. Một lần đăng = một commit */
     const ref = await gh(`/git/ref/heads/${encodeURIComponent(CFG.branch)}`);
     const head = await gh(`/git/commits/${ref.object.sha}`);
     const tree = [];
     for (const f of files) { const bl = await gh(`/git/blobs`, { method: "POST", body: JSON.stringify({ content: f.b64, encoding: "base64" }) }); tree.push({ path: f.path, mode: "100644", type: "blob", sha: bl.sha }); }
+    [...new Set(dels)].filter(d => !files.some(f => f.path === d)).forEach(path => tree.push({ path, mode: "100644", type: "blob", sha: null }));
     const nt = await gh(`/git/trees`, { method: "POST", body: JSON.stringify({ base_tree: head.tree.sha, tree }) });
     const when = new Date().toLocaleString("vi-VN");
-    const msg = `Admin: cập nhật nội dung (${when})` + (Object.keys(pending).length ? ` + ${Object.keys(pending).length} file` : "");
+    const nPages = files.filter(f => /^notebook\/[^_].*index\.html$/.test(f.path)).length;
+    const msg = `Admin: cập nhật nội dung (${when})` + (Object.keys(pending).length ? ` + ${Object.keys(pending).length} file` : "") + (nPages ? ` + ${nPages} trang bài viết` : "");
     const cm = await gh(`/git/commits`, { method: "POST", body: JSON.stringify({ message: msg, tree: nt.sha, parents: [ref.object.sha] }) });
     await gh(`/git/refs/heads/${encodeURIComponent(CFG.branch)}`, { method: "PATCH", body: JSON.stringify({ sha: cm.sha }) });
     const fresh = await gh(`/contents/content.json?ref=${cm.sha}`);
-    baseSha = fresh.sha; baseline = JSON.stringify(draft); pending = {}; markDirty(); renderPage();
-    toast("Đã đăng. Trang chủ sẽ cập nhật sau khoảng 1–2 phút.", false, 6500);
-  } catch (e) { toast(e.message, true, 7000); }
+    Object.entries(pending).forEach(([p, r]) => { if (r.dataUrl && /^images\/notebook\//.test(p)) uploaded[p] = r.dataUrl; });
+    baseSha = fresh.sha; baseline = JSON.stringify(draft); pending = {};
+    dirtyBodies.forEach(id => { try { localStorage.removeItem("nb-autosave-" + id); } catch (e) {} const it = nbFind(id); if (it) it._savedAt = Date.now(); });
+    dirtyBodies.clear(); rebuildAll = false; baseline = JSON.stringify(draft);
+    markDirty(); renderMenu(); renderPage();
+    toast("Đã đăng. Website sẽ cập nhật sau khoảng 1–2 phút.", false, 6500);
+  } catch (e) { draft = JSON.parse(snapshot); toast(e.message, true, 8000); }
   finally { btn.disabled = false; btn.lastChild.textContent = "Lưu và đăng"; }
 }
 $("#btn-save").onclick = save;
 addEventListener("keydown", e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "s") { e.preventDefault(); if (draft) save(); } });
+
+/* ==================================================================
+   NOTEBOOK — danh sách bài, trình soạn bài, và tạo trang riêng cho từng bài
+   ================================================================== */
+const SITE_URL = "https://phamlamduyanh.com";
+let uploaded = {}, bodies = {}, dirtyBodies = new Set(), rebuildAll = false, slugTouched = new Set(), edLang = "en", autosaveT = null;
+const nbItems = () => (draft.notebook && draft.notebook.items) || [];
+const nbFind = id => nbItems().find(x => x.id === id);
+const today = () => new Date().toISOString().slice(0, 10);
+const textOf = h => String(h || "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+const wordsOf = h => (textOf(h).match(/\S+/g) || []).length;
+const srcPath = it => `notebook/_src/${it.id}.json`;
+const pagePath = slug => `notebook/${slug}/index.html`;
+const STATUS = { draft: "Nháp", published: "Đã đăng", hidden: "Ẩn" };
+const DOODLE_COVERS = [["interests", "Bàn làm việc và biểu đồ"], ["skills", "Ngôn ngữ và kỹ năng"], ["activities", "Cộng đồng và mentoring"], ["references", "Thư và liên lạc"], ["news", "Bản tin và thông báo"]];
+
+async function loadBody(it) {
+  if (bodies[it.id]) return bodies[it.id];
+  let b = { en: "", vi: "" };
+  if (it._saved) { try { const f = await gh(`/contents/${srcPath(it)}?ref=${encodeURIComponent(CFG.branch)}`); b = JSON.parse(b64ToText(f.content)); } catch (e) { if (e.status !== 404) throw e; } }
+  bodies[it.id] = b; return b;
+}
+/* Làm sạch chữ dán từ Word / Google Docs: chỉ giữ tiêu đề, đậm, nghiêng, link, trích dẫn, danh sách, ảnh */
+function sanitize(html) {
+  const doc = new DOMParser().parseFromString(`<div>${html}</div>`, "text/html"), root = doc.body.firstChild;
+  const MAP = { B: "STRONG", I: "EM", H1: "H2", H4: "H3", H5: "H3", H6: "H3", DIV: "P" };
+  const OK = ["P", "H2", "H3", "STRONG", "EM", "A", "BLOCKQUOTE", "UL", "OL", "LI", "FIGURE", "IMG", "FIGCAPTION", "HR", "BR"];
+  (function walk(el) {
+    [...el.childNodes].forEach(n => {
+      if (n.nodeType === 8) return n.remove();
+      if (n.nodeType !== 1) return;
+      walk(n);
+      let tag = n.tagName;
+      const style = (n.getAttribute("style") || "").replace(/\s/g, "").toLowerCase();
+      if (tag === "B" && /font-weight:(normal|400)/.test(style)) tag = "SPAN";
+      if (tag === "SPAN" && /font-weight:(bold|[6-9]00)/.test(style)) tag = "STRONG";
+      else if (tag === "SPAN" && /font-style:italic/.test(style)) tag = "EM";
+      tag = MAP[tag] || tag;
+      if (["SCRIPT", "STYLE", "META", "LINK", "IFRAME", "OBJECT"].includes(tag)) return n.remove();
+      if (!OK.includes(tag)) { n.replaceWith(...n.childNodes); return; }
+      let m = n;
+      if (tag !== n.tagName) { m = doc.createElement(tag); m.append(...n.childNodes); n.replaceWith(m); }
+      [...m.attributes].forEach(a => { const keep = (tag === "A" && a.name === "href") || (tag === "IMG" && (a.name === "src" || a.name === "alt")); if (!keep) m.removeAttribute(a.name); });
+      if (tag === "A" && /^\s*javascript:/i.test(m.getAttribute("href") || "")) m.removeAttribute("href");
+      if (["P", "STRONG", "EM", "H2", "H3", "LI", "BLOCKQUOTE"].includes(tag) && !m.textContent.trim() && !m.querySelector("img")) m.remove();
+    });
+  })(root);
+  return root.innerHTML.replace(/(<br>\s*){3,}/g, "<br><br>").trim();
+}
+function finalBody(id) {
+  const b = bodies[id] || { en: "", vi: "" }, out = {};
+  ["en", "vi"].forEach(l => { let h = sanitize(b[l] || ""); [...Object.entries(pending).map(([p, r]) => [p, r.dataUrl]), ...Object.entries(uploaded)].forEach(([path, d]) => { if (d) h = h.split(d).join("/" + path); }); out[l] = h; });
+  return out;
+}
+
+/* ---------- Trang danh sách bài ---------- */
+function renderNotebookPage() {
+  const node = draft.notebook, c = $("#content");
+  const items = [...nbItems()].sort((a, b) => String(b.date || b.id).localeCompare(String(a.date || a.id)));
+  let h = `<div class="crumb">&nbsp;</div><div class="page-h"><h1>${esc(tx(node.menuLabel) || "Notebook")}</h1><button class="b main" type="button" data-nb="new" style="margin-left:auto">${ico("plus")}Viết bài mới</button></div>`;
+  h += `<p class="note">Trang Notebook chỉ hiện trên menu khi có ít nhất một bài đã đăng. Mỗi bài đã đăng có trang riêng dạng ${esc(SITE_URL)}/notebook/ten-bai/.</p>`;
+  h += transBar(node) + showBar(["notebook"], node);
+  h += `<div class="card"><h2>Các bài viết</h2>${items.length ? `<div class="nb-table">${items.map(it => `
+    <div class="nb-tr">
+      <div class="nb-td-main"><a href="#nb:${it.id}" class="nb-t">${esc(tx(it.title) || "(Chưa có tiêu đề)")}</a>
+        <div class="nb-sub">${it.date ? esc(it.date) + " · " : ""}${(+it.words || 0).toLocaleString("vi-VN")} chữ${it.hasVi ? " · có bản tiếng Việt" : ""}</div></div>
+      <span class="badge ${it.status === "published" ? "" : "hid"}">${STATUS[it.status] || it.status}</span>
+      ${it._live ? `<a class="b sm ghost" href="/notebook/${esc(it.slug)}/" target="_blank" rel="noopener">${ico("ext")}Xem</a>` : ""}
+      <a class="b sm" href="#nb:${it.id}">Sửa</a>
+    </div>`).join("")}</div>` : `<p class="hint">Chưa có bài nào. Bấm “Viết bài mới” để bắt đầu.</p>`}</div>`;
+  h += `<div class="card"><h2>Cài đặt trang Notebook</h2>${["menuLabel", "heroTitle", "heroSub"].filter(k => k in node).map(k => field(["notebook", k], node[k])).join("")}</div>`;
+  h += `<div class="card"><h2>Bảo trì</h2><p class="hint" style="margin:0 0 10px">Sau khi đổi giao diện trang (file index.html), bấm nút này rồi “Lưu và đăng” để các trang bài viết đã đăng cũng nhận giao diện mới.</p><button class="b sm" type="button" data-nb="rebuild">${rebuildAll ? "✓ Sẽ cập nhật lại tất cả bài khi đăng" : "Cập nhật lại trang của tất cả bài"}</button></div>`;
+  c.innerHTML = h; autoGrow(c);
+}
+
+/* ---------- Trình soạn bài ---------- */
+function newPost() {
+  const id = "n" + Date.now().toString(36);
+  nbItems().unshift({ id, slug: "", status: "draft", date: "", updated: "", title: { en: "", vi: "" }, subtitle: { en: "", vi: "" }, tags: [], cover: "", coverAlt: "", coverDoodle: "interests", seoTitle: "", seoDescription: "", words: 0, hasVi: false });
+  bodies[id] = { en: "", vi: "" }; markDirty(); location.hash = "nb:" + id;
+}
+async function renderEditor(id) {
+  const c = $("#content"), it = nbFind(id);
+  if (!it) { c.innerHTML = `<p class="note">Không tìm thấy bài này. <a href="#notebook">Về danh sách bài</a></p>`; return; }
+  if (!bodies[id]) { c.innerHTML = `<div class="loadingbox">Đang tải nội dung bài…</div>`; try { await loadBody(it); } catch (e) { c.innerHTML = `<p class="err">${esc(e.message)}</p>`; return; } if (current !== "nb:" + id) return; }
+  const B = bodies[id], live = !!it._live;
+  const saved = JSON.parse(store.get("nb-autosave-" + id) || "null");
+  const hasRestore = saved && (saved.body.en !== B.en || saved.body.vi !== B.vi) && saved.t > (it._savedAt || 0);
+  c.innerHTML = `
+  <div class="crumb"><a href="#notebook">← Danh sách bài</a></div>
+  <div class="page-h"><h1>${tx(it.title) ? esc(tx(it.title)) : "Bài viết mới"}</h1><span class="badge ${it.status === "published" ? "" : "hid"}">${STATUS[it.status]}</span>
+    <div class="ed-acts"><button class="b" type="button" data-ed="preview">${ico("eye")}Xem trước</button>
+    <button class="b" type="button" data-ed="draft">${live ? "Lưu thay đổi" : "Lưu nháp"}</button>
+    <button class="b main" type="button" data-ed="publish">${live ? "Cập nhật bài" : "Đăng bài"}</button></div></div>
+  ${hasRestore ? `<div class="note restore">Có bản tự lưu trên máy lúc ${new Date(saved.t).toLocaleString("vi-VN")} mới hơn bản trên GitHub. <button class="b sm" type="button" data-ed="restore">Khôi phục</button> <button class="b sm ghost" type="button" data-ed="discard">Bỏ qua</button></div>` : ""}
+  <div class="ed">
+    <div class="ed-main">
+      <div class="tabs" role="tablist"><button type="button" role="tab" data-tab="en" aria-selected="${edLang === "en"}">English</button><button type="button" role="tab" data-tab="vi" aria-selected="${edLang === "vi"}">Tiếng Việt ${String(B.vi || "").trim() ? "" : '<span class="tab-dot">chưa có</span>'}</button></div>
+      <input class="ed-title" data-m="title" placeholder="${edLang === "en" ? "Title" : "Tiêu đề tiếng Việt"}" value="${esc(it.title[edLang] || "")}">
+      <input class="ed-sub" data-m="subtitle" placeholder="${edLang === "en" ? "One-line summary (subtitle)" : "Câu tóm tắt tiếng Việt"}" value="${esc(it.subtitle[edLang] || "")}">
+      <div class="tb" role="toolbar" aria-label="Định dạng">
+        <button type="button" data-cmd="h2" title="Tiêu đề nhỏ">H2</button><button type="button" data-cmd="h3" title="Tiêu đề nhỏ hơn">H3</button><button type="button" data-cmd="p" title="Đoạn văn thường">¶</button>
+        <span class="sep"></span>
+        <button type="button" data-cmd="bold" title="In đậm"><b>B</b></button><button type="button" data-cmd="italic" title="In nghiêng"><i>I</i></button><button type="button" data-cmd="link" title="Chèn link">Link</button>
+        <span class="sep"></span>
+        <button type="button" data-cmd="quote" title="Trích dẫn">“ ”</button><button type="button" data-cmd="ul" title="Danh sách chấm">• List</button><button type="button" data-cmd="ol" title="Danh sách số">1. List</button><button type="button" data-cmd="hr" title="Đường kẻ ngang">—</button>
+        <span class="sep"></span>
+        <label class="tbimg" title="Chèn ảnh">Ảnh<input type="file" accept="image/*" hidden data-ed-img></label>
+        <button type="button" data-cmd="clear" title="Xóa định dạng">Xóa định dạng</button>
+      </div>
+      <div class="editor" contenteditable="true" data-ed-body spellcheck="true" aria-label="Nội dung bài">${B[edLang] || ""}</div>
+      <div class="ed-foot"><span id="ed-stats"></span><span id="ed-auto"></span></div>
+    </div>
+    <aside class="ed-side">
+      <div class="f"><label>Trạng thái</label><select data-m="status"><option value="draft" ${it.status === "draft" ? "selected" : ""}>Nháp (chưa hiện trên web)</option><option value="published" ${it.status === "published" ? "selected" : ""}>Đã đăng</option><option value="hidden" ${it.status === "hidden" ? "selected" : ""}>Ẩn (gỡ khỏi web)</option></select></div>
+      <div class="f"><label>Ngày đăng</label><input type="date" data-m="date" value="${esc(it.date || "")}"><span class="hint">Để trống: tự lấy ngày bấm Đăng bài.</span></div>
+      <div class="f"><label>Đường link của bài</label><div class="slug"><span>/notebook/</span><input data-m="slug" value="${esc(it.slug)}" ${live ? "disabled" : ""} placeholder="ten-bai-viet"><span>/</span></div><span class="hint">${live ? "Đã đăng nên không đổi link (để link cũ đã chia sẻ không bị hỏng)." : "Tự tạo từ tiêu đề tiếng Anh. Ngắn, có từ khóa chính."}</span></div>
+      <div class="f"><label>Chủ đề</label><input data-m="tags" value="${esc((it.tags || []).join(", "))}" placeholder="Research, AI"><span class="hint">Cách nhau bằng dấu phẩy.</span></div>
+      <div class="f"><label>Ảnh bìa</label>${imageField(["notebook", "items", nbItems().indexOf(it), "cover"], it.cover, "")}
+        <input data-m="coverAlt" value="${esc(it.coverAlt || "")}" placeholder="Mô tả ảnh bìa (cho Google)" style="margin-top:8px">
+        <label class="hint" style="margin-top:8px;display:block">Khi không có ảnh bìa, dùng hình vẽ:</label><select data-m="coverDoodle">${DOODLE_COVERS.map(([v, t]) => `<option value="${v}" ${it.coverDoodle === v ? "selected" : ""}>${t}</option>`).join("")}</select></div>
+      <div class="seo"><div class="seo-h">SEO – hiển thị trên Google</div>
+        <div class="f"><label>Tiêu đề trên Google</label><input data-m="seoTitle" value="${esc(it.seoTitle || "")}" placeholder="${esc(tx(it.title))}"><div class="count" id="c-st"></div></div>
+        <div class="f"><label>Mô tả trên Google</label><textarea data-m="seoDescription" rows="3" placeholder="${esc(tx(it.subtitle))}">${esc(it.seoDescription || "")}</textarea><div class="count" id="c-sd"></div></div>
+        <div class="gprev" id="gprev"></div>
+        <ul class="check" id="check"></ul>
+      </div>
+      <button class="b sm ghost danger" type="button" data-ed="delete" style="margin-top:14px">Xóa bài này</button>
+    </aside>
+  </div>`;
+  edRefresh(it);
+}
+function edRefresh(it) {
+  const B = bodies[it.id] || {}, w = wordsOf(B.en), h2 = (String(B.en).match(/<h2[\s>]/g) || []).length, links = (String(B.en).match(/<a\s/g) || []).length;
+  const st = it.seoTitle || tx(it.title), sd = it.seoDescription || tx(it.subtitle);
+  const s = $("#ed-stats"); if (s) s.textContent = `${wordsOf(B[edLang]).toLocaleString("vi-VN")} chữ · khoảng ${Math.max(1, Math.round(wordsOf(B[edLang]) / 220))} phút đọc`;
+  const cst = $("#c-st"); if (cst) { cst.textContent = `${st.length}/60 ký tự`; cst.classList.toggle("over", st.length > 60); }
+  const csd = $("#c-sd"); if (csd) { csd.textContent = `${sd.length}/160 ký tự`; csd.classList.toggle("over", sd.length > 160); }
+  const g = $("#gprev"); if (g) g.innerHTML = `<div class="g-url">phamlamduyanh.com › notebook › ${esc(it.slug || "ten-bai")}</div><div class="g-t">${esc((st || "Tiêu đề bài viết").slice(0, 62))}${st.length > 62 ? "…" : ""}</div><div class="g-d">${esc((sd || "Mô tả ngắn về bài viết sẽ hiện ở đây.").slice(0, 160))}${sd.length > 160 ? "…" : ""}</div>`;
+  const items = [[st && st.length <= 60, "Tiêu đề trên Google dưới 60 ký tự"], [sd.length >= 110 && sd.length <= 160, "Mô tả trên Google khoảng 110–160 ký tự"], [w >= 800, `Bài đủ dài (hiện ${w} chữ, nên 1.000–2.000)`], [h2 >= 2, "Có ít nhất 2 tiêu đề nhỏ (H2)"], [links >= 1, "Có dẫn link (bài khác, bài báo, nguồn uy tín)"], [(it.tags || []).length > 0, "Đã gắn chủ đề"], [!it.cover || !!it.coverAlt, "Ảnh bìa có mô tả"]];
+  const ck = $("#check"); if (ck) ck.innerHTML = items.map(([ok, t]) => `<li class="${ok ? "ok" : ""}">${ok ? "✓" : "○"} ${esc(t)}</li>`).join("");
+}
+function edAutosave(it) {
+  clearTimeout(autosaveT);
+  autosaveT = setTimeout(() => { try { localStorage.setItem("nb-autosave-" + it.id, JSON.stringify({ t: Date.now(), body: bodies[it.id] })); const a = $("#ed-auto"); if (a) a.textContent = "Đã tự lưu trên máy lúc " + new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" }); } catch (e) {} }, 800);
+}
+const slugify = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").split("-").slice(0, 8).join("-");
+function edCurrent() { return current.startsWith("nb:") ? nbFind(current.slice(3)) : null; }
+
+content.addEventListener("input", e => {
+  const it = edCurrent(); if (!it) return;
+  const el = e.target;
+  if (el.hasAttribute("data-ed-body")) { bodies[it.id][edLang] = el.innerHTML; dirtyBodies.add(it.id); markDirty(); edAutosave(it); edRefresh(it); return; }
+  const m = el.dataset.m; if (!m) return;
+  if (m === "title" || m === "subtitle") { it[m][edLang] = el.value; if (m === "title" && edLang === "en" && !it._live && !slugTouched.has(it.id)) { it.slug = slugify(el.value); const si = content.querySelector('[data-m="slug"]'); if (si) si.value = it.slug; } if (m === "title") { const h = content.querySelector(".page-h h1"); if (h) h.textContent = tx(it.title) || "Bài viết mới"; } }
+  else if (m === "slug") { slugTouched.add(it.id); it.slug = slugify(el.value) || ""; }
+  else if (m === "tags") it.tags = el.value.split(",").map(x => x.trim()).filter(Boolean);
+  else if (["coverAlt", "seoTitle", "seoDescription", "date"].includes(m)) it[m] = el.value;
+  markDirty(); edRefresh(it);
+});
+content.addEventListener("change", e => {
+  const it = edCurrent(); if (!it) return;
+  const el = e.target;
+  if (el.dataset.m === "status") { it.status = el.value; markDirty(); renderEditor(it.id); }
+  else if (el.dataset.m === "coverDoodle") { it.coverDoodle = el.value; markDirty(); }
+  else if (el.dataset.m === "slug") el.value = it.slug;
+  else if (el.hasAttribute("data-ed-img")) edInsertImage(el, it);
+});
+content.addEventListener("paste", e => {
+  if (!e.target.closest("[data-ed-body]")) return;
+  e.preventDefault();
+  const html = e.clipboardData.getData("text/html"), text = e.clipboardData.getData("text/plain");
+  if (html) document.execCommand("insertHTML", false, sanitize(html));
+  else document.execCommand("insertHTML", false, text.split(/\n{2,}/).map(p => `<p>${esc(p).replace(/\n/g, "<br>")}</p>`).join(""));
+});
+content.addEventListener("mousedown", e => { if (e.target.closest(".tb button")) e.preventDefault(); });
+content.addEventListener("click", async e => {
+  const nb = e.target.closest("[data-nb]");
+  if (nb) { if (nb.dataset.nb === "new") newPost(); else { rebuildAll = !rebuildAll; markDirty(); renderNotebookPage(); } return; }
+  const it = edCurrent(); if (!it) return;
+  const tab = e.target.closest("[data-tab]"); if (tab) { edLang = tab.dataset.tab; renderEditor(it.id); return; }
+  const cmd = e.target.closest("[data-cmd]");
+  if (cmd) {
+    const ed = content.querySelector("[data-ed-body]"); ed.focus(); const c = cmd.dataset.cmd;
+    if (c === "h2" || c === "h3" || c === "p") document.execCommand("formatBlock", false, `<${c}>`);
+    else if (c === "quote") document.execCommand("formatBlock", false, "<blockquote>");
+    else if (c === "bold" || c === "italic") document.execCommand(c);
+    else if (c === "ul") document.execCommand("insertUnorderedList");
+    else if (c === "ol") document.execCommand("insertOrderedList");
+    else if (c === "hr") document.execCommand("insertHorizontalRule");
+    else if (c === "clear") { document.execCommand("removeFormat"); document.execCommand("formatBlock", false, "<p>"); }
+    else if (c === "link") { const u = prompt("Dán đường link (bắt đầu bằng https://):"); if (u && /^(https?:\/\/|\/|mailto:)/i.test(u.trim())) document.execCommand("createLink", false, u.trim()); }
+    ed.dispatchEvent(new Event("input", { bubbles: true })); return;
+  }
+  const a = e.target.closest("[data-ed]"); if (!a) return;
+  const act = a.dataset.ed;
+  if (act === "restore") { const s = JSON.parse(store.get("nb-autosave-" + it.id)); bodies[it.id] = s.body; dirtyBodies.add(it.id); markDirty(); renderEditor(it.id); }
+  else if (act === "discard") { try { localStorage.removeItem("nb-autosave-" + it.id); } catch (x) {} renderEditor(it.id); }
+  else if (act === "preview") openPostPreview(it);
+  else if (act === "delete") { if (!confirm(`Xóa hẳn bài “${tx(it.title) || "chưa có tên"}”?\n\nNếu chỉ muốn gỡ khỏi web, hãy chọn trạng thái “Ẩn”.`)) return; draft.notebook.items = nbItems().filter(x => x.id !== it.id); delete bodies[it.id]; dirtyBodies.delete(it.id); markDirty(); location.hash = "notebook"; toast("Đã xóa bài. Bấm “Lưu và đăng” để xóa hẳn trên website."); }
+  else if (act === "draft" || act === "publish") {
+    if (act === "publish") {
+      const B = bodies[it.id] || {};
+      const miss = [!it.title.en.trim() && "tiêu đề tiếng Anh", !it.slug && "đường link", !textOf(B.en) && "nội dung tiếng Anh"].filter(Boolean);
+      if (miss.length) return toast("Chưa thể đăng: còn thiếu " + miss.join(", ") + ".", true);
+      if (nbItems().some(x => x.id !== it.id && x.slug === it.slug)) return toast("Đường link này đã có bài khác dùng. Hãy đổi link.", true);
+      it.status = "published";
+    } else if (!it._live && it.status === "published") it.status = "draft";
+    if (!it.slug) it.slug = slugify(it.title.en) || it.id;
+    await save();
+    if (current === "nb:" + it.id) renderEditor(it.id);
+  }
+});
+async function edInsertImage(input, it) {
+  const file = input.files[0]; if (!file) return;
+  try {
+    const r = await processImage(file, 1600, false);
+    const path = `images/notebook/${it.slug || it.id}-${Date.now().toString(36)}.${r.ext}`;
+    const dataUrl = `data:${r.mime};base64,${bytesToB64(r.bytes)}`;
+    pending[path] = { b64: bytesToB64(r.bytes), dataUrl, size: r.bytes.length };
+    const alt = prompt("Mô tả ngắn cho ảnh (giúp Google và người khiếm thị hiểu ảnh):", "") || "";
+    const ed = content.querySelector("[data-ed-body]"); ed.focus();
+    document.execCommand("insertHTML", false, `<figure><img src="${dataUrl}" alt="${esc(alt)}"><figcaption>${esc(alt || "Chú thích ảnh")}</figcaption></figure><p><br></p>`);
+    ed.dispatchEvent(new Event("input", { bubbles: true }));
+  } catch (e) { toast("Không đọc được ảnh này.", true); }
+}
+function openPostPreview(it) {
+  window.__ADMIN_DRAFT = previewData();
+  window.__ADMIN_POST = { slug: it.slug || it.id, meta: clone(it), body: clone(bodies[it.id] || { en: "", vi: "" }) };
+  $("#pv-frame").src = "/?preview=1&t=" + Date.now(); $("#preview").hidden = false; document.documentElement.style.overflow = "hidden";
+}
+
+/* ---------- Tạo các file cho Google: trang bài, sitemap, RSS, bản chữ trong index.html ---------- */
+const xmlEsc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" }[c]));
+const safeJson = o => JSON.stringify(o).replace(/</g, "\\u003c");
+const absUrl = u => !u ? "" : /^https?:/.test(u) ? u : SITE_URL + "/" + String(u).replace(/^\//, "");
+const visible = l => (l || []).filter(x => x && !x.hidden);
+const on = o => !!o && o.show !== false;
+function seoBlock(D) {
+  const A = D.about || {}, S = A.summary || {}, name = S.name || "", alt = (D.site.alternateNames || [])[0];
+  const li = l => l.map(x => `<li>${x}</li>`).join("");
+  const ent = l => visible(l).map(e => `${esc(tx(e.pos))} – ${esc(e.org)}${tx(e.place) ? ", " + esc(tx(e.place)) : ""} (${esc(tx(e.when))})`);
+  const pubs = Object.values((D.publications || {}).groups || {}).filter(on).flatMap(g => visible(g.items)).map(p => `${esc(p.authors)} (${esc(p.year)}). ${esc(tx(p.title))}. <i>${esc(tx(p.venue))}</i>.`);
+  const news = [...visible((D.news || {}).items)].sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 8).map(n => `${esc(n.date)} – ${esc(tx(n.title))}`);
+  const notes = [...nbItems()].filter(x => x.status === "published").sort((a, b) => String(b.date).localeCompare(String(a.date))).map(n => `<a href="/notebook/${esc(n.slug)}/">${esc(tx(n.title))}</a>${tx(n.subtitle) ? " – " + esc(tx(n.subtitle)) : ""}`);
+  const c = S.contact || {};
+  let h = `\n    <h1>${esc(name)}${alt ? ` (${esc(alt)})` : ""}</h1>\n    <p>${esc(tx(S.role))}${tx(c.location) ? " · " + esc(tx(c.location)) : ""}</p>\n    <p>${esc(tx(S.bio))}</p>\n`;
+  if (on(A.interests)) h += `    <h2>${esc(tx(A.interests.label))}</h2>\n    <ul>${li(visible(A.interests.items).map(x => esc(tx(x))))}</ul>\n`;
+  if (on(A.education)) h += `    <h2>${esc(tx(A.education.label))}</h2>\n    <ul>${li(ent(A.education.items))}</ul>\n`;
+  if (on(A.experience)) h += `    <h2>${esc(tx(A.experience.label))}</h2>\n    <ul>${li(ent(A.experience.items))}</ul>\n`;
+  if (on(D.publications) && pubs.length) h += `    <h2>Publications</h2>\n    <ul>${li(pubs)}</ul>\n`;
+  if (on(D.news) && news.length) h += `    <h2>News</h2>\n    <ul>${li(news)}</ul>\n`;
+  if (on(D.notebook) && notes.length) h += `    <h2>${esc(tx(D.notebook.menuLabel) || "Notebook")}</h2>\n    <ul>${li(notes)}</ul>\n`;
+  h += `    <p>Contact: ${c.email ? `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>` : ""}${c.linkedin ? ` · <a href="${esc(c.linkedin)}">LinkedIn</a>` : ""}${c.orcid ? ` · <a href="${esc(c.orcid)}">ORCID</a>` : ""}${c.scholar ? ` · <a href="${esc(c.scholar)}">Google Scholar</a>` : ""}</p>\n`;
+  return h;
+}
+function personLd(D, prev) {
+  const S = D.about.summary, c = S.contact || {};
+  const p = Object.assign({}, prev || {}, { "@context": "https://schema.org", "@type": "Person", name: S.name, url: SITE_URL + "/" });
+  if ((D.site.alternateNames || []).length) p.alternateName = D.site.alternateNames;
+  if (c.email) p.email = "mailto:" + c.email;
+  p.sameAs = [c.linkedin, c.orcid, c.scholar, c.researchgate].filter(Boolean);
+  return p;
+}
+const between = (h, a, b, val) => { const i = h.indexOf(a), j = h.indexOf(b); if (i < 0 || j < i) return h; return h.slice(0, i + a.length) + val + h.slice(j); };
+function patchIndex(html, D) {
+  html = patchSeo(html, D.site.seoTitle, D.site.seoDescription || "");
+  const i = html.indexOf("<!--LD:START-->"), j = html.indexOf("<!--LD:END-->");
+  if (i >= 0 && j > i) { let prev = {}; try { prev = JSON.parse(html.slice(i, j).replace(/^[\s\S]*?<script[^>]*>/, "").replace(/<\/script>[\s\S]*$/, "")); } catch (e) {} html = between(html, "<!--LD:START-->", "<!--LD:END-->", `\n<script type="application/ld+json">\n${JSON.stringify(personLd(D, prev), null, 2)}\n<\/script>\n`); }
+  return between(html, "<!--SEO:START-->", "<!--SEO:END-->", seoBlock(D));
+}
+function buildPostPage(indexHtml, D, it, body) {
+  const name = D.about.summary.name, url = `${SITE_URL}/notebook/${it.slug}/`;
+  const title = it.seoTitle || tx(it.title), desc = it.seoDescription || tx(it.subtitle) || textOf(body.en).slice(0, 155);
+  const img = it.cover ? absUrl(it.cover) : SITE_URL + "/og-image.png";
+  let h = indexHtml.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="/">');
+  const set = (re, val) => { h = h.replace(re, (m, a, b) => a + val + b); };
+  set(/(<title>)[\s\S]*?(<\/title>)/, esc(`${title} | ${name}`));
+  set(/(<meta name="description" content=")[^"]*(")/, esc(desc));
+  set(/(<link rel="canonical" href=")[^"]*(")/, url);
+  set(/(<meta property="og:type" content=")[^"]*(")/, "article");
+  set(/(<meta property="og:url" content=")[^"]*(")/, url);
+  set(/(<meta property="og:title" content=")[^"]*(")/, esc(title));
+  set(/(<meta property="og:description" content=")[^"]*(")/, esc(desc));
+  set(/(<meta property="og:image" content=")[^"]*(")/, img);
+  set(/(<meta property="og:image:alt" content=")[^"]*(")/, esc(it.coverAlt || title));
+  set(/(<meta name="twitter:title" content=")[^"]*(")/, esc(title));
+  set(/(<meta name="twitter:description" content=")[^"]*(")/, esc(desc));
+  set(/(<meta name="twitter:image" content=")[^"]*(")/, img);
+  if (it.cover) h = h.replace(/<meta property="og:image:(width|height)" content="[^"]*">\n?/g, "");
+  h = h.replace('<meta property="og:type" content="article">', `<meta property="og:type" content="article">\n<meta property="article:published_time" content="${esc(it.date)}">\n<meta property="article:modified_time" content="${esc(it.updated || it.date)}">\n<meta property="article:author" content="${esc(name)}">`);
+  const ld = { "@context": "https://schema.org", "@type": "BlogPosting", headline: title, description: desc, image: img, datePublished: it.date, dateModified: it.updated || it.date, inLanguage: "en", mainEntityOfPage: url, url,
+    author: { "@type": "Person", name, url: SITE_URL + "/" }, publisher: { "@type": "Person", name }, keywords: (it.tags || []).join(", "), wordCount: wordsOf(body.en) };
+  h = between(h, "<!--LD:START-->", "<!--LD:END-->", `\n<script type="application/ld+json">\n${JSON.stringify(ld, null, 2)}\n<\/script>\n`);
+  const bc = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name, item: SITE_URL + "/" }, { "@type": "ListItem", position: 2, name: tx(D.notebook.menuLabel) || "Notebook", item: SITE_URL + "/#notebook" }, { "@type": "ListItem", position: 3, name: tx(it.title), item: url }] };
+  h = h.replace("<!--LD:END-->", `<script type="application/ld+json">\n${JSON.stringify(bc)}\n<\/script>\n<!--LD:END-->`);
+  h = between(h, "<!--SEO:START-->", "<!--SEO:END-->", `\n    <article>\n    <p><a href="/">${esc(name)}</a> › <a href="/#notebook">${esc(tx(D.notebook.menuLabel) || "Notebook")}</a></p>\n    <h1>${esc(tx(it.title))}</h1>\n    ${tx(it.subtitle) ? `<p>${esc(tx(it.subtitle))}</p>` : ""}\n    <p>${esc(name)} · ${esc(it.date)}</p>\n    ${body.en}\n    </article>\n`);
+  const meta = {}; Object.keys(it).forEach(k => { if (!k.startsWith("_")) meta[k] = it[k]; });
+  h = h.replace("</head>", `<script>window.__NB_POST=${safeJson({ slug: it.slug, meta, body })};<\/script>\n</head>`);
+  return h;
+}
+function buildSitemap(D) {
+  const pub = nbItems().filter(x => x.status === "published");
+  const urls = [[SITE_URL + "/", today()], ...pub.map(p => [`${SITE_URL}/notebook/${p.slug}/`, p.updated || p.date])];
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, d]) => `  <url>\n    <loc>${xmlEsc(u)}</loc>\n    <lastmod>${xmlEsc(d)}</lastmod>\n  </url>`).join("\n")}\n</urlset>\n`;
+}
+function buildFeed(D) {
+  const name = D.about.summary.name;
+  const pub = nbItems().filter(x => x.status === "published").sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 30);
+  const rfc = d => new Date((d || today()) + "T08:00:00+07:00").toUTCString();
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n  <title>${xmlEsc((tx(D.notebook.menuLabel) || "Notebook") + " – " + name)}</title>\n  <link>${SITE_URL}/#notebook</link>\n  <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml"/>\n  <description>${xmlEsc(tx(D.notebook.heroSub))}</description>\n  <language>en</language>\n${pub.map(p => `  <item>\n    <title>${xmlEsc(tx(p.title))}</title>\n    <link>${SITE_URL}/notebook/${xmlEsc(p.slug)}/</link>\n    <guid isPermaLink="true">${SITE_URL}/notebook/${xmlEsc(p.slug)}/</guid>\n    <pubDate>${rfc(p.date)}</pubDate>\n    <description>${xmlEsc(p.seoDescription || tx(p.subtitle))}</description>\n  </item>`).join("\n")}\n</channel>\n</rss>\n`;
+}
 
 /* ---------------- Start ---------------- */
 async function start() {
