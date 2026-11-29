@@ -256,6 +256,18 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sage);bo
   .media .pv{width:100%}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.crop-wrap{position:fixed;inset:0;z-index:200;background:rgba(18,26,23,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.crop{background:var(--paper);border-radius:12px;width:min(760px,100%);max-height:100%;display:flex;flex-direction:column;gap:10px;padding:16px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.crop-h{display:flex;flex-direction:column;gap:2px}
+.crop-r,.crop-z,.crop-f{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.crop-f{justify-content:flex-end}
+.crop-z input{flex:1;min-width:120px;accent-color:var(--ink-green)}
+.crop-stage{height:min(58vh,460px);border-radius:8px;overflow:hidden;background:#1c2421}
+.crop-stage canvas{display:block;touch-action:none;cursor:grab}
+.crop-stage canvas:active{cursor:grabbing}
+.crop-info.warn{color:var(--warn)}
+.crop .chip{background:var(--sage-soft);border-radius:99px;padding:4px 10px;font-size:.85rem}
+@media (max-width:560px){.crop{padding:12px}.crop-stage{height:48vh}}
 </style>
 </head>
 <body>
@@ -713,6 +725,128 @@ function posField(p, v, lab) {
   return `<div class="f">${lab}<div class="pos"><span class="hint" style="margin:0">Trên</span><input type="range" min="0" max="100" step="1" value="${isNaN(y) ? 50 : y}" data-p='${P}' data-kind="pos"><span class="hint" style="margin:0">Dưới</span></div><span class="hint">Kéo để chọn phần ảnh được giữ lại khi ảnh bị cắt vừa khung.</span></div>`;
 }
 
+/* ---------------- Khung cắt ảnh: hiện ra mỗi khi tải ảnh lên (kéo để dời, lăn chuột / chụm 2 ngón / thanh trượt để phóng to thu nhỏ) ---------------- */
+const RATIOS = [["orig", "Ảnh gốc", 0], ["1:1", "Vuông 1:1", 1], ["4:5", "Dọc 4:5", 4 / 5], ["16:9", "Ngang 16:9", 16 / 9]];
+function cropOpts(p, k) {
+  if (k === "shareImage") return { ratio: 1200 / 630, lock: true, hint: "Khung chia sẻ link (1200×630)", out: 1200 };
+  if (k === "photo") return { ratio: 4 / 5, hint: "Khung ảnh đại diện (4:5)", out: 1000 };
+  if (k === "logo" || p[0] === "logos") return { ratio: 0, hint: "", out: 400, logo: true };
+  if (p[0] === "news") return { ratio: 16 / 10, hint: "Khung ảnh tin (16:10)", out: 1600 };
+  if (k === "cover") return { ratio: 16 / 9, hint: "Khung ảnh bìa (16:9)", out: 1600 };
+  return { ratio: 0, hint: "", out: 1600 };
+}
+function cropImage(file, o) {
+  if (!/^image\//.test(file.type) || /svg|gif/.test(file.type)) return Promise.resolve(file);
+  return new Promise(async resolve => {
+    let img;
+    try { img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(file); }); }
+    catch (e) { return resolve(file); }
+    const alpha = o.logo && file.type === "image/png";
+    let src = img, rot = 0;
+    const presets = o.lock ? [] : [...(o.ratio ? [["page", o.hint, o.ratio]] : []), ...RATIOS];
+    let mode = o.lock ? "lock" : o.ratio ? "page" : "orig";
+    const box = document.createElement("div");
+    box.className = "crop-wrap"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true");
+    box.innerHTML = `<div class="crop">
+      <div class="crop-h"><b>Căn chỉnh ảnh</b><span class="hint">Kéo ảnh để dời · lăn chuột hoặc chụm 2 ngón để phóng to / thu nhỏ</span></div>
+      ${o.lock ? `<div class="crop-r"><span class="chip">${esc(o.hint)}</span></div>` : `<div class="crop-r">${presets.map(([id, lab]) => `<button type="button" class="b sm" data-r="${id}">${esc(lab)}</button>`).join("")}</div>`}
+      <div class="crop-stage"><canvas></canvas></div>
+      <div class="crop-z"><button type="button" class="b sm ghost" data-z="-" aria-label="Thu nhỏ">−</button><input type="range" min="0" max="1000" value="0" aria-label="Phóng to / thu nhỏ"><button type="button" class="b sm ghost" data-z="+" aria-label="Phóng to">+</button>
+        <button type="button" class="b sm ghost" data-a="rot">Xoay 90°</button><button type="button" class="b sm ghost" data-a="reset">Đặt lại</button></div>
+      <div class="crop-info hint"></div>
+      <div class="crop-f"><button type="button" class="b sm ghost" data-a="cancel">Hủy</button><button type="button" class="b sm" data-a="orig">Dùng nguyên ảnh</button><button type="button" class="b sm main" data-a="ok">Dùng ảnh này</button></div>
+    </div>`;
+    document.body.appendChild(box); document.documentElement.style.overflow = "hidden";
+    const cv = box.querySelector("canvas"), cx = cv.getContext("2d"), stage = box.querySelector(".crop-stage"), zr = box.querySelector("input[type=range]"), info = box.querySelector(".crop-info");
+    let W = 0, H = 0, F = { x: 0, y: 0, w: 0, h: 0 }, s = 1, sMin = 1, sMax = 1, x = 0, y = 0; /* x,y = tâm ảnh trên khung vẽ */
+    const ratio = () => mode === "lock" ? o.ratio : mode === "orig" ? src.width / src.height : (presets.find(r => r[0] === mode) || [0, 0, src.width / src.height])[2];
+    function layout(keep) {
+      const r = stage.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+      W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px"; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const pad = 22, rr = ratio(); let fw = W - pad * 2, fh = fw / rr; if (fh > H - pad * 2) { fh = H - pad * 2; fw = fh * rr; }
+      F = { x: (W - fw) / 2, y: (H - fh) / 2, w: fw, h: fh };
+      const cover = Math.max(fw / src.width, fh / src.height), contain = Math.min(fw / src.width, fh / src.height);
+      sMin = Math.min(cover, contain * .9); sMax = cover * 6;
+      if (!keep) { s = cover; x = W / 2; y = H / 2; }
+      s = Math.min(sMax, Math.max(sMin, s)); clamp(); sync(); draw();
+    }
+    function clamp() {
+      const iw = src.width * s, ih = src.height * s;
+      x = iw >= F.w ? Math.min(F.x + iw / 2, Math.max(F.x + F.w - iw / 2, x)) : Math.max(F.x + iw / 2, Math.min(F.x + F.w - iw / 2, x));
+      y = ih >= F.h ? Math.min(F.y + ih / 2, Math.max(F.y + F.h - ih / 2, y)) : Math.max(F.y + ih / 2, Math.min(F.y + F.h - ih / 2, y));
+    }
+    function sync() {
+      zr.value = Math.round(1000 * Math.log(s / sMin) / Math.log(sMax / sMin || 2));
+      const ow = Math.round(Math.min(o.out, F.w / s)), oh = Math.round(ow * F.h / F.w), small = F.w / s < o.out * .6;
+      info.textContent = `Kích thước sau khi cắt: ${ow}×${oh}px${small ? " · ảnh hơi nhỏ, có thể bị mờ trên màn hình lớn" : ""}`;
+      info.classList.toggle("warn", small);
+      box.querySelectorAll("[data-r]").forEach(b => b.classList.toggle("main", b.dataset.r === mode));
+    }
+    function checker(c, r) {
+      c.fillStyle = "#fff"; c.fillRect(r.x, r.y, r.w, r.h); c.fillStyle = "#e9eeeb";
+      for (let i = 0; i * 10 < r.w; i++) for (let j = 0; j * 10 < r.h; j++) if ((i + j) % 2) c.fillRect(r.x + i * 10, r.y + j * 10, Math.min(10, r.w - i * 10), Math.min(10, r.h - j * 10));
+    }
+    function draw() {
+      cx.clearRect(0, 0, W, H); cx.fillStyle = "#1c2421"; cx.fillRect(0, 0, W, H);
+      if (alpha) checker(cx, F); else { cx.fillStyle = "#fff"; cx.fillRect(F.x, F.y, F.w, F.h); }
+      const iw = src.width * s, ih = src.height * s; cx.drawImage(src, x - iw / 2, y - ih / 2, iw, ih);
+      cx.save(); cx.fillStyle = "rgba(20,28,25,.62)"; cx.beginPath(); cx.rect(0, 0, W, H); cx.rect(F.x, F.y, F.w, F.h); cx.fill("evenodd");
+      cx.strokeStyle = "rgba(255,255,255,.9)"; cx.lineWidth = 2; cx.strokeRect(F.x, F.y, F.w, F.h);
+      cx.strokeStyle = "rgba(255,255,255,.35)"; cx.lineWidth = 1; cx.beginPath();
+      for (let i = 1; i < 3; i++) { cx.moveTo(F.x + F.w * i / 3, F.y); cx.lineTo(F.x + F.w * i / 3, F.y + F.h); cx.moveTo(F.x, F.y + F.h * i / 3); cx.lineTo(F.x + F.w, F.y + F.h * i / 3); }
+      cx.stroke(); cx.restore();
+    }
+    function zoomAt(ns, px, py) {
+      ns = Math.min(sMax, Math.max(sMin, ns)); const k = ns / s;
+      x = px - (px - x) * k; y = py - (py - y) * k; s = ns; clamp(); sync(); draw();
+    }
+    const pts = new Map(); let last = null;
+    cv.addEventListener("pointerdown", e => { cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.offsetX, y: e.offsetY }); last = null; });
+    cv.addEventListener("pointermove", e => {
+      if (!pts.has(e.pointerId)) return; const prev = pts.get(e.pointerId), cur = { x: e.offsetX, y: e.offsetY }; pts.set(e.pointerId, cur);
+      if (pts.size === 1) { x += cur.x - prev.x; y += cur.y - prev.y; clamp(); draw(); }
+      else if (pts.size === 2) {
+        const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+        if (last) { x += mx - last.mx; y += my - last.my; zoomAt(s * d / last.d, mx, my); }
+        last = { d, mx, my };
+      }
+    });
+    const up = e => { pts.delete(e.pointerId); last = null; };
+    cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+    cv.addEventListener("wheel", e => { e.preventDefault(); zoomAt(s * Math.exp(-e.deltaY * .0015), e.offsetX, e.offsetY); }, { passive: false });
+    zr.addEventListener("input", () => zoomAt(sMin * Math.pow(sMax / sMin, zr.value / 1000), F.x + F.w / 2, F.y + F.h / 2));
+    function rotate() {
+      const c = document.createElement("canvas"); c.width = src.height; c.height = src.width;
+      const g = c.getContext("2d"); g.translate(c.width / 2, c.height / 2); g.rotate(Math.PI / 2); g.drawImage(src, -src.width / 2, -src.height / 2);
+      src = c; rot = (rot + 90) % 360; layout(false);
+    }
+    async function finish(how) {
+      removeEventListener("resize", onResize); removeEventListener("keydown", onKey, true);
+      box.remove(); document.documentElement.style.overflow = "";
+      if (how === "cancel") return resolve(null);
+      if (how === "orig" && !rot) return resolve(file);
+      if (how === "orig") { const sc = Math.min(1, o.out / src.width); F = { x: 0, y: 0, w: src.width * sc, h: src.height * sc }; s = sc; x = F.w / 2; y = F.h / 2; }
+      const ow = Math.max(1, Math.round(Math.min(o.out, F.w / s))), oh = Math.max(1, Math.round(ow * F.h / F.w)), k = ow / F.w;
+      const out = document.createElement("canvas"); out.width = ow; out.height = oh; const g = out.getContext("2d");
+      if (!alpha) { g.fillStyle = "#fff"; g.fillRect(0, 0, ow, oh); }
+      g.imageSmoothingQuality = "high";
+      const iw = src.width * s * k, ih = src.height * s * k; g.drawImage(src, (x - F.x) * k - iw / 2, (y - F.y) * k - ih / 2, iw, ih);
+      const type = alpha ? "image/png" : "image/jpeg";
+      out.toBlob(b => resolve(b ? new File([b], file.name.replace(/\.\w+$/, "") + (alpha ? ".png" : ".jpg"), { type }) : file), type, .92);
+    }
+    const onResize = () => layout(true), onKey = e => { if (e.key === "Escape") { e.stopPropagation(); finish("cancel"); } else if (e.key === "Enter") { e.preventDefault(); finish("ok"); } };
+    addEventListener("resize", onResize); addEventListener("keydown", onKey, true);
+    box.addEventListener("click", e => {
+      const r = e.target.closest("[data-r]"), z = e.target.closest("[data-z]"), a = e.target.closest("[data-a]");
+      if (r) { mode = r.dataset.r; layout(false); }
+      else if (z) zoomAt(s * (z.dataset.z === "+" ? 1.15 : 1 / 1.15), F.x + F.w / 2, F.y + F.h / 2);
+      else if (a && a.dataset.a === "rot") rotate();
+      else if (a && a.dataset.a === "reset") { if (rot) { src = img; rot = 0; } layout(false); }
+      else if (a) finish(a.dataset.a);
+    });
+    requestAnimationFrame(() => layout(false));
+  });
+}
 async function processImage(file, maxW, keepPng) {
   if (/svg|gif/.test(file.type)) return { bytes: new Uint8Array(await file.arrayBuffer()), ext: file.type.includes("svg") ? "svg" : "gif", mime: file.type };
   const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(file); });
@@ -736,11 +870,12 @@ async function processShare(file) {
   return { bytes: new Uint8Array(await blob.arrayBuffer()), ext: "jpg", mime: "image/jpeg" };
 }
 async function handleUpload(input) {
-  const p = JSON.parse(input.dataset.p), file = input.files[0]; if (!file) return;
+  const p = JSON.parse(input.dataset.p); let file = input.files[0]; input.value = ""; if (!file) return;
   const k = p[p.length - 1], stamp = new Date().toISOString().slice(0, 10).replace(/-/g, "") + "-" + Math.random().toString(36).slice(2, 6);
   try {
     let path, rec;
     if (input.dataset.upload === "image") {
+      file = await cropImage(file, cropOpts(p, k)); if (!file) return;
       const isNews = p[0] === "news", isLogo = p[0] === "logos" || k === "logo", isShare = k === "shareImage";
       const r = isShare ? await processShare(file) : await processImage(file, isLogo ? 400 : k === "photo" ? 1000 : 1600, isLogo);
       const parent = getAt(draft, p.slice(0, -1)) || {};
@@ -756,7 +891,7 @@ async function handleUpload(input) {
     const old = getAt(draft, p); if (old && pending[old]) delete pending[old];
     pending[path] = rec; setAt(draft, p, path); renderPage();
     toast("Đã thêm file. Bấm “Lưu và đăng” để đưa lên website.");
-  } catch (e) { toast("Không đọc được file này. Hãy thử file khác.", true); }
+  } catch (e) { console.error("UPLOADERR", e); toast("Không đọc được file này. Hãy thử file khác.", true); }
 }
 
 /* ---------------- Events ---------------- */
@@ -1164,8 +1299,9 @@ content.addEventListener("click", async e => {
   }
 });
 async function edInsertImage(input, it) {
-  const file = input.files[0]; if (!file) return;
+  let file = input.files[0]; input.value = ""; if (!file) return;
   try {
+    file = await cropImage(file, cropOpts([], "inline")); if (!file) return;
     const r = await processImage(file, 1600, false);
     const path = `images/notebook/${it.slug || it.id}-${Date.now().toString(36)}.${r.ext}`;
     const dataUrl = `data:${r.mime};base64,${bytesToB64(r.bytes)}`;

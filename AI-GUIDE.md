@@ -33,6 +33,11 @@ Follow these rules so the admin page keeps working.
 - Share image: `site.shareImage` (empty = `og-image.png`) and `site.shareImageAlt`. On save the admin writes them
   into og:image / twitter:image / og:image:alt and the Person JSON-LD `image`; Notebook posts without a cover use it too.
   The admin crops uploads to 1200×630.
+- Image crop tool (admin): every image upload (all image fields + inline Notebook images) first opens a crop dialog
+  (`cropImage(file, cropOpts(path, key))` in admin/index.html): drag to move, wheel/pinch/slider to zoom, rotate 90°,
+  ratio presets. Defaults: photo 4:5, news 16:10, Notebook cover 16:9, share image locked 1200×630, logos and
+  inline images keep the original ratio. SVG and GIF skip the dialog. "Dùng nguyên ảnh" keeps the image uncropped.
+
 
 ## Rules
 
