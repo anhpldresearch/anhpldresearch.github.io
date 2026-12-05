@@ -62,6 +62,10 @@ Follow these rules so the admin page keeps working.
 - Rarely used keys (`ADV_KEYS`: logoFit, mono, fit) sit under "Tùy chọn khác" in the edit pane.
 - Language switch (English | Tiếng Việt | Song song) controls how EN/VI pairs are shown everywhere; stored in localStorage `adm-lang`.
   Enter in a bullet/list textarea adds a new row; Shift+Enter makes a line break.
+- Bullet lists named `points` (About › Education/Experience/Activities) are edited in ONE textarea per language
+  (`bulletBox()`): one line = one bullet, line N in English pairs with line N in Vietnamese. Storage is unchanged
+  (`points: [{en, vi}, …]`). Leading "-", "•", "*" are stripped; `migrate()` splits any old multi-line entry into
+  separate bullets on load. index.html also splits points on line breaks when rendering, as a safety net.
 - Notebook writer (`#nb:<id>`) is a full-screen overlay (`html.nb-full`): title, subtitle, body; floating format bar on selection,
   "+" inserter on empty lines, "Thiết lập" drawer with status, date, slug, tags, cover, SEO and Google preview.
 - Publications: each item has `role` ({en, vi}, the owner's role in the paper) and `showRole` (bool). When `showRole` is true and

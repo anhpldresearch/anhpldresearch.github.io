@@ -189,6 +189,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sage);bo
 .pair.todo .chip-s{background:var(--warn-bg);color:var(--warn)}
 .pair-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .lang-t{display:block;font-size:.72rem;color:var(--muted);margin-bottom:3px;font-weight:500}
+.bul-wrap textarea.bul{width:100%;min-height:110px;line-height:1.55}
+.bul-wrap .ref{font-size:.8rem;color:var(--muted);background:var(--surface);border-radius:6px;padding:5px 8px;margin-bottom:5px;white-space:pre-wrap}
 .pair-row{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:start;margin-bottom:6px}
 .pair-row textarea{min-height:38px}
 .pair-row.todo textarea:nth-child(2){border-color:#E2B04A}
@@ -597,6 +599,41 @@ function pairList(p, arr) {
   }).join("");
   return `<div data-list='${P}'>${langMode === "both" ? `<div class="pair-row" style="margin-bottom:2px"><span class="lang-t">English</span><span class="lang-t">Tiếng Việt</span><span></span></div>` : ""}${rows}<button class="b sm" type="button" data-act="addstr" data-p='${P}'>${ico("plus")}Thêm dòng</button><span class="hint" style="display:inline;margin-left:8px">Enter để thêm dòng mới · Shift+Enter để xuống dòng trong cùng ô</span></div>`;
 }
+/* Gạch đầu dòng (points): 1 ô chữ duy nhất, mỗi dòng = 1 gạch đầu dòng.
+   Lưu trong content.json vẫn là danh sách [{en, vi}, …] nên trang chính không cần đổi cấu trúc.
+   Dòng thứ N bên tiếng Anh đi cặp với dòng thứ N bên tiếng Việt. */
+const BULLET_RE = /^\s*[-•*·–]\s+/;
+function bulletLines(v) {
+  const L = String(v || "").replace(/\r/g, "").split("\n").map(s => s.replace(BULLET_RE, "").trimEnd());
+  while (L.length && !L[L.length - 1].trim()) L.pop();
+  return L;
+}
+function splitPoints(arr) {
+  const out = [];
+  (arr || []).forEach(s => {
+    if (isI18n(s)) {
+      const en = bulletLines(s.en), vi = bulletLines(s.vi), n = Math.max(en.length, vi.length);
+      for (let i = 0; i < n; i++) { const a = (en[i] || "").trim(), b = (vi[i] || "").trim(); if (a || b) out.push({ en: a, vi: b }); }
+    } else bulletLines(s).forEach(x => { if (x.trim()) out.push(x.trim()); });
+  });
+  return out;
+}
+function bulletBox(p, arr) {
+  if (onlyTodo && arr.length && arr.every(s => !String(s.en || "").trim() || String(s.vi || "").trim())) return "";
+  const J = esc(JSON.stringify(p));
+  const text = lang => arr.map(s => String((s && s[lang]) || "")).join("\n").replace(/\n+$/, "");
+  const rows = lang => Math.max(4, arr.length + 1);
+  const box = (lang, ph) => `<textarea class="bul" data-bul='${J}' data-lang="${lang}" rows="${rows(lang)}" placeholder="${ph}">${esc(text(lang))}</textarea>`;
+  const todo = arr.some(s => String(s.en || "").trim() && !String(s.vi || "").trim());
+  const copy = todo ? `<button class="b sm ghost" type="button" data-act="copyenlist" data-p='${J}' style="margin-top:4px">Chép các dòng chưa dịch từ tiếng Anh</button>` : "";
+  const phEn = "Mỗi dòng là 1 gạch đầu dòng.\nNhấn Enter để sang gạch đầu dòng mới.";
+  const phVi = "Bản tiếng Việt — dòng 1 ứng với dòng 1 bên tiếng Anh…";
+  let g;
+  if (langMode === "en") g = box("en", phEn);
+  else if (langMode === "vi") g = `${text("en") ? `<div class="ref"><b>English:</b>\n${esc(text("en"))}</div>` : ""}${box("vi", phVi)}${copy}`;
+  else g = `<div class="pair-g"><div><span class="lang-t">English</span>${box("en", phEn)}</div><div><span class="lang-t">Tiếng Việt</span>${box("vi", phVi)}${copy}</div></div>`;
+  return `<div class="bul-wrap">${g}<span class="hint"><b class="bul-n">${arr.filter(x => String(x.en || x.vi || "").trim()).length} gạch đầu dòng</b> · Mỗi dòng = 1 gạch đầu dòng (câu dài tự xuống hàng vẫn tính là 1 dòng). Không cần gõ dấu “-” ở đầu dòng (có gõ cũng được, trang sẽ tự bỏ).</span></div>`;
+}
 
 /* ================================================================== */
 const $ = s => document.querySelector(s);
@@ -617,6 +654,8 @@ function migrate(d) {
     arr[i] = o;
   }));
   if (d && d.ui && !d.ui.myRole) d.ui.myRole = { en: "My role", vi: "Vai trò của tôi" };
+  /* Gạch đầu dòng: tách ô có nhiều dòng thành nhiều gạch đầu dòng, bỏ dấu “-” thừa ở đầu, bỏ dòng trống */
+  (function w(n) { if (!n || typeof n !== "object") return; if (Array.isArray(n.points)) n.points = splitPoints(n.points); for (const k in n) if (k !== "points") w(n[k]); })(d && d.about);
   return d;
 }
 let CFG = {}, draft = null, baseline = "", baseSha = "", pending = {}, current = "", openItems = new Set();
@@ -852,6 +891,7 @@ function field(p, v, noLabel) {
   if (k === "doodleSections" && Array.isArray(v))
     return `<div class="f"><span class="lab">${esc(labelFor(p))}<span class="hint">Chọn các mục có hình vẽ tay trang trí ở cuối.</span></span><div class="chips">${DOODLE_OPTIONS.map(([id, t]) => `<label class="chip"><input type="checkbox" data-doodle="${id}" data-p='${P}' ${v.includes(id) ? "checked" : ""}>${esc(t)}</label>`).join("")}</div></div>`;
   if (isI18n(v)) return pairField(p, v, k);
+  if (k === "points" && Array.isArray(v) && (!v.length || isI18n(v[0]))) { const b = bulletBox(p, v); return b ? `<div class="f">${lab}${b}</div>` : ""; }
   if (Array.isArray(v) && v.length && isI18n(v[0])) return `<div class="f">${lab}${pairList(p, v)}</div>`;
   if (Array.isArray(v) && !v.length && listWantsI18n(p)) return `<div class="f">${lab}${pairList(p, v)}</div>`;
   if (typeof v === "boolean") return `<div class="f">${toggle(p, v, labelFor(p))}${HELP[k] ? `<span class="hint">${esc(HELP[k])}</span>` : ""}</div>`;
@@ -1024,6 +1064,18 @@ async function handleUpload(input) {
 
 /* ---------------- Events ---------------- */
 const content = $("#content");
+/* Ô gạch đầu dòng: ghi lại cả danh sách mỗi lần gõ */
+content.addEventListener("input", e => {
+  const el = e.target; if (!el.dataset || !el.dataset.bul) return;
+  const p = JSON.parse(el.dataset.bul), lang = el.dataset.lang, other = lang === "en" ? "vi" : "en";
+  const old = getAt(draft, p) || [], mine = bulletLines(el.value);
+  const n = Math.max(mine.length, old.length), arr = [];
+  for (let i = 0; i < n; i++) arr.push({ en: "", vi: "", [lang]: mine[i] || "", [other]: String((old[i] && old[i][other]) || "") });
+  while (arr.length && !arr[arr.length - 1].en.trim() && !arr[arr.length - 1].vi.trim()) arr.pop();
+  setAt(draft, p, arr); grow(el);
+  const cnt = el.closest(".bul-wrap")?.querySelector(".bul-n"); if (cnt) cnt.textContent = arr.filter(x => (x.en || x.vi).trim()).length + " gạch đầu dòng";
+  clearTimeout(window.__cntT); window.__cntT = setTimeout(renderMenu, 400);
+});
 content.addEventListener("input", e => {
   const el = e.target; if (!el.dataset.p || el.dataset.upload || el.dataset.doodle || el.dataset.act) return;
   const p = JSON.parse(el.dataset.p);
@@ -1078,6 +1130,7 @@ content.addEventListener("click", e => {
   if (act === "expand") { arr.forEach((_, j) => openItems.add(pkey([...p, j]))); return renderPage(); }
   if (act === "collapse") { arr.forEach((_, j) => openItems.delete(pkey([...p, j]))); return renderPage(); }
   if (act === "copyen") { const v = getAt(draft, p); v.vi = v.en; markDirty(); renderPage(); return; }
+  if (act === "copyenlist") { (getAt(draft, p) || []).forEach(s => { if (!String(s.vi || "").trim()) s.vi = s.en; }); markDirty(); renderPage(); return; }
   if (act === "addstr") { arr.push(listWantsI18n(p) ? { en: "", vi: "" } : ""); markDirty(); renderPage(); const rows = content.querySelectorAll(`[data-list='${CSS.escape(b.dataset.p)}'] textarea`); rows[rows.length - 1]?.focus(); return; }
   if (act === "addobj") { const tmpl = arr.length ? blankLike(arr[0]) : {}; if (p[0] === "news" && "date" in tmpl) tmpl.date = new Date().toISOString().slice(0, 7); if ("logoFit" in tmpl) tmpl.logoFit = "contain"; arr.unshift(tmpl); shiftOpen(p, 0, 1); if (mdLists.has(pkey(p))) [...openItems].forEach(x => { if (x.startsWith(pkey(p) + ".")) openItems.delete(x); }); openItems.add(pkey([...p, 0])); markDirty(); renderPage(); content.querySelector(".md-pane:not(.empty) input:not([type=file]), .md-pane:not(.empty) textarea, .item.open input, .item.open textarea")?.focus(); return; }
   if (act === "up" && i > 0) { swap(arr, i, i - 1, p); }

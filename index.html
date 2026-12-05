@@ -989,7 +989,7 @@ function entries(list){
       <div class="org">${esc(e.org)}${e.place ? `<span style="color:var(--muted);font-weight:400">, ${esc(e.place)}</span>` : ""}</div>
       <div class="when">${esc(e.when)}</div>
       <div class="pos">${rich(e.pos)}</div>
-      ${e.points && e.points.length ? `<ul>${e.points.map(p => `<li>${rich(p)}</li>`).join("")}</ul>` : ""}
+      ${(() => { const pts = (e.points || []).flatMap(p => String(p || "").split("\n")).map(s => s.replace(/^\s*[-•*·–]\s+/, "").trim()).filter(Boolean); return pts.length ? `<ul>${pts.map(p => `<li>${rich(p)}</li>`).join("")}</ul>` : ""; })()}
     </div>`).join("");
 }
 const pubKey = p => "pub-" + (p.year + "-" + p.title).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,70);
