@@ -93,20 +93,16 @@
             "vi": ""
           },
           "when": {
-            "en": "Mar 2025 – present",
+            "en": "Mar 2025 – December 2026",
             "vi": ""
           },
           "pos": {
-            "en": "Master of Marketing",
+            "en": "Master of Science - Marketing",
             "vi": ""
           },
           "points": [
             {
-              "en": "Expected graduation: December 2026",
-              "vi": ""
-            },
-            {
-              "en": "GPA 3.68/4.0 (coursework); thesis 8.3/10",
+              "en": "GPA 3.66/4.0 - Thesis: 3.5/4.0",
               "vi": ""
             },
             {
@@ -198,19 +194,23 @@
           },
           "points": [
             {
-              "en": "AI Digital Twin project with the Association of High-Quality Vietnamese Goods ([digitwinaihub.com](https://digitwinaihub.com))",
+              "en": "AI Digital Twin Project – Collaboration with the Association of High-Quality Vietnamese Goods – Website: https://digitwinaihub.com/",
               "vi": ""
             },
             {
-              "en": "Coordinated research agencies; reviewed and pilot-tested survey questionnaires",
+              "en": "Sourced and coordinated with research agencies; reviewed survey questionnaires and conducted pilot testing to ensure clarity and validity.",
               "vi": ""
             },
             {
-              "en": "Data annotation; translated research insights into UX/UI requirements",
+              "en": "Performed data annotation to support research analysis.",
               "vi": ""
             },
             {
-              "en": "Built research communication materials for industry partners",
+              "en": "Translated research insights into UX/UI requirements for the AI Digital Twin tool.",
+              "vi": ""
+            },
+            {
+              "en": "Developed research communication materials (landing page, introduction deck) for industry partners.",
               "vi": ""
             }
           ],
@@ -235,11 +235,19 @@
           },
           "points": [
             {
-              "en": "-\tLed and coached a team of 7 members.\n-\tOversaw Marketing strategies and execution for 8 key mobile games (annual gross revenue of ~USD 12M), including forecasting, KPI & Budget management (~1M USD), and translating into actionable IMC Campaigns, Social Marketing, Community Development, User Acquisition & Paid Media activities.\n-\tManaged Marketing Operations, coordinating with support teams (Digital, Technical, Art, Stream & Tournament) to ensure timely and high-quality delivery of work.",
+              "en": "Led and coached a team of 7 members.",
               "vi": ""
             },
             {
-              "en": "Research: focus groups for new game launches (2024, 2025); quarterly market report on the team-battle genre in Vietnam and SEA",
+              "en": "Oversaw Marketing strategies and execution for 8 key mobile games (annual gross revenue of ~USD 12M), including forecasting, KPI & Budget management (~1M USD), and translating into actionable IMC Campaigns, Social Marketing, Community Development, User Acquisition & Paid Media activities.",
+              "vi": ""
+            },
+            {
+              "en": "Managed Marketing Operations, coordinating with support teams (Digital, Technical, Art, Stream & Tournament) to ensure timely and high-quality delivery of work.",
+              "vi": ""
+            },
+            {
+              "en": "Research experience: Focus groups for new game launches – June 2024, September 2025; Quarterly Market Research Report: Team Battle game genre in Vietnam and SEA",
               "vi": ""
             }
           ],
@@ -264,15 +272,31 @@
           },
           "points": [
             {
-              "en": "Led a team of 10 across SME offline payment, Local Discovery and SME online payment",
+              "en": "Managed and coached a team of 10 members.",
               "vi": ""
             },
             {
-              "en": "Launched Local Discovery to 500,000 engaged users in the first 3 days; lifted MoM retention of SME offline users by 10%",
+              "en": "Headed marketing initiatives for SME Offline payment, Local Discovery (Tho Dia MoMo), and SME Online payment.",
               "vi": ""
             },
             {
-              "en": "Research: quantitative validation with 5,000 users (2023); 6 merchant focus groups (2022); mixed-method UX validation with 5,000 users (2021)",
+              "en": "Developed comprehensive campaign plans, including channel strategy, key hooks, activities, promotion strategy, roadmap, KPI & Budget planning.",
+              "vi": ""
+            },
+            {
+              "en": "Built business models and translated plans into marketing calendars, managing stakeholders and agencies to produce communication assets and execute activities, while rigorously monitoring effectiveness against KPIs and budget.",
+              "vi": ""
+            },
+            {
+              "en": "Forecasted and represented the Business Unit in marketing discussions at the C-level.",
+              "vi": ""
+            },
+            {
+              "en": "Achievements: Launched Local Discovery with 500,000 users spending at least 15s in the first 3 days; Increased MoM retention of SME offline payment users by 10% by the end of 2021, post-COVID-19.",
+              "vi": ""
+            },
+            {
+              "en": "Research experience: Escrow launch campaign validation – Quantitative research – 5,000 users – June 2023; Understanding the needs of SME merchants for Escrow – New online payment product – Focus Group with 36 merchants – 6 groups – December 2022; Market Research for case study: Pinduoduo, Yelp, Paytm – January 2022; Local Discovery – UX/UI Validation – Mixed Method Research – 5,000 users – November 2021",
               "vi": ""
             }
           ],
@@ -347,6 +371,31 @@
         "vi": ""
       },
       "items": [
+        {
+          "org": "Road to MNC",
+          "logo": "",
+          "logoFit": "contain",
+          "mono": "",
+          "place": {
+            "en": "Remote",
+            "vi": ""
+          },
+          "when": {
+            "en": "November 2026 - present",
+            "vi": ""
+          },
+          "pos": {
+            "en": "Mentor",
+            "vi": ""
+          },
+          "points": [
+            {
+              "en": "Developed mentoring plans to help mentor gain MNC's job, conducted 8 - 10 coaching sessions in 6 months to review mentee progress, assess assignments, and unlock the mentee’s potential.",
+              "vi": ""
+            }
+          ],
+          "hidden": false
+        },
         {
           "org": "Trà Đá Mentor (non-profit)",
           "logo": "images/logos/tra-da-mentor.png",
