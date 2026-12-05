@@ -507,7 +507,7 @@
         ]
       },
       "underReview": {
-        "show": true,
+        "show": false,
         "label": {
           "en": "Manuscripts under review",
           "vi": ""
@@ -537,7 +537,7 @@
               "en": "This study applies bibliometric analysis to 244 Scopus publications to map research on AI-driven recommendations in digital marketing from 2018 to 2025. It identifies four clusters: AI in transactional digital contexts and consumer behavior; personalization in digital marketing; chatbots and customer experience; and consumer behavior and purchase intention. Results show a clear shift from technology-centric to human-centric perspectives in 2024–2025 and point to a theoretical gap between personalization and digital marketing research.",
               "vi": ""
             },
-            "hidden": false
+            "hidden": true
           }
         ]
       },
