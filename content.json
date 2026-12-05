@@ -430,17 +430,17 @@
             "authors": "Le Bich Tran, Pham Ngoc Duong, Pham Lam Duy Anh",
             "role": {
               "en": "Data Analysis",
-              "vi": ""
+              "vi": "Phân tích dữ liệu"
             },
             "showRole": true,
             "year": "2026, November",
             "title": {
               "en": "Subjective norm, tuition provider reputation, and intention to pursue the ICAEW qualification at a tuition provider: Evidence from Vietnam",
-              "vi": ""
+              "vi": "Subjective norm, tuition provider reputation, and intention to pursue the ICAEW qualification at a tuition provider: Evidence from Vietnam"
             },
             "venue": {
-              "en": "The 4th International Conference on Accounting, Economics, Finance and Management (ICAEFM 2026)",
-              "vi": ""
+              "en": "Proceedings of The 4th International Conference on Accounting, Economics, Finance and Management (ICAEFM 2026 - ISBN: 978-604-67-3478-9) ",
+              "vi": "Proceedings of The 4th International Conference on Accounting, Economics, Finance and Management (ICAEFM 2026 - ISBN: 978-604-67-3478-9) "
             },
             "link": "",
             "doi": "",
@@ -448,7 +448,7 @@
             "pdfVi": "",
             "abstract": {
               "en": "This paper examines the relationships between subjective norm, tuition provider reputation and learners’ intention to pursue the ICAEW qualification in Vietnam, using T.A.D Learning as the empirical context. The analysis uses 268 valid survey responses collected in May 2026 and the original six-factor PLS-SEM model, with all six paths reported. Subjective norm (SN) and tuition provider reputation (REP) recorded the two largest effect sizes among the six explanatory constructs, although the effects were small and not statistically different from those of career opportunity and educational support. Bootstrapping with 5,000 resamples shows positive and statistically significant relationships between SN and intention (β = 0.316, p < 0.001) and between REP and intention (β = 0.321, p < 0.001).",
-              "vi": ""
+              "vi": "This paper examines the relationships between subjective norm, tuition provider reputation and learners’ intention to pursue the ICAEW qualification in Vietnam, using T.A.D Learning as the empirical context. The analysis uses 268 valid survey responses collected in May 2026 and the original six-factor PLS-SEM model, with all six paths reported. Subjective norm (SN) and tuition provider reputation (REP) recorded the two largest effect sizes among the six explanatory constructs, although the effects were small and not statistically different from those of career opportunity and educational support. Bootstrapping with 5,000 resamples shows positive and statistically significant relationships between SN and intention (β = 0.316, p < 0.001) and between REP and intention (β = 0.321, p < 0.001)."
             },
             "hidden": false
           },
@@ -456,17 +456,17 @@
             "authors": "Nguyen Thi Thanh Hien, Tran Le Phuoc Ha, Nguyen Dinh Manh, Pham Lam Duy Anh, Dang Nguyen Xuan Tien",
             "role": {
               "en": "Data Analysis & Manuscript drafting",
-              "vi": ""
+              "vi": "Phân tích dữ liệu & Soạn thảo bản thảo"
             },
             "showRole": true,
             "year": "2026, March",
             "title": {
               "en": "AI-enabled recruitment as the branding touchpoint: How psychological contract fulfillment and employer brand equity shape employer attractiveness and intention to apply in Vietnam and Taiwan",
-              "vi": ""
+              "vi": "AI-enabled recruitment as the branding touchpoint: How psychological contract fulfillment and employer brand equity shape employer attractiveness and intention to apply in Vietnam and Taiwan"
             },
             "venue": {
               "en": "International Conference on the Development and Application of Big Data and Enterprise Resource Management, 2026",
-              "vi": ""
+              "vi": "International Conference on the Development and Application of Big Data and Enterprise Resource Management, 2026"
             },
             "link": "",
             "doi": "",
@@ -474,7 +474,7 @@
             "pdfVi": "",
             "abstract": {
               "en": "This study examines how five AI-enabled recruitment (AER) attributes — personalization, transparency, accuracy, interactivity and intelligence — shape two core applicant states: AI adoption intention and psychological contract fulfillment. Drawing on the SOR framework and CBBE theory, we investigate their downstream effects on employer brand equity, employer attractiveness and intention to apply, while considering the moderating role of AI anxiety. 558 job-seeker surveys from Vietnam and Taiwan were analyzed using PLS-SEM. In both markets, AER significantly enhances AI adoption intention, which strengthens psychological contract fulfillment and employer brand equity. In Vietnam these effects operate mainly through indirect, brand-mediated pathways, whereas in Taiwan they translate more directly into employer attractiveness and application intentions. AI anxiety negatively moderates the AER–adoption relationship in Vietnam but not in Taiwan.",
-              "vi": ""
+              "vi": "This study examines how five AI-enabled recruitment (AER) attributes — personalization, transparency, accuracy, interactivity and intelligence — shape two core applicant states: AI adoption intention and psychological contract fulfillment. Drawing on the SOR framework and CBBE theory, we investigate their downstream effects on employer brand equity, employer attractiveness and intention to apply, while considering the moderating role of AI anxiety. 558 job-seeker surveys from Vietnam and Taiwan were analyzed using PLS-SEM. In both markets, AER significantly enhances AI adoption intention, which strengthens psychological contract fulfillment and employer brand equity. In Vietnam these effects operate mainly through indirect, brand-mediated pathways, whereas in Taiwan they translate more directly into employer attractiveness and application intentions. AI anxiety negatively moderates the AER–adoption relationship in Vietnam but not in Taiwan."
             },
             "hidden": false
           },
@@ -488,19 +488,19 @@
             "year": "2025, December",
             "title": {
               "en": "The role of digital transformation in promoting the circular economy at Vinamilk (2018–2024)",
-              "vi": ""
+              "vi": "Chuyển đổi số và phát triển kinh tế tuần hoàn: Nghiên cứu trường hợp Vinamilk từ 2018 - 2024"
             },
             "venue": {
               "en": "Proceedings of the National Conference on the Current State of Circular Economic Development in the Context of Digital Transformation in Vietnam (ISBN 978-632-00-2639-5)",
-              "vi": ""
+              "vi": "Kỷ yếu Hội thảo Thực trạng phát triển kinh tế tuần hoàn trong bối cảnh chuyển đổi số ở Việt Nam (ISBN 978-632-00-2639-5)"
             },
             "link": "",
             "doi": "",
             "pdfEn": "soon",
             "pdfVi": "papers/2025-vinamilk-circular-economy-vi.pdf",
             "abstract": {
-              "en": "Analyzing Vinamilk’s Sustainability Reports from 2018 to 2024 with qualitative content analysis and case study methods, this study shows that although digital transformation (DT) accounts for only 7.6% of recorded circular economy (CE) initiatives on average, its role is strategic. Drawing on dynamic capabilities theory, it argues that DT is a foundation for managing and optimizing complex circular loops, offering a practical framework for understanding how DT becomes a strategic dynamic capability in implementing CE.",
-              "vi": ""
+              "en": "The application of Digital Transformation (DT) in the Circular\nEconomy (CE) has become a topic of interest among fast-moving consumer goods\n(FMCG) enterprises and is increasingly integrated into production and business\nactivities. With the aim of exploring the role of DT in CE, this study analyzes the\nSustainability Reports of Vinamilk – the largest dairy company in Vietnam – during\nthe period from 2018 to 2024. Using qualitative methods that combine qualitative\ncontent analysis and case study analysis, the research shows that although DT\naccounts for only 7.6% of all recorded CE initiatives on average, its role is strategic.\nDrawing on the dynamic capabilities theory, the study further argues that DT serves\nas a foundation for managing and optimizing complex circular loops in production\nand business, thereby providing a practical reference framework for understanding\nhow DT develops into a strategic dynamic capability in the implementation of CE\nwithin enterprises.",
+              "vi": "Ứng dụng Chuyển đổi số (CĐS) vào Kinh tế tuần hoàn (KTTH) là\nmột trong những chủ đề được các doanh nghiệp trong ngành hàng tiêu dùng nhanh\n(FMCG) đưa vào quá trình sản xuất và kinh doanh. Với mục tiêu nghiên cứu tác động\ncủa CĐS đối với KTTH, nghiên cứu đã thực hiện việc phân tích Báo cáo phát triển\nbền vững của Vinamilk – Doanh nghiệp sữa chiếm thị phần lớn nhất Việt Nam trong\nkhoảng thời gian 2018 – 2024. Với phương pháp định tính kết hợp giữa phương pháp\nphân tích nội dung nội đính và phương pháp phân tích trường hợp điển hình, nghiên\ncứu đã chỉ ra mặc dù CĐS chỉ chiếm trung bình 7,6% tổng số các hoạt động KTTH\nđược ghi nhận, vai trò của nó lại mang tính chiến lược. Dựa trên lý thuyết năng lực\nđộng, nghiên cứu còn cho thấy CĐS là cơ sở để quản lý & tối ưu hóa các vòng lặp\ntuần hoàn phức tạp trong sản xuất và kinh doanh từ đó đóng góp một khung tham\nchiếu thực tiễn về cách CĐS phát triển thành một năng lực động chiến lược trong quá\ntrình thực hiện KTTH của doanh nghiệp"
             },
             "hidden": false
           }
@@ -542,7 +542,7 @@
         ]
       },
       "inPreparation": {
-        "show": true,
+        "show": false,
         "label": {
           "en": "Manuscripts in preparation",
           "vi": ""
@@ -577,20 +577,20 @@
         ]
       },
       "thesis": {
-        "show": true,
+        "show": false,
         "label": {
           "en": "Master’s thesis",
           "vi": ""
         },
         "items": [
           {
-            "authors": "Pham Lam Duy Anh & Tran Nguyen Khanh Hai",
+            "authors": "Pham Lam Duy Anh",
             "role": {
               "en": "",
               "vi": ""
             },
             "showRole": false,
-            "year": "2026",
+            "year": "2026, October",
             "title": {
               "en": "Enhancing users’ continuance intention toward the MoMo e-wallet through AI-powered recommendations",
               "vi": ""
