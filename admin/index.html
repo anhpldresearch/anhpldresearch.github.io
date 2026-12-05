@@ -623,7 +623,7 @@ function bulletBox(p, arr) {
   const J = esc(JSON.stringify(p));
   const text = lang => arr.map(s => String((s && s[lang]) || "")).join("\n").replace(/\n+$/, "");
   const rows = lang => Math.max(4, arr.length + 1);
-  const box = (lang, ph) => `<textarea class="bul" data-bul='${J}' data-lang="${lang}" rows="${rows(lang)}" placeholder="${ph}">${esc(text(lang))}</textarea>`;
+  const box = (lang, ph) => `<textarea class="bul" data-bul='${J}' data-bl="${lang}" rows="${rows(lang)}" placeholder="${ph}">${esc(text(lang))}</textarea>`;
   const todo = arr.some(s => String(s.en || "").trim() && !String(s.vi || "").trim());
   const copy = todo ? `<button class="b sm ghost" type="button" data-act="copyenlist" data-p='${J}' style="margin-top:4px">Chép các dòng chưa dịch từ tiếng Anh</button>` : "";
   const phEn = "Mỗi dòng là 1 gạch đầu dòng.\nNhấn Enter để sang gạch đầu dòng mới.";
@@ -1067,7 +1067,7 @@ const content = $("#content");
 /* Ô gạch đầu dòng: ghi lại cả danh sách mỗi lần gõ */
 content.addEventListener("input", e => {
   const el = e.target; if (!el.dataset || !el.dataset.bul) return;
-  const p = JSON.parse(el.dataset.bul), lang = el.dataset.lang, other = lang === "en" ? "vi" : "en";
+  const p = JSON.parse(el.dataset.bul), lang = el.dataset.bl, other = lang === "en" ? "vi" : "en";
   const old = getAt(draft, p) || [], mine = bulletLines(el.value);
   const n = Math.max(mine.length, old.length), arr = [];
   for (let i = 0; i < n; i++) arr.push({ en: "", vi: "", [lang]: mine[i] || "", [other]: String((old[i] && old[i][other]) || "") });
