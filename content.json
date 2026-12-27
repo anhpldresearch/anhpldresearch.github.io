@@ -476,6 +476,32 @@
         },
         "items": [
           {
+            "authors": "Pham Lam Duy Anh",
+            "role": {
+              "en": "",
+              "vi": ""
+            },
+            "showRole": false,
+            "year": "2026, December",
+            "title": {
+              "en": "From algorithms to human experience: Research trends in AI recommendation systems in Digital marketing 2018 - 2025 ",
+              "vi": ""
+            },
+            "venue": {
+              "en": "International Conference on Green Management, Innovation and Sustainable Development, 2026",
+              "vi": ""
+            },
+            "link": "",
+            "doi": "",
+            "pdfEn": "",
+            "pdfVi": "",
+            "abstract": {
+              "en": "The fast growth of artificial intelligence (AI) is changing how firms use AI-based recommendation systems in digital marketing. Yet, no study has systematically reviewed this specific research area over the past decade. This study applies bibliometric analysis to map research trends on AI-driven recommendations in digital marketing from 2018 to 2025. The dataset includes 244 publications selected from the Scopus database. The findings reveal four key research clusters: AI in transactional digital contexts (e.g., e-commerce) and consumer behavior; personalization in digital marketing; chatbots and customer experience; consumer behavior and purchase intention. The results also show a shift from technology centric to human centric perspectives during 2024 - 2025. This study points out a gap between personalization and digital marketing. Although both topics are widely studied, they remain fragmented in theory. In addition, the study suggests four practical implications for Vietnamese firms as the digital marketing market continues to grow. Future studies should examine how Vietnamese consumers interact with AI recommendation systems and explore the link between data ethics and personalization performance.",
+              "vi": ""
+            },
+            "hidden": false
+          },
+          {
             "authors": "Le Bich Tran, Pham Ngoc Duong, Pham Lam Duy Anh",
             "role": {
               "en": "Data Analysis",
