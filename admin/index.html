@@ -506,6 +506,8 @@ const HELP = {
   shareImageAlt: "Một câu mô tả ảnh chia sẻ, ví dụ: Pham Lam Duy Anh — Academic journey."
 };
 const SECTION_NOTES = {
+  "about.interests": "Trên trang, mục này đứng trước Education và hiện chung một khối với Education khi cuộn, nên không có hình vẽ trang trí.",
+  "about.education": "Trên trang, mục này hiện chung một khối với Research interests khi cuộn.",
   "about.publications": "Mục này tự lấy các bài báo từ trang Publications (trừ nhóm Master’s thesis), nên bạn không cần nhập lại. Sửa bài báo ở trang Publications.",
   "logos": "Logo hiện cạnh từng dòng ở Education, Experience, Activities. Tên tổ chức phải viết giống hệt.",
   "site": "Các thiết lập chung cho cả website."
@@ -513,7 +515,7 @@ const SECTION_NOTES = {
 const ENUMS = { fit: [["contain", "Có viền trắng (logo ngang)"], ["cover", "Lấp đầy ô (logo vuông)"]] };
 ENUMS.logoFit = ENUMS.fit;
 const IMAGE_KEYS = ["photo", "image", "src", "logo", "shareImage"], PDF_KEYS = ["pdfEn", "pdfVi", "cv"], LONG_KEYS = ["bio", "abstract", "text", "seoDescription", "detail", "heroSub", "intro"];
-const DOODLE_OPTIONS = [["interests", "Research interests"], ["skills", "Skills"], ["activities", "Activities"], ["news", "News"]];
+const DOODLE_OPTIONS = [["skills", "Skills"], ["activities", "Activities"], ["news", "News"]];
 Object.assign(LABELS, {
   role: "Vai trò của bạn trong bài", showRole: "Hiện dòng vai trò trên website",
   notebook: "Notebook", ui: "Chữ trên giao diện", languagePopup: "Thông báo khi chưa có tiếng Việt",

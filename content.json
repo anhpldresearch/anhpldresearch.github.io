@@ -28,7 +28,6 @@
       "Pham Lam, D. A."
     ],
     "doodleSections": [
-      "interests",
       "skills",
       "activities",
       "news"
@@ -75,6 +74,31 @@
         "researchgate": "",
         "cv": ""
       }
+    },
+    "interests": {
+      "show": true,
+      "label": {
+        "en": "Research interests",
+        "vi": ""
+      },
+      "items": [
+        {
+          "en": "Quantitative marketing",
+          "vi": ""
+        },
+        {
+          "en": "Social marketing",
+          "vi": ""
+        },
+        {
+          "en": "Digital marketing",
+          "vi": ""
+        },
+        {
+          "en": "AI in marketing",
+          "vi": ""
+        }
+      ]
     },
     "education": {
       "show": true,
@@ -140,31 +164,6 @@
             }
           ],
           "hidden": false
-        }
-      ]
-    },
-    "interests": {
-      "show": true,
-      "label": {
-        "en": "Research interests",
-        "vi": ""
-      },
-      "items": [
-        {
-          "en": "Quantitative marketing",
-          "vi": ""
-        },
-        {
-          "en": "Social marketing",
-          "vi": ""
-        },
-        {
-          "en": "Digital marketing",
-          "vi": ""
-        },
-        {
-          "en": "AI in marketing",
-          "vi": ""
         }
       ]
     },

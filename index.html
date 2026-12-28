@@ -269,7 +269,14 @@ html:not([data-view="about"]) .top{border-bottom:0;box-shadow:none}
 /* ---------- Nội dung ---------- */
 main{max-width:min(1500px, 92vw);margin:0 auto;padding:0 32px}
 main section{padding:56px 0 48px}
-main section + section{border-top:1px solid var(--line)}
+main section + section,.sec-group + section{border-top:1px solid var(--line)}
+/* Research interests + Education: hai mục nằm chung một khối khi cuộn */
+.sec-group #interests:not(:last-child){padding-bottom:0}
+.sec-group #interests + #education{border-top:0;padding-top:36px}
+@media (min-width:721px) and (max-height:820px){ /* laptop thấp: thu gọn khoảng cách để cả khối vừa một màn hình */
+  .sec-group #interests{padding-top:28px}
+  .sec-group #interests + #education{padding-top:28px;padding-bottom:16px}
+}
 h2{font-family:var(--head);font-weight:600;font-size:1.12rem;text-transform:uppercase;letter-spacing:.08em;margin:0 0 24px;
   display:flex;align-items:center;gap:0}
 h2::before{content:none}
@@ -367,6 +374,8 @@ main section{display:flex;flex-direction:column}
 @media (min-width:721px){
   html.snap{scroll-snap-type:y mandatory}
   [data-view="about"] > section{min-height:calc(100vh - var(--hdr) - env(safe-area-inset-top,0px));scroll-snap-align:start}
+  [data-view="about"] > .sec-group{scroll-snap-align:start}
+  [data-view="about"] > .sec-group:has(#education){min-height:calc(100vh - var(--hdr) - env(safe-area-inset-top,0px))}
   #activities,[data-view="publications"] > section,[data-view="news"] > section{min-height:calc(100vh - var(--hdr) - env(safe-area-inset-top,0px) - 90px)}
 }
 /* Màn hình vừa: khung đen gọn hơn */
@@ -678,7 +687,7 @@ function toProfile(RAW, lang){
   const vis = l => (l || []).filter(x => x && !x.hidden);
   const A = C.about || {}, S = A.summary || {}, PB = C.publications || {}, N = C.news || {}, site = C.site || {};
   const on = o => !!o && o.show !== false;
-  const secIds = [["intro","summary"],["education","education"],["interests","interests"],["experience","experience"],["cv-publications","publications"],["skills","skills"],["activities","activities"]];
+  const secIds = [["intro","summary"],["interests","interests"],["education","education"],["experience","experience"],["cv-publications","publications"],["skills","skills"],["activities","activities"]];
   const showSec = {}, labels = {};
   secIds.forEach(([id,k]) => { showSec[id] = on(A[k]); labels[id] = (A[k] && A[k].label) || k; });
   const NBK = C.notebook || {};
@@ -1023,11 +1032,13 @@ const pubGroups = all => P.pubGroups.filter(g => g.items.length && (all || g.key
 const L = P.labels, sec = (id, html) => P.showSec[id] ? html : "";
 $("#main").innerHTML = `
 <div class="view" data-view="about">
-  ${sec("education", `<section id="education"><h2>${esc(L.education)}</h2>${entries(P.education)}</section>`)}
+  ${P.showSec.interests || P.showSec.education ? `<div class="sec-group">` : ""}
   ${sec("interests", `<section id="interests">
     <h2>${esc(L.interests)}</h2>
     <ul class="interests" aria-label="${esc(L.interests)}">${P.interests.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
   </section>`)}
+  ${sec("education", `<section id="education"><h2>${esc(L.education)}</h2>${entries(P.education)}</section>`)}
+  ${P.showSec.interests || P.showSec.education ? `</div>` : ""}
   ${sec("experience", `<section id="experience"><h2>${esc(L.experience)}</h2>${entries(P.experience)}</section>`)}
   ${sec("cv-publications", `<section id="cv-publications"><h2>${esc(L["cv-publications"])}</h2>${pubGroups(false)}${P.showPage.publications ? `<a class="see-all" href="#publications">${esc(UI.seeAllPublications)}</a>` : ""}</section>`)}
   ${sec("skills", `<section id="skills">
@@ -1259,7 +1270,7 @@ renderNews();
 /* ---------- Doodles + headline badges ---------- */
 (P.doodleSections || []).forEach(id => {
   const s = document.getElementById(id);
-  if (s && DOODLES[id]) s.insertAdjacentHTML("beforeend", `<div class="doodle" aria-hidden="true"><svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg">${DOODLE_DEFS}${DOODLES[id]}</svg></div>`);
+  if (s && DOODLES[id] && !s.closest(".sec-group")) s.insertAdjacentHTML("beforeend", `<div class="doodle" aria-hidden="true"><svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg">${DOODLE_DEFS}${DOODLES[id]}</svg></div>`);
 });
 document.querySelectorAll("main h2").forEach(h2 => { h2.innerHTML = `<span>${h2.innerHTML}</span>`; });
 
@@ -1267,7 +1278,13 @@ document.querySelectorAll("main h2").forEach(h2 => { h2.innerHTML = `<span>${h2.
 const subLinks = document.querySelectorAll("nav.subnav a");
 /* Mục đang xem = mục cuối cùng có đầu mục đã vượt qua vạch ngay dưới thanh dính.
    Cuộn tới cuối trang thì chọn mục cuối (Activities) dù nó ngắn. */
-const spyList = () => [$("#intro"), ...document.querySelectorAll('[data-view="about"] > section')].filter(Boolean);
+const spyList = () => [$("#intro"), ...document.querySelectorAll('.view[data-view="about"] section')].filter(Boolean);
+/* Khối gộp (Research interests + Education) đang hiện gần trọn trên màn hình → sáng cả hai mục trong thanh phụ */
+const groupInView = (cur, hdr) => {
+  const g = cur.closest(".sec-group"); if (!g) return null;
+  const r = g.getBoundingClientRect(), seen = Math.min(r.bottom, innerHeight) - Math.max(r.top, hdr);
+  return seen >= r.height * .85 ? g : null;
+};
 let spyLock = 0;
 function spy(){
   if (document.documentElement.dataset.view !== "about" || Date.now() < spyLock) return;
@@ -1277,7 +1294,8 @@ function spy(){
   let cur = list[0];
   list.forEach(sec => { if (sec.getBoundingClientRect().top <= line) cur = sec; });
   if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = list[list.length - 1];
-  subLinks.forEach(a => a.classList.toggle("on", a.dataset.id === cur.id));
+  const grp = groupInView(cur, hdr);
+  subLinks.forEach(a => a.classList.toggle("on", a.dataset.id === cur.id || !!(grp && grp.querySelector("#" + a.dataset.id))));
 }
 let spyTick = false;
 addEventListener("scroll", () => { if (!spyTick) { spyTick = true; requestAnimationFrame(() => { spyTick = false; spy(); }); } }, { passive: true });

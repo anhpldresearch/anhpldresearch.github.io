@@ -72,3 +72,9 @@ Follow these rules so the admin page keeps working.
   `role` is not empty, the Publications page shows one line "My role: …" under the authors (label from `ui.myRole`).
   The admin's `migrate()` adds missing `role`/`showRole`/`ui.myRole` on load, so older content.json files keep working.
 
+## Research interests + Education (Dec 2026)
+- On the About page both sections sit in one `.sec-group` block (Research interests first): one scroll stop, and both sub-menu
+  links light up while the block is in view. They stay separate sections in `content.json`, the admin and the sub-menu.
+- Research interests has no doodle: it is not in the admin's `DOODLE_OPTIONS`, and index.html skips doodles inside `.sec-group`.
+  `DOODLES.interests` is still used as a default Notebook cover, so do not delete it.
+- The admin sidebar follows the key order in `content.json > about`; keep it the same as the page order.
