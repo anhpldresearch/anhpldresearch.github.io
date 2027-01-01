@@ -95,3 +95,4 @@ Follow these rules so the admin page keeps working.
 - Labels: Mentoring, Volunteer, Academic (`news.labels`). An item stores the English label name in `type`. Every tab shows ALL of its items,
   newest month first; there is no "Show all" cut-off (`news.shownFirst` was removed). A label with no visible item gets no tab.
 - Admin: `newsLabelField()` shows one-tap label chips, adds a label in place, and renaming a label also updates the items using it.
+- Space around a zoomed-out news image is light sage (45% accent + white) in both `.tl-fit` (site) and `.fv-box` (admin); keep them the same.
