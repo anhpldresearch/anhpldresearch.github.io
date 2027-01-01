@@ -704,6 +704,25 @@
     "shownFirst": 6,
     "items": [
       {
+        "date": "2026-12",
+        "type": "Academic",
+        "title": {
+          "en": "Presenter at Green Management, Innovation and Sustainable Development – GMISD 2026, Vietnam",
+          "vi": ""
+        },
+        "image": "news/2026-12-object-object-20270101-x4nd.jpg",
+        "imgPos": "",
+        "alt": {
+          "en": "Green Management, Innovation and Sustainable Development – GMISD 2026, Vietnam",
+          "vi": ""
+        },
+        "text": {
+          "en": "In December 2026, I joined the International Conference on Green Management, Innovation and Sustainable Development (GMISD 2026) in Vietnam to present my sole-authored paper, \"From algorithms to human experience: Research trends in AI recommendation systems in Digital marketing 2018 – 2025\". The paper started with a simple question: as AI decides more of what we see and buy online, what are researchers actually studying? To find out, I ran a bibliometric analysis of 244 Scopus publications. Four research themes stood out: AI in e-commerce and consumer behavior, personalization in digital marketing, chatbots and customer experience, and purchase intention. But the finding I like most is the shift behind them. In 2024 – 2025, the focus moved from \"How does AI work?\" to \"How does AI affect people?\". Thank you to the GMISD 2026 organizers and reviewers for the opportunity!",
+          "vi": ""
+        },
+        "hidden": false
+      },
+      {
         "date": "2026-11",
         "type": "Mentoring",
         "title": {
