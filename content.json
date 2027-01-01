@@ -701,7 +701,6 @@
       "en": "Milestones from my academic and volunteer journey",
       "vi": ""
     },
-    "shownFirst": 6,
     "items": [
       {
         "date": "2025-12",
@@ -946,35 +945,19 @@
       },
       {
         "name": {
-          "en": "Academic",
-          "vi": ""
-        },
-        "background": "#D3E6DA",
-        "text": "#24573F"
-      },
-      {
-        "name": {
-          "en": "Research",
-          "vi": ""
-        },
-        "background": "#DCE3F2",
-        "text": "#2E4A7D"
-      },
-      {
-        "name": {
-          "en": "Publication",
-          "vi": ""
-        },
-        "background": "#ECDDF0",
-        "text": "#6A3A7A"
-      },
-      {
-        "name": {
           "en": "Volunteer",
           "vi": ""
         },
         "background": "#F7EBC4",
         "text": "#7A5A0E"
+      },
+      {
+        "name": {
+          "en": "Academic",
+          "vi": ""
+        },
+        "background": "#D3E6DA",
+        "text": "#24573F"
       }
     ]
   },

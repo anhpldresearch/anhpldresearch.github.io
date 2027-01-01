@@ -163,6 +163,11 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sage);bo
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer;font-size:.88rem}
 .chip input{accent-color:var(--ink-green)}
+.nlab{border-width:2px;background:var(--paper);font-weight:500;padding:6px 14px}
+.nlab i{width:9px;height:9px;border-radius:50%;background:var(--fg)}
+.nlab[aria-checked="true"]{background:var(--bgc);color:var(--fg);border-color:var(--fg)}
+.nlab-new{display:flex;gap:8px;margin-top:10px;max-width:420px}
+.nlab-new input{flex:1;min-width:0}
 
 /* Preview + history + toast */
 .drawer{position:fixed;inset:0;z-index:50;background:rgba(10,20,16,.55);display:flex;justify-content:flex-end}
@@ -510,7 +515,7 @@ const LABELS = {
   conference: "Conference", underReview: "Manuscripts under review", inPreparation: "Manuscripts in preparation", thesis: "Master’s thesis",
   authors: "Tác giả", year: "Năm / thời gian", title: "Tiêu đề", venue: "Nơi đăng / hội thảo", link: "Link trang bài báo",
   doi: "DOI", pdfEn: "PDF English", pdfVi: "PDF Vietnamese", abstract: "Tóm tắt (abstract)",
-  shownFirst: "Số tin hiện trước nút “Show all”", labels: "Nhãn tin và màu", background: "Màu nền", text: "Nội dung",
+  labels: "Nhãn tin và màu", background: "Màu nền", text: "Nội dung",
   date: "Tháng", type: "Nhãn", image: "Ảnh", alt: "Mô tả ảnh",
   mono: "Chữ viết tắt (khi không có logo)", fit: "Kiểu hiển thị logo", src: "Ảnh logo",
   logo: "Logo", logoFit: "Kiểu hiển thị logo", shareImage: "Ảnh khi chia sẻ link trang chủ", shareImageAlt: "Mô tả ảnh chia sẻ"
@@ -528,7 +533,7 @@ const HELP = {
   abstract: "Chèn link bằng cách viết [chữ hiển thị](https://link).", detail: "Chèn link bằng cách viết [chữ hiển thị](https://link).",
   selfNames: "Mỗi cách viết tên một dòng. Tên trùng khớp sẽ được in đậm.",
   date: "Dạng 2026-12 (năm-tháng), hoặc chỉ năm: 2026.", text: "Nhấn Enter 2 lần để sang đoạn mới. Nên dưới 300 chữ.",
-  alt: "Một câu mô tả ảnh, giúp Google hiểu ảnh.", shownFirst: "0 = hiện tất cả.", link: "Không bắt buộc.", doi: "Ví dụ 10.1234/abcd.2027.001. Không bắt buộc.",
+  alt: "Một câu mô tả ảnh, giúp Google hiểu ảnh.", link: "Không bắt buộc.", doi: "Ví dụ 10.1234/abcd.2027.001. Không bắt buộc.",
   seoTitle: "Hiện trên kết quả Google và khi chia sẻ link.", seoDescription: "Khoảng 150 ký tự.",
   updated: "Ví dụ: December 2026.", menuLabel: "Chữ hiện trên thanh menu trên cùng.",
   logo: "PNG nền trong suốt là đẹp nhất. Để trống = mượn logo của dòng khác cùng tên tổ chức, nếu không có thì hiện chữ viết tắt.",
@@ -679,6 +684,7 @@ const store = { get: k => localStorage.getItem(k) || sessionStorage.getItem(k), 
 
 /* Bổ sung các ô mới còn thiếu trong content.json (không đổi nội dung có sẵn) */
 function migrate(d) {
+  if (d && d.news) delete d.news.shownFirst; /* trang News luôn hiện đủ tin (từ 01/2027) */
   const G = d && d.publications && d.publications.groups;
   if (G) Object.values(G).forEach(g => (g.items || []).forEach((it, i, arr) => {
     if ("role" in it && "showRole" in it) return;
@@ -875,7 +881,7 @@ function mdList(p, arr) {
       </div></div>`;
   }).join("");
   const pane = sel >= 0 ? mdPane(p, arr, sel) : `<div class="md-pane empty"><div><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--sage)" stroke-width="1.6" aria-hidden="true"><path d="M15 3l6 6-11 11H4v-6z"/></svg><b>${arr.length ? `Chọn một ${unit} bên trái để sửa` : `Chưa có ${unit} nào`}</b>${arr.length ? `hoặc bấm “Thêm ${unit} mới”.` : `Bấm “Thêm ${unit} mới” để bắt đầu.`}</div></div>`;
-  return `<div class="md" data-md='${P}'><div class="md-list"><div class="items" data-list='${P}'>${rows}</div>${arr.length > 1 ? `<p class="hint">Kéo ⋮⋮ để đổi thứ tự hiển thị trên website.</p>` : ""}</div>${pane}</div>`;
+  return `<div class="md" data-md='${P}'><div class="md-list"><div class="items" data-list='${P}'>${rows}</div>${arr.length > 1 ? `<p class="hint">${p[0] === "news" ? "Website tự xếp tin theo tháng, mới nhất trước. Kéo ⋮⋮ chỉ đổi thứ tự các tin cùng tháng." : "Kéo ⋮⋮ để đổi thứ tự hiển thị trên website."}</p>` : ""}</div>${pane}</div>`;
 }
 function mdPane(p, arr, i) {
   const o = arr[i], ip = [...p, i], P = esc(JSON.stringify(p)), t = itemTitle(o), hid = o.hidden === true, unit = (UNIT[p[0]] || UNIT._).n;
@@ -947,7 +953,7 @@ function field(p, v, noLabel) {
   if (["imgPos", "imgZoom", "imgRatio"].includes(k)) return ""; /* chỉnh trong khung xem trước ảnh (frameField) */
   if (ENUMS[k]) return `<div class="f">${lab}<select data-p='${P}'>${ENUMS[k].map(([val, t]) => `<option value="${esc(val)}" ${val === v ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></div>`;
   if (/^#[0-9a-f]{6}$/i.test(v)) return `<div class="f">${lab}<div class="colorf"><input type="color" data-p='${P}' data-color value="${esc(v)}"><input data-p='${P}' data-color value="${esc(v)}" style="max-width:120px"></div></div>`;
-  if (k === "type" && p[0] === "news") return `<div class="f">${lab}<input data-p='${P}' list="dl-newstypes" value="${esc(v)}"><datalist id="dl-newstypes">${(draft.news.labels || []).map(l => `<option value="${esc(tx(l.name))}">`).join("")}</datalist><span class="hint">Chọn nhãn có sẵn hoặc gõ nhãn mới (thêm màu ở mục “Nhãn tin và màu”).</span></div>`;
+  if (k === "type" && p[0] === "news") return newsLabelField(p, v, lab);
   if (isLong(k, v)) return `<div class="f">${lab}<textarea data-p='${P}' rows="3">${esc(v)}</textarea>${k === "text" && p[0] === "news" ? `<div class="count" data-count='${P}'>${wc(v)} chữ</div>` : ""}</div>`;
   return `<div class="f">${lab}<input data-p='${P}' value="${esc(v)}" ${k === "date" ? 'placeholder="2026-12"' : ""}><div class="err" data-err='${P}'></div></div>`;
 }
@@ -1053,6 +1059,34 @@ function viewOf(o) {
 }
 const viewCss = v => `--r:${v.r || 1};--z:${v.z};--x:${v.x};--y:${v.y}`;
 const zoomText = z => z <= .005 ? "Cả ảnh" : Math.abs(z - 1) < .005 ? "Kín khung" : Math.round(z * 100) + "%";
+/* Nhãn tin: bấm một lần để chọn; thêm nhãn mới ngay tại chỗ; đổi tên nhãn thì các tin đang dùng đổi theo */
+const LABEL_COLORS = [["#DCE3F2", "#2E4A7D"], ["#ECDDF0", "#6A3A7A"], ["#D6EEF0", "#1F5F66"], ["#F3D6D6", "#8A2E2E"], ["#F7EBC4", "#7A5A0E"], ["#D3E6DA", "#24573F"], ["#F6DCC5", "#8A4319"]];
+function newsLabelField(p, v, lab) {
+  const P = esc(JSON.stringify(p)), ls = (draft.news.labels || []).filter(l => tx(l.name).trim());
+  const chip = (n, bg, fg, note) => `<button type="button" class="chip nlab" role="radio" aria-checked="${n === v}" data-nlab="${esc(n)}" data-np='${P}' style="--bgc:${esc(bg)};--fg:${esc(fg)}"><i aria-hidden="true"></i>${esc(n)}${note || ""}</button>`;
+  const orphan = v && !ls.some(l => tx(l.name) === v);
+  return `<div class="f">${lab}<div class="chips" role="radiogroup" aria-label="Nhãn tin">${ls.map(l => chip(tx(l.name), l.background, l.text)).join("")}${orphan ? chip(v, "#EEE", "#666", " (đã xóa khỏi danh sách)") : ""}<button type="button" class="b sm ghost" data-nlabadd>${ico("plus")}Nhãn mới</button><button type="button" class="b sm ghost" data-nlabedit>Sửa danh sách nhãn</button></div>
+    <div class="nlab-new" hidden><input placeholder="Tên nhãn (tiếng Anh)" aria-label="Tên nhãn mới" data-nlabname data-np='${P}'><button type="button" class="b sm main" data-nlabok>Thêm và chọn</button></div></div>`;
+}
+function addNewsLabel(inp) {
+  const n = inp.value.trim(), p = JSON.parse(inp.dataset.np), ls = draft.news.labels || (draft.news.labels = []); if (!n) return inp.focus();
+  const same = ls.find(l => tx(l.name).toLowerCase() === n.toLowerCase());
+  if (!same) { const c = LABEL_COLORS.find(c => !ls.some(l => l.background === c[0])) || LABEL_COLORS[ls.length % LABEL_COLORS.length]; ls.push({ name: { en: n, vi: "" }, background: c[0], text: c[1] }); }
+  setAt(draft, p, same ? tx(same.name) : n); renderPage();
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-nlab],[data-nlabadd],[data-nlabok],[data-nlabedit]"); if (!t) return;
+  if ("nlab" in t.dataset) { setAt(draft, JSON.parse(t.dataset.np), t.dataset.nlab); t.parentElement.querySelectorAll("[data-nlab]").forEach(x => x.setAttribute("aria-checked", x === t)); }
+  else if ("nlabadd" in t.dataset) { const b = t.closest(".f").querySelector(".nlab-new"); b.hidden = !b.hidden; if (!b.hidden) b.querySelector("input").focus(); }
+  else if ("nlabok" in t.dataset) addNewsLabel(t.parentElement.querySelector("input"));
+  else { settingsOpen.add(current); renderPage(); const z = content.querySelector(".z1"); if (z) { const q = [...z.querySelectorAll("h2,label,.lab")].find(x => x.textContent.includes("Nhãn tin và màu")); (q || z).scrollIntoView({ block: "center" }); } }
+});
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches && e.target.matches("[data-nlabname]")) { e.preventDefault(); addNewsLabel(e.target); } });
+/* Ghi nhớ các tin đang dùng nhãn lúc bắt đầu sửa tên, để đổi theo mà không gộp nhầm với nhãn khác */
+let renaming = null;
+const labelNameAt = el => { if (!el.dataset || !el.dataset.p) return -1; const p = JSON.parse(el.dataset.p); return p[0] === "news" && p[1] === "labels" && p[3] === "name" && p[4] !== "vi" ? p[2] : -1; };
+document.addEventListener("focusin", e => { const i = labelNameAt(e.target); renaming = i < 0 ? null : draft.news.items.filter(n => n.type && n.type === tx(draft.news.labels[i].name)); });
+document.addEventListener("input", e => { if (renaming && labelNameAt(e.target) >= 0) renaming.forEach(n => n.type = e.target.value); });
 function frameField(p, v, lab) {
   const P = esc(JSON.stringify(p)), url = esc(urlOf(v)), vw = viewOf(getAt(draft, p.slice(0, -1)) || {});
   const box = (c, t) => `<figure class="fv-v"><figcaption>${t}</figcaption><div class="fv-box ${c}"><img src="${url}" alt="" draggable="false" style="${viewCss(vw)}${vw.r ? "" : ";visibility:hidden"}"></div></figure>`;

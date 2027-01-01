@@ -90,3 +90,8 @@ Follow these rules so the admin page keeps working.
   latest files in the repo, and check that `cropImage(` and `frameField(` still exist in admin/index.html before delivering.
 - Desktop news card: the image fills the card height. On "Read more", `setupMore()` adds `.open` and keeps the image at its
   collapsed size (`--iw`, `--fh`) as a left float, so longer text continues under it and there is never an empty strip.
+
+## News labels and list (Jan 2027)
+- Labels: Mentoring, Volunteer, Academic (`news.labels`). An item stores the English label name in `type`. Every tab shows ALL of its items,
+  newest month first; there is no "Show all" cut-off (`news.shownFirst` was removed). A label with no visible item gets no tab.
+- Admin: `newsLabelField()` shows one-tap label chips, adds a label in place, and renaming a label also updates the items using it.

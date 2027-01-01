@@ -517,7 +517,6 @@ main .page-hero{margin:0 -32px}
 .filters button .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--tag-fg);margin-right:7px;vertical-align:1px}
 .filters button[aria-pressed="true"][style]{background:var(--tag-bg);border-color:var(--tag-fg);color:var(--tag-fg)}
 html.loading #main,html.loading #footer{visibility:hidden}
-.news-all{margin-top:18px}
 
 /* ===== Notebook (mockup) ===== */
 .lang{display:inline-flex;border:1px solid rgba(255,255,255,.3);border-radius:5px;overflow:hidden;margin-left:14px;font-family:var(--head);font-size:.74rem;flex:none}
@@ -718,7 +717,6 @@ function toProfile(RAW, lang){
     interests:vis((A.interests || {}).items),
     news:vis(N.items), newsTypes:newsLabels.map(l => l.name),
     newsColors:Object.fromEntries(newsLabels.map(l => [l.name, [l.background, l.text]])),
-    newsShown:+N.shownFirst || 0,
     selfNames:site.selfNames || [],
     pubGroups, pubIntro:PB.intro || "",
     education:vis((A.education || {}).items), experience:vis((A.experience || {}).items),
@@ -1228,7 +1226,6 @@ const slugOf = n => n.slug || (n.date + "-" + n.title).toLowerCase().normalize("
 const excerpt = (t="", n=150) => { const s = t.replace(/\s+/g," ").trim(); return s.length <= n ? s : s.slice(0, s.lastIndexOf(" ", n)) + "…"; };
 const used = new Set(news.map(n => n.type).filter(Boolean));
 const types = ["All", ...new Set([...(P.newsTypes || []).filter(t => used.has(t)), ...used])];
-let showAllNews = false;
 let filter = "All";
 
 const SPARE = [["#DCE3F2","#2E4A7D"],["#ECDDF0","#6A3A7A"],["#F7EBC4","#7A5A0E"],["#F3D6D6","#8A2E2E"],["#D6EEF0","#1F5F66"]];
@@ -1251,9 +1248,7 @@ function newsImg(n){
 }
 function renderNews(){
   $(".filters").style.display = types.length > 2 ? "" : "none";
-  const full = news.filter(n => filter==="All" || n.type===filter);
-  const cut = !showAllNews && P.newsShown > 0 && full.length > P.newsShown;
-  const list = cut ? full.slice(0, P.newsShown) : full;
+  const list = news.filter(n => filter==="All" || n.type===filter); // luôn hiện đủ tin, mới nhất trước
   const byYear = {};
   list.forEach(n => (byYear[n.date.slice(0,4)] ||= []).push(n));
   $("#news-list").innerHTML = Object.keys(byYear).sort().reverse().map(y => `
@@ -1274,9 +1269,7 @@ function renderNews(){
             </div>
           </article>
         </li>`; }).join("")}</ol>
-    </div>`).join("") || `<p class="empty">${esc(news.length ? UI.noNewsInCategory : UI.newsSoon)}</p>`
-    + (cut ? `<div class="news-all"><button type="button" class="see-all" id="news-all" style="border:0;cursor:pointer;font:inherit;font-weight:600">${esc(UI.showAll)} (${full.length})</button></div>` : "");
-  const btn = $("#news-all"); if (btn) btn.onclick = () => { showAllNews = true; renderNews(); };
+    </div>`).join("") || `<p class="empty">${esc(news.length ? UI.noNewsInCategory : UI.newsSoon)}</p>`;
   setupMore();
 }
 /* "Read more" chỉ hiện khi đoạn văn dài hơn khung */
