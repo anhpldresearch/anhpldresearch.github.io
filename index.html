@@ -238,11 +238,11 @@ html:not([data-view="about"]) .top{border-bottom:0;box-shadow:none}
 .tl-date{font-family:var(--head);font-weight:600;font-size:.86rem;color:var(--muted);padding-top:4px}
 .tl-card{display:grid;grid-template-columns:minmax(180px,260px) minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--paper)}
 .tl-card.no-img{grid-template-columns:1fr}
-.tl-img{background:var(--surface);border-right:3px solid var(--accent)}
-.tl-img img{width:100%;height:100%;min-height:180px;max-height:260px;object-fit:cover}
+/* Ảnh luôn cao bằng thẻ. Khi bấm Read more (.open), ảnh giữ nguyên cỡ (--iw/--fh, đặt trong setupMore) và chữ dài tràn xuống dưới ảnh */
+.tl-img{position:relative;overflow:hidden;min-height:254px;background:var(--surface);border-right:3px solid var(--accent)}
+.tl-img > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 /* Ảnh tin đã căn trong admin: --r tỉ lệ ảnh, --z mức phóng (0 = thấy cả ảnh, 1 = lấp kín khung), --x/--y vị trí. Admin dùng cùng công thức (.fv-box) */
-.tl-img.fit{position:relative;min-height:254px}
-.tl-fit{position:absolute;inset:0;overflow:hidden;container-type:size;background:#fff;max-height:260px}
+.tl-fit{position:absolute;top:0;left:0;right:0;height:100%;overflow:hidden;container-type:size;background:#fff}
 .tl-img .tl-fit img{position:absolute;max-width:none;max-height:none;min-height:0;object-fit:fill;
   --c:max(100cqw,100cqh*var(--r));--m:min(100cqw,100cqh*var(--r));
   --w:calc((var(--m) + (var(--c) - var(--m))*min(1,var(--z)))*max(1,var(--z)));
@@ -253,6 +253,13 @@ html:not([data-view="about"]) .top{border-bottom:0;box-shadow:none}
 .tl-text p:last-child{margin-bottom:0}
 .tl-text.clamp{max-height:7.2em;overflow:hidden}
 .tl-text.clamp.fade{-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+@media (min-width:721px){
+  .tl-card.open{display:flow-root}
+  .tl-card.open .tl-img{float:left;box-sizing:border-box;width:var(--iw);height:var(--fh);margin:0 20px 10px 0;border-bottom:3px solid var(--accent);border-bottom-right-radius:8px}
+  .tl-card.open .tl-body{display:block}
+  .tl-card.open .tl-body h3{margin:8px 0 6px}
+  .tl-card.open .tl-more{display:block;margin-top:6px}
+}
 .tl-more{font:inherit;font-size:.86rem;font-weight:600;color:var(--accent-ink);background:none;border:0;padding:2px 0;cursor:pointer}
 
 /* Story */
@@ -414,10 +421,9 @@ main section{display:flex;flex-direction:column}
   .tl-item{grid-template-columns:1fr;padding-left:18px}
   .tl-date{padding:0 0 6px}
   .tl-card{grid-template-columns:1fr}
-  .tl-img{border-right:0;border-bottom:3px solid var(--accent)}
-  .tl-img img{max-height:220px;min-height:0;aspect-ratio:16/10}
-  .tl-img.fit{min-height:0}
-  .tl-fit{position:relative;inset:auto;max-height:220px;aspect-ratio:16/10}
+  .tl-img{min-height:0;border-right:0;border-bottom:3px solid var(--accent)}
+  .tl-img > img{position:static;display:block;height:auto;max-height:220px;aspect-ratio:16/10}
+  .tl-fit{position:relative;height:auto;max-height:220px;aspect-ratio:16/10}
   .tl-img .tl-fit img{max-height:none;aspect-ratio:auto}
   .mnav{display:flex;position:sticky;top:env(safe-area-inset-top,0px);z-index:10;gap:2px;overflow-x:auto;align-items:center;scrollbar-width:none;
     background:var(--side);border-bottom:3px solid var(--accent);padding:8px 10px;font-family:var(--head);font-size:.84rem;white-space:nowrap}
@@ -1259,7 +1265,7 @@ function renderNews(){
         return `<li class="tl-item">
           <div class="tl-date">${n.date.length > 4 ? MONTHS[+n.date.slice(5,7)-1] : ""}</div>
           <article class="tl-card${n.image ? "" : " no-img"}">
-            ${n.image ? `<div class="tl-img${parseFloat(n.imgRatio) > 0 ? " fit" : ""}">${newsImg(n)}</div>` : ""}
+            ${n.image ? `<div class="tl-img">${newsImg(n)}</div>` : ""}
             <div class="tl-body">
               ${n.type ? `<span class="tag tag-news" style="${tagStyle(n.type)}">${esc(n.type)}</span>` : ""}
               <h3>${esc(n.title)}</h3>
@@ -1279,7 +1285,7 @@ function setupMore(){
     const t = card.querySelector(".tl-text"), b = card.querySelector(".tl-more");
     const over = t.scrollHeight > t.clientHeight + 4;
     b.hidden = !over; t.classList.toggle("fade", over);
-    b.onclick = () => { const open = t.classList.toggle("clamp"); b.textContent = open ? UI.readMore : UI.showLess; };
+    b.onclick = () => { const im = card.querySelector(".tl-img"), w = im && im.offsetWidth, h = im && im.offsetHeight, open = t.classList.toggle("clamp"); if (im) { if (!open) { card.style.setProperty("--iw", w + "px"); card.style.setProperty("--fh", h + "px"); } card.classList.toggle("open", !open); } b.textContent = open ? UI.readMore : UI.showLess; };
   });
 }
 renderNews();

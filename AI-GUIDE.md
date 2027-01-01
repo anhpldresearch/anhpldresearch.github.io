@@ -88,3 +88,5 @@ Follow these rules so the admin page keeps working.
 - No `imgRatio` = image not framed yet: shown filling the frame, as before.
 - The crop dialog (all other images) was lost in an upload on 29 Nov 2026 and restored in Jan 2027. Always start edits from the
   latest files in the repo, and check that `cropImage(` and `frameField(` still exist in admin/index.html before delivering.
+- Desktop news card: the image fills the card height. On "Read more", `setupMore()` adds `.open` and keeps the image at its
+  collapsed size (`--iw`, `--fh`) as a left float, so longer text continues under it and there is never an empty strip.
