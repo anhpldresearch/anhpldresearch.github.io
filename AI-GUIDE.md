@@ -35,7 +35,7 @@ Follow these rules so the admin page keeps working.
   The admin crops uploads to 1200×630.
 - Image crop tool (admin): every image upload (all image fields + inline Notebook images) first opens a crop dialog
   (`cropImage(file, cropOpts(path, key))` in admin/index.html): drag to move, wheel/pinch/slider to zoom, rotate 90°,
-  ratio presets. Defaults: photo 4:5, news 16:10, Notebook cover 16:9, share image locked 1200×630, logos and
+  ratio presets. Defaults: photo 4:5, Notebook cover 16:9, share image locked 1200×630, logos and
   inline images keep the original ratio. SVG and GIF skip the dialog. "Dùng nguyên ảnh" keeps the image uncropped.
 
 
@@ -78,3 +78,13 @@ Follow these rules so the admin page keeps working.
 - Research interests has no doodle: it is not in the admin's `DOODLE_OPTIONS`, and index.html skips doodles inside `.sec-group`.
   `DOODLES.interests` is still used as a default Notebook cover, so do not delete it.
 - The admin sidebar follows the key order in `content.json > about`; keep it the same as the page order.
+
+## News image framing (Jan 2027)
+- News images are NOT cropped on upload. `frameField()` in the admin shows the real desktop and phone frames side by side, with
+  drag, zoom slider and quick buttons. Stored as strings next to `image`: `imgPos` ("x% y%"), `imgZoom`
+  ("0" = whole image visible, "1" = fills the frame, up to "3"), `imgRatio` (natural width / height).
+- `newsImg()` in index.html renders them with the `.tl-fit` CSS formula. The admin's `.fv-box img` uses the SAME formula:
+  change both together, and keep `.fv-box.d` / `.fv-box.m` equal to the real frame sizes.
+- No `imgRatio` = image not framed yet: shown filling the frame, as before.
+- The crop dialog (all other images) was lost in an upload on 29 Nov 2026 and restored in Jan 2027. Always start edits from the
+  latest files in the repo, and check that `cropImage(` and `frameField(` still exist in admin/index.html before delivering.

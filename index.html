@@ -240,6 +240,13 @@ html:not([data-view="about"]) .top{border-bottom:0;box-shadow:none}
 .tl-card.no-img{grid-template-columns:1fr}
 .tl-img{background:var(--surface);border-right:3px solid var(--accent)}
 .tl-img img{width:100%;height:100%;min-height:180px;max-height:260px;object-fit:cover}
+/* Ảnh tin đã căn trong admin: --r tỉ lệ ảnh, --z mức phóng (0 = thấy cả ảnh, 1 = lấp kín khung), --x/--y vị trí. Admin dùng cùng công thức (.fv-box) */
+.tl-img.fit{position:relative;min-height:254px}
+.tl-fit{position:absolute;inset:0;overflow:hidden;container-type:size;background:#fff;max-height:260px}
+.tl-img .tl-fit img{position:absolute;max-width:none;max-height:none;min-height:0;object-fit:fill;
+  --c:max(100cqw,100cqh*var(--r));--m:min(100cqw,100cqh*var(--r));
+  --w:calc((var(--m) + (var(--c) - var(--m))*min(1,var(--z)))*max(1,var(--z)));
+  width:var(--w);height:calc(var(--w)/var(--r));left:calc((100cqw - var(--w))*var(--x));top:calc((100cqh - var(--w)/var(--r))*var(--y))}
 .tl-body{padding:16px 20px 18px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 .tl-body h3{font-family:var(--head);font-size:1.06rem;font-weight:600;margin:2px 0 0;line-height:1.35}
 .tl-text p{margin:0 0 10px;color:var(--muted);font-size:.95rem;line-height:1.65}
@@ -409,6 +416,9 @@ main section{display:flex;flex-direction:column}
   .tl-card{grid-template-columns:1fr}
   .tl-img{border-right:0;border-bottom:3px solid var(--accent)}
   .tl-img img{max-height:220px;min-height:0;aspect-ratio:16/10}
+  .tl-img.fit{min-height:0}
+  .tl-fit{position:relative;inset:auto;max-height:220px;aspect-ratio:16/10}
+  .tl-img .tl-fit img{max-height:none;aspect-ratio:auto}
   .mnav{display:flex;position:sticky;top:env(safe-area-inset-top,0px);z-index:10;gap:2px;overflow-x:auto;align-items:center;scrollbar-width:none;
     background:var(--side);border-bottom:3px solid var(--accent);padding:8px 10px;font-family:var(--head);font-size:.84rem;white-space:nowrap}
   .mnav::-webkit-scrollbar{display:none}
@@ -656,7 +666,7 @@ html[data-font="classic"]{--head:"Sora","Segoe UI",system-ui,sans-serif;--sans:"
     <h2>Publications</h2>
     <ul><li>Pham Lam Duy Anh (2026, December). From algorithms to human experience: Research trends in AI recommendation systems in Digital marketing 2018 - 2025 . <i>International Conference on Green Management, Innovation and Sustainable Development, 2026</i>.</li><li>Le Bich Tran, Pham Ngoc Duong, Pham Lam Duy Anh (2026, November). Subjective norm, tuition provider reputation, and intention to pursue the ICAEW qualification at a tuition provider: Evidence from Vietnam. <i>Proceedings of The 4th International Conference on Accounting, Economics, Finance and Management (ICAEFM 2026 - ISBN: 978-604-67-3478-9) </i>.</li><li>Nguyen Thi Thanh Hien, Tran Le Phuoc Ha, Nguyen Dinh Manh, Pham Lam Duy Anh, Dang Nguyen Xuan Tien (2026, March). AI-enabled recruitment as the branding touchpoint: How psychological contract fulfillment and employer brand equity shape employer attractiveness and intention to apply in Vietnam and Taiwan. <i>International Conference on the Development and Application of Big Data and Enterprise Resource Management, 2026</i>.</li><li>Pham Lam Duy Anh &amp; Le Thi Nhi (2025, December). The role of digital transformation in promoting the circular economy at Vinamilk (2018–2024). <i>Proceedings of the National Conference on the Current State of Circular Economic Development in the Context of Digital Transformation in Vietnam (ISBN 978-632-00-2639-5)</i>.</li></ul>
     <h2>News</h2>
-    <ul><li>2026-12 – Presenter at Green Management, Innovation and Sustainable Development – GMISD 2026, Vietnam</li><li>2026-11 – JUDGE AT PRIVATE PITCHING – ROUND 2 | IMC CLUB – FTU</li><li>2026-10 – MASTER&#39;S THESIS DEFENSE COMPLETED</li><li>2026-10 – COZY MARKETING SHARING WITH VSATW</li><li>2026-09 – A NEW CHAPTER: JOINING THE BOARD OF MENTORS</li><li>2026-07 – A NEW OPPORTUNITY TO GIVE BACK: JOINING S-MAZE 2026 AS A JUDGE</li><li>2025-07 – Join Trà Đá Mentor as a Mentor</li><li>2025-07 – BECOMING A MENTOR AT TRA DA MENTOR</li></ul>
+    <ul><li>2026-12 – Presenter at Green Management, Innovation and Sustainable Development – GMISD 2026, Vietnam</li><li>2026-11 – JUDGE AT PRIVATE PITCHING – ROUND 2 | IMC CLUB – FTU</li><li>2026-10 – MASTER&#39;S THESIS DEFENSE COMPLETED</li><li>2026-10 – COZY MARKETING SHARING WITH VSATW</li><li>2026-09 – A NEW CHAPTER: JOINING THE BOARD OF MENTORS</li><li>2026-07 – A NEW OPPORTUNITY TO GIVE BACK: JOINING S-MAZE 2026 AS A JUDGE</li><li>2025-07 – BECOMING A MENTOR AT TRA DA MENTOR</li></ul>
     <p>Contact: <a href="mailto:anh.pld.research@gmail.com">anh.pld.research@gmail.com</a> · <a href="https://www.linkedin.com/in/phamlamduyanh/">LinkedIn</a> · <a href="https://orcid.org/0009-0009-5780-9760">ORCID</a> · <a href="https://scholar.google.com/citations?hl=en&amp;user=ncvlewUAAAAJ">Google Scholar</a></p>
 <!--SEO:END-->
   </main>
@@ -1226,6 +1236,13 @@ $(".filters").addEventListener("click", e => {
   renderNews();
 });
 
+/* Ảnh tin: có imgRatio (đã căn trong admin) thì dùng khung .tl-fit, chưa có thì lấp kín khung như cũ */
+function newsImg(n){
+  const r = parseFloat(n.imgRatio), alt = esc(n.alt || n.title);
+  if (!(r > 0)) return `<img src="${esc(n.image)}" alt="${alt}" loading="lazy"${n.imgPos ? ` style="object-position:${esc(n.imgPos)}"` : ""}>`;
+  const [x, y] = String(n.imgPos || "50% 50%").split(/\s+/).map(v => (parseFloat(v) || 0) / 100), z = parseFloat(n.imgZoom);
+  return `<div class="tl-fit"><img src="${esc(n.image)}" alt="${alt}" loading="lazy" style="--r:${r};--z:${z >= 0 ? z : 1};--x:${x || 0};--y:${y || 0}"></div>`;
+}
 function renderNews(){
   $(".filters").style.display = types.length > 2 ? "" : "none";
   const full = news.filter(n => filter==="All" || n.type===filter);
@@ -1242,7 +1259,7 @@ function renderNews(){
         return `<li class="tl-item">
           <div class="tl-date">${n.date.length > 4 ? MONTHS[+n.date.slice(5,7)-1] : ""}</div>
           <article class="tl-card${n.image ? "" : " no-img"}">
-            ${n.image ? `<div class="tl-img"><img src="${esc(n.image)}" alt="${esc(n.alt || n.title)}" loading="lazy"${n.imgPos ? ` style="object-position:${esc(n.imgPos)}"` : ""}></div>` : ""}
+            ${n.image ? `<div class="tl-img${parseFloat(n.imgRatio) > 0 ? " fit" : ""}">${newsImg(n)}</div>` : ""}
             <div class="tl-body">
               ${n.type ? `<span class="tag tag-news" style="${tagStyle(n.type)}">${esc(n.type)}</span>` : ""}
               <h3>${esc(n.title)}</h3>
