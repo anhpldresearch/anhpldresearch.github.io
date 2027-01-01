@@ -704,23 +704,88 @@
     "shownFirst": 6,
     "items": [
       {
-        "date": "2025-07",
-        "type": "Mentoring",
+        "date": "2025-12",
+        "type": "Academic",
         "title": {
-          "en": "Join Trà Đá Mentor as a Mentor",
+          "en": "My First Academic Publication: Digital Transformation and the Circular Economy at Vinamilk",
           "vi": ""
         },
-        "image": "",
-        "imgPos": "",
+        "image": "news/2025-12-my-first-academic-publication-digital-tr-20270101-v4ws.jpg",
+        "imgPos": "50% 50%",
         "alt": {
           "en": "",
           "vi": ""
         },
         "text": {
-          "en": "I'm so happy to officially be a mentor at Trà Đá Mentor, something I've always loved doing! When I first got into marketing, I came from a completely different major. I spent ages going in circles, googling terms everyone else seemed to be born knowing, while also trying to crack the mysterious code of office life. I survived, but I wouldn't recommend the route. So if you're a student or fresh grad feeling a bit lost, I'd love to be a small shoulder to lean on. Bring your questions, even the \"silly\" ones. I've probably asked sillier.",
+          "en": "I am delighted to share my first academic publication, co-authored with my classmate Le Thi Nhi, MSc, and published in the proceedings of the National Conference on the Current State of Circular Economic Development in the Context of Digital Transformation in Vietnam, 2025. Our paper asks how digital transformation shaped Vinamilk's circular economy practices, drawing on seven sustainability reports from 2018 to 2024. We found that digital initiatives made up only about 7.6% of recorded circular activities, yet evolved from operational support into a strategic pillar. As first-time authors, Nhi and I carried out the study independently, teaching ourselves the research process through books and journal articles. I am sincerely grateful to Nhi for her dedication and partnership throughout this work. My special thanks go to Dr. Dinh Thanh Nhan, Lecturer at the University of Finance – Marketing, whose patient guidance made this first step possible. This publication marks the beginning of my research journey. ",
           "vi": ""
         },
-        "hidden": false
+        "hidden": false,
+        "imgZoom": "0",
+        "imgRatio": "1.3333"
+      },
+      {
+        "date": "2026-02",
+        "type": "Academic",
+        "title": {
+          "en": "Join as a Research Assistant for AI Digital Twin Project - Muma College of Business, University of South Florida",
+          "vi": ""
+        },
+        "image": "news/2026-02-whatsapp-image-2026-12-20-at-15-14-42-20270101-al7x.jpg",
+        "imgPos": "92.2% 77.6%",
+        "alt": {
+          "en": "",
+          "vi": ""
+        },
+        "text": {
+          "en": "Since February 2026, I have worked remotely as a Research Assistant to Assistant Professor Nguyen (Nick) Nguyen at the Muma College of Business, University of South Florida. Our AI Digital Twin project - https://digitwinaihub.com/ , conducted in collaboration with the Association of High-Quality Vietnamese Goods, examines whether AI models trained on consumer survey data can predict responses to products and advertisements before market launch. My responsibilities include questionnaire development, vendor sourcing, and respondent quality assurance. I also develop the project's landing page, content deck, and provide broader operational support. This work aligns with my interest in artificial intelligence and consumer behavior.",
+          "vi": ""
+        },
+        "hidden": false,
+        "imgZoom": "1.15",
+        "imgRatio": "0.75"
+      },
+      {
+        "date": "2025-12",
+        "type": "Mentoring",
+        "title": {
+          "en": "Top 3 Outstanding Mentor - Trà Đá Mentor Season 11",
+          "vi": ""
+        },
+        "image": "news/2025-12-889841519-2619495378574955-5139013418809-20270101-iobu.jpg",
+        "imgPos": "50% 29.1%",
+        "alt": {
+          "en": "",
+          "vi": ""
+        },
+        "text": {
+          "en": "",
+          "vi": ""
+        },
+        "hidden": false,
+        "imgZoom": "1",
+        "imgRatio": "1"
+      },
+      {
+        "date": "2026-07",
+        "type": "Mentoring",
+        "title": {
+          "en": "Top Engaging Mentor - Trà Đá Mentor Season 12+1",
+          "vi": ""
+        },
+        "image": "news/2026-07-top-engaging-mentor-tra-da-mentor-season-20270101-sf7j.jpg",
+        "imgPos": "50% 0%",
+        "alt": {
+          "en": "",
+          "vi": ""
+        },
+        "text": {
+          "en": "",
+          "vi": ""
+        },
+        "hidden": false,
+        "imgZoom": "1",
+        "imgRatio": "1"
       },
       {
         "date": "2026-12",
@@ -730,7 +795,7 @@
           "vi": ""
         },
         "image": "news/2026-12-object-object-20270101-ezo4.jpg",
-        "imgPos": "50% 27%",
+        "imgPos": "58.8% 25.9%",
         "alt": {
           "en": "Green Management, Innovation and Sustainable Development – GMISD 2026, Vietnam",
           "vi": ""
@@ -739,7 +804,9 @@
           "en": "In December 2026, I joined the International Conference on Green Management, Innovation and Sustainable Development (GMISD 2026) in Vietnam to present my sole-authored paper, \"From algorithms to human experience: Research trends in AI recommendation systems in Digital marketing 2018 – 2025\". The paper started with a simple question: as AI decides more of what we see and buy online, what are researchers actually studying? To find out, I ran a bibliometric analysis of 244 Scopus publications. Four research themes stood out: AI in e-commerce and consumer behavior, personalization in digital marketing, chatbots and customer experience, and purchase intention. But the finding I like most is the shift behind them. In 2024 – 2025, the focus moved from \"How does AI work?\" to \"How does AI affect people?\". Thank you to the GMISD 2026 organizers and reviewers for the opportunity!",
           "vi": ""
         },
-        "hidden": false
+        "hidden": false,
+        "imgZoom": "1",
+        "imgRatio": "1.4134"
       },
       {
         "date": "2026-11",
@@ -749,7 +816,7 @@
           "vi": ""
         },
         "image": "news/6.jpg",
-        "imgPos": "50% 30%",
+        "imgPos": "36.7% 68.6%",
         "alt": {
           "en": "Judging the Private Pitching round of the IMC Club – FTU Generation V recruitment program",
           "vi": ""
@@ -758,7 +825,9 @@
           "en": "It wasn’t my first time debating or evaluating proposals, but it was definitely my first time sitting face-to-face with candidates as a judge in a recruitment competition, and I was quite nervous!\n\nI was genuinely impressed by all 8 teams. Every proposal was thoughtfully prepared and well-structured. Looking back, I honestly don’t think I could have done something this good at your age. A big thank you to the IMC Club – FTU team for giving me the opportunity to be part of this experience and to reconnect with the incredible energy of youth. Keep shining, everyone!",
           "vi": ""
         },
-        "hidden": false
+        "hidden": false,
+        "imgZoom": "1",
+        "imgRatio": "1"
       },
       {
         "date": "2026-10",
@@ -768,7 +837,7 @@
           "vi": ""
         },
         "image": "news/1.jpg",
-        "imgPos": "50% 35%",
+        "imgPos": "50% 36.9%",
         "alt": {
           "en": "At the Master of Marketing thesis defense at the University of Finance – Marketing on 31 October 2026",
           "vi": ""
@@ -777,7 +846,9 @@
           "en": "Yay! Finally, I can change my LinkedIn bio to MSc Marketing! Last weekend, I marked a new milestone in my academic journey. I successfully defended my final thesis before the committee, and gratefully, I received a Distinction for my thesis. I have spent nearly 2 years working toward this degree, and I am really proud of this learning journey. It was absolutely challenging to balance my corporate life with the study load on weekends, but after all, I achieved it! Special thanks to my energetic class, which motivated me and taught me lots of helpful knowledge. More than that, I really miss the kind spirit and kindness you all shared with me throughout those memorable days. See you all at the Graduation Celebration in March 2027! And that's not the end! This master's degree will be an important step for me to climb to the next stage of my academic dream!",
           "vi": ""
         },
-        "hidden": false
+        "hidden": false,
+        "imgZoom": "1",
+        "imgRatio": "0.7498"
       },
       {
         "date": "2026-10",
@@ -796,7 +867,9 @@
           "en": "Thank Vietnamese Student Association in Taiwan - VSATW for inviting me to share with the core teams about marketing and how to apply it in communication for Vietnamese students in Taiwan. I think 2 hours is just a little seed, and the team would spend more time digesting this information and applying it. I hope it works well. Especially, it's also a valuable opportunity for me to understand the real world of Vietnamese students who study abroad and the way they build their community, which is really effective. On the other hand, a cozy sharing session reminds me of my student life more than a decade ago. That was a meaningful period that I experienced, and I hope you will enjoy it as much as I did. Thank you and I hope we can meet in person really soon.",
           "vi": ""
         },
-        "hidden": false
+        "hidden": false,
+        "imgZoom": "1",
+        "imgRatio": "0.707"
       },
       {
         "date": "2026-09",
@@ -806,7 +879,7 @@
           "vi": ""
         },
         "image": "news/3.png",
-        "imgPos": "",
+        "imgPos": "50% 0%",
         "alt": {
           "en": "Board of Mentors at Trà Đá Mentor",
           "vi": ""
@@ -815,7 +888,9 @@
           "en": "After one year of being part of the Tra Da Mentor community, I am truly grateful and excited to take on a new role as a Board of Mentors. Beyond being a mentor, this role comes with a greater responsibility to contribute to building a comprehensive mentoring ecosystem, connecting different generations, and bringing together valuable knowledge and experiences. I hope to bring meaningful insights, share practical experiences, and create more value for both mentees and fellow mentors. More importantly, I look forward to learning, growing, and contributing to a community where everyone can inspire and empower one another.",
           "vi": ""
         },
-        "hidden": false
+        "hidden": false,
+        "imgZoom": "1",
+        "imgRatio": "1.0042"
       },
       {
         "date": "2026-07",
@@ -825,7 +900,7 @@
           "vi": ""
         },
         "image": "news/4.jpg",
-        "imgPos": "50% 30%",
+        "imgPos": "50% 77.3%",
         "alt": {
           "en": "Judge introduction poster for S-MAZE 2026",
           "vi": ""
@@ -834,7 +909,9 @@
           "en": "I am honored to be invited as a Judge for S-MAZE 2026, a national-level Communication Strategy Competition organized by the Integrated Marketing Communications (IMC) Club of Foreign Trade University – Ho Chi Minh City Campus. Focusing on Digital Marketing and Integrated Marketing Communications, S-MAZE provides an exciting platform for young talents to challenge their strategic thinking, creativity, and execution capabilities. With my experience in marketing and brand communications, I hope to contribute practical perspectives, constructive feedback, and valuable insights to the contestants. More importantly, I look forward to witnessing the next generation of marketers turn their ideas into impactful strategies.",
           "vi": ""
         },
-        "hidden": false
+        "hidden": false,
+        "imgZoom": "1",
+        "imgRatio": "0.8882"
       },
       {
         "date": "2025-07",
@@ -844,7 +921,7 @@
           "vi": ""
         },
         "image": "news/5.jpg",
-        "imgPos": "50% 38%",
+        "imgPos": "50% 27.4%",
         "alt": {
           "en": "Mentor profile introduction for Trà Đá Mentor Season 12+1",
           "vi": ""
@@ -853,7 +930,9 @@
           "en": "I am truly grateful to Tra Da Mentor for inviting me to become part of this wonderful community as a mentor. This is my very first mentoring experience, and I am genuinely excited to embrace this new journey. I have always believed that sharing knowledge and experiences is one of the most meaningful ways to create value for others. With over 10 years of experience in marketing, I hope to bring practical insights, share lessons from my professional journey, and support young talents in discovering their potential and pursuing their own paths. At the same time, I believe mentoring is a two-way journey where I can learn, grow, and gain new perspectives from my mentees.",
           "vi": ""
         },
-        "hidden": false
+        "hidden": false,
+        "imgZoom": "1",
+        "imgRatio": "1"
       }
     ],
     "labels": [
