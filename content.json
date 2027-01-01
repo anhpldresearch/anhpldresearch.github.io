@@ -703,6 +703,48 @@
     },
     "items": [
       {
+        "date": "2026-11",
+        "type": "",
+        "title": {
+          "en": "My First Best Paper Award: What Motivates Learners to Pursue the ICAEW Qualification?",
+          "vi": ""
+        },
+        "image": "news/2026-11-my-first-best-paper-award-what-motivates-20270101-fe37.jpg",
+        "imgPos": "54.2% 50%",
+        "alt": {
+          "en": "",
+          "vi": ""
+        },
+        "text": {
+          "en": "I am thrilled to share that our paper received a Best Paper Award at the 4th International Conference on Accounting, Economics, Finance and Management (ICAEFM 2026), held in Ho Chi Minh City on November 19, 2026. This is the first Best Paper Award of my research journey. Our study investigates what motivates learners in Vietnam to pursue the ICAEW qualification. Using survey data from 268 respondents and PLS-SEM, we found that encouragement from important people and the reputation of the tuition provider were both positively associated with learners' intention. My special thanks go to Le Bich Tran, MSc, our lead author, for inviting me to join as a co-author. She trusted me to process the data and co-develop the research model, and I learned a great deal from both. This award encourages me to keep learning and improving.",
+          "vi": ""
+        },
+        "hidden": false,
+        "imgZoom": "1",
+        "imgRatio": "1.3853"
+      },
+      {
+        "date": "2026-03",
+        "type": "Academic",
+        "title": {
+          "en": "My First International Publication: A Cross-Country Study of AI-Enabled Recruitment in Vietnam and Taiwan",
+          "vi": ""
+        },
+        "image": "news/2026-03-my-first-international-publication-a-cro-20270101-84p2.jpg",
+        "imgPos": "50% 100%",
+        "alt": {
+          "en": "",
+          "vi": ""
+        },
+        "text": {
+          "en": "I am honored to share my first international publication, presented in March 2026 at the International Conference on the Development and Application of Big Data and Enterprise Resource Management. What makes this study special is its cross-country scope. Our paper combines original survey data from Vietnam (226 respondents) and Taiwan (332 respondents) to explore how job seekers respond when employers recruit with AI. The comparison revealed a notable contrast: anxiety about AI weakened applicants' willingness to adopt it in Vietnam, but not in Taiwan. I am deeply grateful to my co-authors Nguyen Dinh Manh, PhD candidate; Nguyen Thi Thanh Hien, MSc; and Tran Le Phuoc Ha, who patiently guided my very first steps in research. Although we began early, the study took six months to complete. I will carry these lessons into my academic journey ahead.",
+          "vi": ""
+        },
+        "hidden": false,
+        "imgZoom": "1",
+        "imgRatio": "0.7075"
+      },
+      {
         "date": "2025-12",
         "type": "Academic",
         "title": {
