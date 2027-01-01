@@ -704,14 +704,33 @@
     "shownFirst": 6,
     "items": [
       {
+        "date": "2025-07",
+        "type": "Mentoring",
+        "title": {
+          "en": "Join Trà Đá Mentor as a Mentor",
+          "vi": ""
+        },
+        "image": "",
+        "imgPos": "",
+        "alt": {
+          "en": "",
+          "vi": ""
+        },
+        "text": {
+          "en": "I'm so happy to officially be a mentor at Trà Đá Mentor, something I've always loved doing! When I first got into marketing, I came from a completely different major. I spent ages going in circles, googling terms everyone else seemed to be born knowing, while also trying to crack the mysterious code of office life. I survived, but I wouldn't recommend the route. So if you're a student or fresh grad feeling a bit lost, I'd love to be a small shoulder to lean on. Bring your questions, even the \"silly\" ones. I've probably asked sillier.",
+          "vi": ""
+        },
+        "hidden": false
+      },
+      {
         "date": "2026-12",
         "type": "Academic",
         "title": {
           "en": "Presenter at Green Management, Innovation and Sustainable Development – GMISD 2026, Vietnam",
           "vi": ""
         },
-        "image": "news/2026-12-object-object-20270101-x4nd.jpg",
-        "imgPos": "",
+        "image": "news/2026-12-object-object-20270101-ezo4.jpg",
+        "imgPos": "50% 27%",
         "alt": {
           "en": "Green Management, Innovation and Sustainable Development – GMISD 2026, Vietnam",
           "vi": ""
